@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="챙겨드림">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="cbdr-version" content="20261201204641">
+<meta name="cbdr-version" content="20261201210042">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&display=swap">
 <style>
 :root{--paper:#EDE8DD;--ink:#2A2B28;--sub:#6E675E;--mute:#9A8E80;--terra:#CF5F2A;--terra2:#A94A1D;--sheet:#F6F3EA;--line:rgba(90,70,50,.14);--green:#3F7A5C;--hl:rgba(255,196,80,.55)}
@@ -411,7 +411,7 @@ input.txt::placeholder{color:var(--mute)}
   function 구조다듬기(){ (OPEN||[]).forEach(function(o){ if(o&&o.구조) o.구조=String(o.구조).replace(/\s*[^.!?]*제가 [^.!?]*?(넣을게요|넣어 드릴게요|해 둘게요|확인해 드릴게요|확인해서 알려 ?드려요)[.!?]?/g,"").replace(/(확정은 아니에요),\s*$/,"$1."); }); }
   구조다듬기();
   // ── 서버가 공지를 읽어 쓴 목록(목록.json · 공지읽기.py 가 갱신)을 열 때마다 받아온다. 못 받으면 위 내장 목록 그대로
-  (function(){ try{ fetch(목록주소()+"?_="+Date.now(),{cache:"no-store"}).then(function(r){ try{ var sd=Date.parse(r.headers.get("Date")||""); if(sd && r.headers.get("Date")) 서버차=sd-Date.now(); }catch(e){} return r.json()}).then(function(j){ if(Array.isArray(j)){ OPEN=j; 구조다듬기(); try{ drawDday(); try{draw내강좌();}catch(e){} }catch(e){} } else if(j&&j.공지){ if(Array.isArray(j.공지)){ OPEN=j.공지; 구조다듬기(); PARKGOLF=Array.isArray(j.파크골프)?j.파크골프:[]; PARKGOLF상태=j.파크골프상태||""; 내지역=j.지역||(OPEN[0]&&OPEN[0].지역)||내지역; REGION=내지역; try{ if(window.CBDR&&CBDR.watchArea&&내지역) CBDR.watchArea(내지역); }catch(e){}   /* 🆕 11/10 대표 「처음 어르신은 찜·지난달 강좌가 없는데 알림을 어떻게 받아?」 → 물어본 적 없어도 동네 새 인터넷 접수 날짜는 기본으로 알림(앱 판) */ if(j.지자체) 공단=j.지자체; if(j.예약사이트) 예약사이트=j.예약사이트; if(j.경로할인&&j.경로할인.시설) 경로할인=j.경로할인; if(j.시설별칭) 시설별칭=j.시설별칭; } if(j.시설전화) 시설전화표=j.시설전화; try{ drawDday(); try{draw내강좌();}catch(e){} }catch(e){} if(j.강좌&&j.강좌.length){ 수첩넣기(j.강좌, j.강좌월||""); } else { 수첩깨짐=true; } } else { 수첩깨짐=true; } }).catch(function(){ 수첩깨짐=true; }); }catch(e){ 수첩깨짐=true; } })();
+  (function(){ try{ fetch(목록주소()+"?_="+Date.now(),{cache:"no-store"}).then(function(r){ try{ var sd=Date.parse(r.headers.get("Date")||""); if(sd && r.headers.get("Date")) 서버차=sd-Date.now(); }catch(e){} return r.json()}).then(function(j){ if(Array.isArray(j)){ OPEN=j; 구조다듬기(); try{ drawDday(); try{draw내강좌();}catch(e){} }catch(e){} } else if(j&&j.공지){ if(Array.isArray(j.공지)){ OPEN=j.공지; 구조다듬기(); PARKGOLF=Array.isArray(j.파크골프)?j.파크골프:[]; PARKGOLF상태=j.파크골프상태||""; 내지역=j.지역||(OPEN[0]&&OPEN[0].지역)||내지역; REGION=내지역; try{ if(window.CBDR&&CBDR.watchArea&&내지역&&지금공단==="수원") CBDR.watchArea(내지역); }catch(e){}   /* 12/1 코덱스 2차: 탭 감시(Watch)는 수원 수첩만 본다 */   /* 🆕 11/10 대표 「처음 어르신은 찜·지난달 강좌가 없는데 알림을 어떻게 받아?」 → 물어본 적 없어도 동네 새 인터넷 접수 날짜는 기본으로 알림(앱 판) */ if(j.지자체) 공단=j.지자체; if(j.예약사이트) 예약사이트=j.예약사이트; if(j.경로할인&&j.경로할인.시설) 경로할인=j.경로할인; if(j.시설별칭) 시설별칭=j.시설별칭; } if(j.시설전화) 시설전화표=j.시설전화; try{ drawDday(); try{draw내강좌();}catch(e){} }catch(e){} if(j.강좌&&j.강좌.length){ 수첩넣기(j.강좌, j.강좌월||""); } else { 수첩깨짐=true; } } else { 수첩깨짐=true; } }).catch(function(){ 수첩깨짐=true; PARKGOLF=[]; PARKGOLF상태="못 읽음"; }); }catch(e){ 수첩깨짐=true; PARKGOLF=[]; PARKGOLF상태="못 읽음"; } })();   // 12/1 코덱스 2차: 실패 때 예전 파크골프 자료가 남지 않게
 
   // ── 2층: 강좌 목록(목록.json 의 "강좌") — 가격·정원·딱지가 여기 있다
   var 서버차=null;   // 코덱스 6차: 수첩을 받을 때 서버가 알려 준 지금 시각(HTTP Date) − 폰 시각. 있으면 폰 시계가 빠르든 느리든 서버 시각으로 「오래됨」을 잰다
@@ -1700,7 +1700,9 @@ input.txt::placeholder{color:var(--mute)}
   function 파크골프나이(r){ var q=String(r&&r.받은때||"").match(/(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/); if(!q) return 1e9; return (Date.now()+(typeof 서버차==="number"?서버차:0)+9*3600000 - Date.UTC(+q[1],+q[2]-1,+q[3],+q[4],+q[5]))/3600000; }   // 시간
   function 파크골프막날(r){ var k=r.규칙&&r.규칙.며칠전; return (typeof k==="number") ? 파크골프글(파크골프오늘()+k*86400000) : null; }   // 이날 「전」은 인터넷 예약 끝(공단 원문 「사용일 N일 전까지」)
   // 탭 판: 공단 공개 주소에 바로 다시 물어본다(읽기만 · 자바 통로 CBDR.uiwang · 웹 판은 공단이 막아 못 함)
-  function 파크골프다시(r, ds){ try{ if(!(window.CBDR && CBDR.uiwang)) return null; var 자리=r.자리||[]; if(!자리.length||!r.시설코드) return null; var 새={가능:[],수:{}}, 달=ds.slice(0,7).replace("-","")+"01";
+  var 파크골프기억={}, 파크골프묻는중=false;   // 12/1 코덱스 2차: 같은 물음을 연달아 해도 공단에 계속 묻지 않게(60초 기억 · 한 번에 하나)
+  function 파크골프다시(r, ds){ var 열쇠=(r.시설코드||"")+"|"+(r.장소코드||"")+"|"+ds, 기=파크골프기억[열쇠]; if(기 && Date.now()-기.at<60000) return 기.값; if(파크골프묻는중) return null; 파크골프묻는중=true; try{ var 값=파크골프다시1(r, ds); if(값) 파크골프기억[열쇠]={at:Date.now(), 값:값}; return 값; } finally { 파크골프묻는중=false; } }
+  function 파크골프다시1(r, ds){ try{ if(!(window.CBDR && CBDR.uiwang)) return null; var 자리=r.자리||[]; if(!자리.length||!r.시설코드) return null; var 새={가능:[],수:{}}, 달=ds.slice(0,7).replace("-","")+"01";
       for(var i=0;i<자리.length;i++){ var 답=CBDR.uiwang("/rest/facilities/place_month_state_list?company_code="+encodeURIComponent(r.시설코드)+"&part_code="+encodeURIComponent(r.장소코드)+"&place_code="+encodeURIComponent(자리[i].번호)+"&base_date="+달+"&rent_type=&mem_no=");
         var L=JSON.parse(답||"null"); if(!Array.isArray(L)) return null;
         L.forEach(function(x){ if(x.date!==ds) return; 새.수[x.state_nm]=(새.수[x.state_nm]||0)+1; if(x.state_nm==="예약가능") 새.가능.push(x.place_nm); }); }
@@ -1708,26 +1710,28 @@ input.txt::placeholder{color:var(--mute)}
   function 파크골프답(t0, 다시){
     if(지금공단==="수원") return "";   // 수원은 예약 없는 파크골프장 안내(파크골프말)
     var 공단명=공단표[지금공단].이름;
-    if(!PARKGOLF.length) return 수첩깨짐 ? 공단명+" 파크골프 예약 자료를 지금 받지 못했어요. 빈자리가 있다고 말씀드리지 않을게요. 잠시 뒤에 다시 물어봐 주세요." : 공단명+" 파크골프 예약 자료가 아직 없어요. 공단 예약 사이트 대관신청에서 확인하실 수 있어요.";
+    if(!PARKGOLF.length) return (수첩깨짐 || PARKGOLF상태==="못 읽음") ? 공단명+" 파크골프 예약 자료를 지금 받지 못했어요. 빈자리가 있다고 말씀드리지 않을게요. 잠시 뒤에 다시 물어봐 주세요." : 공단명+" 파크골프 예약 자료가 아직 없어요. 공단 예약 사이트 대관신청에서 확인하실 수 있어요.";
     var 날=파크골프날(t0); if(날&&날.없음) return 날.말+"은 달력에 없는 날이에요. 날짜를 다시 말씀해 주세요.";
-    var 때=/(오전|아침)/.test(t0)?"오전":(/(오후|점심|낮)/.test(t0)?"오후":""), 줄=[], 승인=false, 결제=[], 안받음=[], 그날됨=false, 가까운=null, 늦음=false, 현장=false, 살핌=false;
+    var 때=/(오전|아침)/.test(t0)?"오전":(/(오후|점심|낮)/.test(t0)?"오후":""), 줄=[], 승인=false, 결제=[], 안받음=[], 그날됨=false, 가까운=null, 늦음=false, 현장=false, 살핌=false, 규칙모름=false;
     var 나이=Math.max.apply(null, PARKGOLF.map(파크골프나이)), 묵음=(PARKGOLF상태==="못 읽음" || 나이>13);
     if(날){ var 끝=PARKGOLF.map(function(r){ return r.끝날||""; }).sort()[0]; if(끝 && 날.d>끝) return 파크골프일(날.d)+"은 아직 예약 자료가 없어요. 공단은 보통 한 달 앞까지 예약을 받아요. 그 무렵에 다시 물어봐 주세요."; }
     PARKGOLF.forEach(function(r){ var 곳=파크골프곳(r), 날들=r.날||{}, 막=파크골프막날(r);
       if(/심의|승인/.test(r.접수방식||"")) 승인=true;
-      var 된다=function(k){ return (날들[k]&&날들[k].가능||[]).length && (!막 || k>=막); };
+      if(!막) 규칙모름=true;   // 12/1 코덱스 2차: 「사용일 N일 전까지」를 못 읽었으면 허용이 아니라 「모름」
+      var 된다=function(k){ return (날들[k]&&날들[k].가능||[]).length && !!막 && k>=막; };
       var 아무날=Object.keys(날들).some(function(k){ return (날들[k].가능||[]).length; });
       if(!아무날){ 안받음.push(곳); return; }
       var h=String(r.결제안내||"").match(/(\d+)\s*시간/); if(h) 결제.push(곳.replace(/ 스크린 파크골프장| 파크골프장/,"")+"은 "+h[1]+"시간");
       if(날){ var e=날들[날.d]; if(다시&&!묵음){ var 새=파크골프다시(r, 날.d); if(새){ e=새; 살핌=true; } }
         var 가=((e&&e.가능)||[]).filter(function(x){ return !때 || String(x).indexOf(때)===0 || r.티타임수<=1; });
         if(가.length && 막 && 날.d<막){ 늦음=true; if(r.규칙&&r.규칙.현장선착순) 현장=true; 줄.push(곳+"은 그날 인터넷 예약이 끝났어요"); }
+        else if(가.length && !막){ 줄.push(곳+"은 자리가 보이지만, 공단의 인터넷 예약 마감 규칙을 확인하지 못해서 예약된다고 말씀드리기 어려워요"); }
         else if(가.length){ 그날됨=true; 줄.push(곳+"은 "+(r.티타임수>1? 가.slice(0,3).map(파크골프티).join(", ")+(가.length>3?" 등 "+가.length+"개가":"이")+" 비어 있"+(살핌?"어요":"었어요") : "자리가 있"+(살핌?"어요":"었어요"))); }
         else if(e && e.수 && (e.수["마감"]||e.수["예약완료"])) 줄.push(곳+"은 그날 다 찼어요");
         else 줄.push(곳+"은 그날은 예약을 받지 않아요");
         if(!가.length || 늦음){ var 다음=Object.keys(날들).sort().filter(function(k){ return k>날.d && 된다(k); })[0]; if(다음 && (!가까운 || 다음<가까운.d)) 가까운={d:다음, 곳:곳}; } }
       else { var 빠른=Object.keys(날들).sort().filter(된다)[0];
-        if(빠른) 줄.push(곳+"은 "+파크골프일(빠른)+"부터 인터넷 예약이 돼요"); else 줄.push(곳+"은 인터넷으로 잡을 수 있는 날이 지금은 없어요"); } });
+        if(빠른) 줄.push(곳+"은 "+파크골프일(빠른)+"부터 인터넷 예약이 돼요"); else if(!막) 줄.push(곳+"은 공단의 인터넷 예약 마감 규칙을 확인하지 못해서 날짜를 말씀드리기 어려워요"); else 줄.push(곳+"은 인터넷으로 잡을 수 있는 날이 지금은 없어요"); } });
     if(안받음.length) 줄.push(안받음.join(", ")+"은 지금 예약을 받지 않아요");
     if(날 && !그날됨 && 가까운) 줄.push("그다음 인터넷으로 잡을 수 있는 가장 빠른 날은 "+가까운.곳+" "+파크골프일(가까운.d)+"이에요");
     var r0=PARKGOLF[0]||{}, 규=r0.규칙||{}, 기준=String(r0.받은때||""), q=기준.match(/\d{4}-(\d{2})-(\d{2}) (\d{2}):(\d{2})/), 기준말=q?((+q[1])+"월 "+(+q[2])+"일 "+(+q[3]<12?"오전 ":"오후 ")+((+q[3]%12)||12)+"시"):"";
