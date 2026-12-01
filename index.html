@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="챙겨드림">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="cbdr-version" content="20261201132204">
+<meta name="cbdr-version" content="20261201133354">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&display=swap">
 <style>
 :root{--paper:#EDE8DD;--ink:#2A2B28;--sub:#6E675E;--mute:#9A8E80;--terra:#CF5F2A;--terra2:#A94A1D;--sheet:#F6F3EA;--line:rgba(90,70,50,.14);--green:#3F7A5C;--hl:rgba(255,196,80,.55)}
@@ -784,7 +784,7 @@ input.txt::placeholder{color:var(--mute)}
     메뉴=갈래나누기(L); 메뉴머리=머리||"지금 신청할 수 있는 강좌 있어요.";   // 「다른 거」「종류」 하면 갈래 번호표로
     이어듣기=null; 좁히기=null; 지금갈래={이름:"골라 드림", 목록:고름};
     var 말=(앞말||"")+고름.length+"개 골라 드릴게요. ";
-    고름.forEach(function(x,i){ 말+=(i+1)+"번, "+짧은강좌말(x)+(지금상태(x)===false?", 지금 접수 안 해요":"")+". "; });   // 11/9 깊이검토: 닫힌 반뿐이면 말없이 「신청해 줘」를 권했다
+    고름.forEach(function(x,i){ 말+=(i+1)+"번, "+짧은강좌말(x)+(지금상태(x)===false?", 지금 접수 안 해요":(지금상태(x)===true&&추첨중(x)?", 추첨이에요":""))+". "; });   // 🆕 12/1 가족여성 1분기 추첨 반   // 11/9 깊이검토: 닫힌 반뿐이면 말없이 「신청해 줘」를 권했다
     말+="「1번 신청해 줘」 하시거나, 다른 게 좋으면 「다른 거」라고 하세요.";   // 9/28: 200자 → 줄임
     info(말, "", "골라<br>드렸어요");
     var box=$("infopick"); box.innerHTML="";
@@ -1454,7 +1454,7 @@ input.txt::placeholder{color:var(--mute)}
     if(!isMember(x.시설)){ speak(x.시설+"은 "+orgOf(x.시설)+" 회원이어야 신청할 수 있어요. 가입부터 할게요."); joinConfirm((raw||"")+" "+x.시설+" 가입"); return; }
     cur={type:"강좌신청",raw:raw||"",사람:NAME,시설:x.시설,종목:x.종목||"",반:(x.과목||""),시간:((x.요일||"")+" "+(x.시간||"")).trim(),예약번호:String(x.예약번호),과목:x.과목||"",요일:x.요일||"",해당월:x.해당월||""};
     $("formtitle").textContent=x.시설+" "+(달말(x)?달말(x)+" ":"")+이름정리(x.과목||"")+" 신청서"; $("f-name").textContent=NAME; $("f-class").textContent=이름정리(x.과목)||"—";   /* 11/02 「11.14.」→「11월 14일」 화면에도 */ $("f-time").textContent=cur.시간||"—";
-    var d=돈(x), extra=다시봄+(d?d+". ":"")+"접수하면 결제는 직접 하셔야 해요.";
+    var d=돈(x), extra=다시봄+(d?d+". ":"")+(추첨중(x)?"이 강좌는 추첨이에요. 신청하면 추첨에 들어가고, 뽑히면 정해진 날까지 결제하셔야 해요.":"접수하면 결제는 직접 하셔야 해요.");   // 🆕 12/1 추첨 반은 「접수하면 결제」가 아니다
     document.getElementById("confnote").textContent=extra; 확인멈춤(); $("confheard").textContent=""; show("s-confirm"); speak(말+" 신청할게요. "+extra+" 맞아요? 맞으면 「네」라고 하시거나 단추를 눌러 주세요.");
   }
   function confirmWith(o,extra){
