@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="챙겨드림">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="cbdr-version" content="20261201194053">
+<meta name="cbdr-version" content="20261201204641">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&display=swap">
 <style>
 :root{--paper:#EDE8DD;--ink:#2A2B28;--sub:#6E675E;--mute:#9A8E80;--terra:#CF5F2A;--terra2:#A94A1D;--sheet:#F6F3EA;--line:rgba(90,70,50,.14);--green:#3F7A5C;--hl:rgba(255,196,80,.55)}
@@ -378,6 +378,7 @@ input.txt::placeholder{color:var(--mute)}
   var 공단표={"수원":{이름:"수원도시공사",곳:"수원시",파일:"목록.json"},"의왕":{이름:"의왕도시공사",곳:"의왕시",파일:"목록_의왕.json"}};
   var 고른공단=(function(){try{return localStorage.getItem("cbdr_gongdan")||""}catch(e){return ""}})();
   var 지금공단=공단표[고른공단]?고른공단:"수원";
+  function 내것키(k){ return 지금공단==="수원" ? "cbdr_"+k : "cbdr_"+k+"_"+지금공단; }   // 🆕 12/1 코덱스: 찜·신청 내역이 공단끼리 섞임 → 공단별 저장 칸(수원은 예전 칸 그대로 · 기존 찜 유지)
   function 목록주소(){ var f=공단표[지금공단].파일; if(지금공단==="수원" || /github\.io$/.test(location.hostname)) return f; return "https://veky-7.github.io/chaengyeo/"+encodeURIComponent(f); }   // 탭은 수원 수첩만 몸에 지니고 있어서 다른 공단은 공개 주소에서 받는다
   function 공단고르기화면(처음){
     var 판=document.getElementById("gongdanpick"); if(판) 판.remove();
@@ -410,7 +411,7 @@ input.txt::placeholder{color:var(--mute)}
   function 구조다듬기(){ (OPEN||[]).forEach(function(o){ if(o&&o.구조) o.구조=String(o.구조).replace(/\s*[^.!?]*제가 [^.!?]*?(넣을게요|넣어 드릴게요|해 둘게요|확인해 드릴게요|확인해서 알려 ?드려요)[.!?]?/g,"").replace(/(확정은 아니에요),\s*$/,"$1."); }); }
   구조다듬기();
   // ── 서버가 공지를 읽어 쓴 목록(목록.json · 공지읽기.py 가 갱신)을 열 때마다 받아온다. 못 받으면 위 내장 목록 그대로
-  (function(){ try{ fetch(목록주소()+"?_="+Date.now(),{cache:"no-store"}).then(function(r){ try{ var sd=Date.parse(r.headers.get("Date")||""); if(sd && r.headers.get("Date")) 서버차=sd-Date.now(); }catch(e){} return r.json()}).then(function(j){ if(Array.isArray(j)){ OPEN=j; 구조다듬기(); try{ drawDday(); try{draw내강좌();}catch(e){} }catch(e){} } else if(j&&j.공지){ if(Array.isArray(j.공지)){ OPEN=j.공지; 구조다듬기(); if(Array.isArray(j.파크골프)) PARKGOLF=j.파크골프; 내지역=j.지역||(OPEN[0]&&OPEN[0].지역)||내지역; REGION=내지역; try{ if(window.CBDR&&CBDR.watchArea&&내지역) CBDR.watchArea(내지역); }catch(e){}   /* 🆕 11/10 대표 「처음 어르신은 찜·지난달 강좌가 없는데 알림을 어떻게 받아?」 → 물어본 적 없어도 동네 새 인터넷 접수 날짜는 기본으로 알림(앱 판) */ if(j.지자체) 공단=j.지자체; if(j.예약사이트) 예약사이트=j.예약사이트; if(j.경로할인&&j.경로할인.시설) 경로할인=j.경로할인; if(j.시설별칭) 시설별칭=j.시설별칭; } if(j.시설전화) 시설전화표=j.시설전화; try{ drawDday(); try{draw내강좌();}catch(e){} }catch(e){} if(j.강좌&&j.강좌.length){ 수첩넣기(j.강좌, j.강좌월||""); } else { 수첩깨짐=true; } } else { 수첩깨짐=true; } }).catch(function(){ 수첩깨짐=true; }); }catch(e){ 수첩깨짐=true; } })();
+  (function(){ try{ fetch(목록주소()+"?_="+Date.now(),{cache:"no-store"}).then(function(r){ try{ var sd=Date.parse(r.headers.get("Date")||""); if(sd && r.headers.get("Date")) 서버차=sd-Date.now(); }catch(e){} return r.json()}).then(function(j){ if(Array.isArray(j)){ OPEN=j; 구조다듬기(); try{ drawDday(); try{draw내강좌();}catch(e){} }catch(e){} } else if(j&&j.공지){ if(Array.isArray(j.공지)){ OPEN=j.공지; 구조다듬기(); PARKGOLF=Array.isArray(j.파크골프)?j.파크골프:[]; PARKGOLF상태=j.파크골프상태||""; 내지역=j.지역||(OPEN[0]&&OPEN[0].지역)||내지역; REGION=내지역; try{ if(window.CBDR&&CBDR.watchArea&&내지역) CBDR.watchArea(내지역); }catch(e){}   /* 🆕 11/10 대표 「처음 어르신은 찜·지난달 강좌가 없는데 알림을 어떻게 받아?」 → 물어본 적 없어도 동네 새 인터넷 접수 날짜는 기본으로 알림(앱 판) */ if(j.지자체) 공단=j.지자체; if(j.예약사이트) 예약사이트=j.예약사이트; if(j.경로할인&&j.경로할인.시설) 경로할인=j.경로할인; if(j.시설별칭) 시설별칭=j.시설별칭; } if(j.시설전화) 시설전화표=j.시설전화; try{ drawDday(); try{draw내강좌();}catch(e){} }catch(e){} if(j.강좌&&j.강좌.length){ 수첩넣기(j.강좌, j.강좌월||""); } else { 수첩깨짐=true; } } else { 수첩깨짐=true; } }).catch(function(){ 수첩깨짐=true; }); }catch(e){ 수첩깨짐=true; } })();
 
   // ── 2층: 강좌 목록(목록.json 의 "강좌") — 가격·정원·딱지가 여기 있다
   var 서버차=null;   // 코덱스 6차: 수첩을 받을 때 서버가 알려 준 지금 시각(HTTP Date) − 폰 시각. 있으면 폰 시계가 빠르든 느리든 서버 시각으로 「오래됨」을 잰다
@@ -1057,7 +1058,7 @@ input.txt::placeholder{color:var(--mute)}
   function 시설전화(f){ if(시설전화표&&시설전화표[f]) return 시설전화표[f]; for(var i=0;i<OPEN.length;i++) if(OPEN[i].시설===f&&OPEN[i].전화) return OPEN[i].전화; return ""; }
   // 🆕 10/16 밤 대표 「올라오면 알려 드릴게요 — 어떻게 알려줘?」 → 앱 판은 그 시설만 폰에 적어 두고 매일 아침 공개 수첩을 봐서 폰 알림(Watch.java)
   //    웹 판엔 알릴 길이 없다 → 약속하지 않는다(빈 말)
-  function 알림걸기(시설들, 종목){ try{ if(!(window.CBDR && CBDR.watch)) return false; var 걸=0;
+  function 알림걸기(시설들, 종목){ try{ if(!(window.CBDR && CBDR.watch)) return false; if(지금공단!=="수원") return false;   // 🆕 12/1 탭 아침 감시(Watch)는 수원 수첩만 본다 → 다른 공단엔 「알려 드릴게요」 약속을 하지 않는다(찜 알림은 공지 카드 날짜로 따로 걸림) var 걸=0;
       (시설들||[]).forEach(function(f){ if(!f) return; var x=LESSON.filter(function(y){ return y.시설===f; })[0]; CBDR.watch(f, x?짧은곳(x):f, 종목||""); 걸++; }); return 걸>0; }catch(e){ return false; } }
   function 알림말(시설들, 종목){ return 알림걸기(시설들, 종목) ? "날짜가 나오면 이 폰으로 알려 드릴게요. 접수날 아침에도 한 번 더 알려 드려요" : ""; }
   function 인터넷반(x){ return !!(x && (x.예약번호 || x.공단예약번호)); }   // 🆕 12/1 의왕(스포와이즈)은 공단예약번호 — 수원 신청 길(예약번호)과 섞지 않으면서 「인터넷 신청 돼요」로 본다
@@ -1671,42 +1672,75 @@ input.txt::placeholder{color:var(--mute)}
     }).catch(function(){ if(!done){ done=true; clearTimeout(t); 없음말(); } });
   }
   // 🆕 12/1 대표 「예선 심사위원 『저희 아버지도 파크골프 예약!!』 → 챙겨드림에 무조건」 — 서버가 하루 4번 의왕도시공사(스포와이즈) 파크골프 예약 현황을 수첩 「파크골프」 칸에 넣는다
-  //   (공개 통로 · 로그인 없음 · 스포와이즈받기.py --수첩넣기) → 「토요일 오전에 파크골프 칠 수 있어?」 = 그날 빈 티타임 · 날을 안 말하면 가장 빠른 날
-  var PARKGOLF=[];
+  //   12/1 코덱스 교차검증 반영: ① 묵은 자료를 「비어 있어요」로 단정하지 않음(○시 기준 · 탭은 공단에 바로 다시 물어봄) ② 공단 원문 규칙 「사용일 N일 전까지」 적용
+  //   ③ 없는 날짜(2월 30일)는 「그런 날은 없어요」 ④ 지난 달·날짜는 다음 해·다음 달로 ⑤ 다음 달 자리는 관내·관외 여는 날을 같이 ⑥ 자료가 없으면 수원 안내로 새지 않음
+  var PARKGOLF=[], PARKGOLF상태="";
+  function 파크골프오늘(){ var n=new Date(Date.now()+(typeof 서버차==="number"?서버차:0)+9*3600000); return Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()); }
+  function 파크골프글(ms){ var t=new Date(ms); return t.getUTCFullYear()+"-"+("0"+(t.getUTCMonth()+1)).slice(-2)+"-"+("0"+t.getUTCDate()).slice(-2); }
   function 파크골프날(t0){
-    var n=new Date(Date.now()+(typeof 서버차==="number"?서버차:0)+9*3600000), y=n.getUTCFullYear(), m=n.getUTCMonth(), d=n.getUTCDate(), 오늘=Date.UTC(y,m,d), 하루=86400000;
-    var 쓰=function(ms,말){ var t=new Date(ms); return {d:t.getUTCFullYear()+"-"+("0"+(t.getUTCMonth()+1)).slice(-2)+"-"+("0"+t.getUTCDate()).slice(-2), 말:말}; };
+    var 오늘=파크골프오늘(), n=new Date(오늘), y=n.getUTCFullYear(), m=n.getUTCMonth(), d=n.getUTCDate(), 하루=86400000;
+    var 쓰=function(ms,말){ return {d:파크골프글(ms), 말:말}; };
+    var 맞나=function(yy,mm,dd){ var t=new Date(Date.UTC(yy,mm,dd)); return t.getUTCFullYear()===yy && t.getUTCMonth()===mm && t.getUTCDate()===dd; };
     if(/오늘/.test(t0)) return 쓰(오늘,"오늘"); if(/내일/.test(t0)) return 쓰(오늘+하루,"내일"); if(/모레/.test(t0)) return 쓰(오늘+2*하루,"모레"); if(/글피/.test(t0)) return 쓰(오늘+3*하루,"글피");
-    var a=t0.match(/(\d{1,2})월(\d{1,2})일/); if(a){ var yy=(+a[1]-1<m-1)?y+1:y; return 쓰(Date.UTC(yy,+a[1]-1,+a[2]),""); }
-    var b=t0.match(/(^|[^\d월])(\d{1,2})일/); if(b){ var dd=+b[2], mm=m, yy=y; if(dd<d){ mm++; if(mm>11){ mm=0; yy++; } } return 쓰(Date.UTC(yy,mm,dd),""); }
-    var 요표={"일":0,"월":1,"화":2,"수":3,"목":4,"금":5,"토":6}, w=t0.match(/(다음주|담주|이번주)?(월|화|수|목|금|토|일)요일/) || (/주말/.test(t0)?[null,"",""+"토"]:null);
-    if(w){ var 목=요표[w[2]], 차=(목-new Date(오늘).getUTCDay()+7)%7; if(/다음주|담주/.test(w[1]||"")) 차=차+(차<=0?7:7); else if(차===0 && !/이번주/.test(w[1]||"")) 차=0; return 쓰(오늘+차*하루, (w[1]&&/다음주|담주/.test(w[1])?"다음 주 ":"")+w[2]+"요일"); }
+    var a=t0.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일/);
+    if(a){ var mm=+a[1]-1, dd=+a[2]; if(mm<0||mm>11) return {없음:true, 말:a[1]+"월"};
+      var yy=y; if(Date.UTC(yy,mm,Math.min(dd,28))<Date.UTC(y,m,1) || (mm===m && dd<d)) yy=y+1;   // 지난 달·이번 달 지난 날 = 내년
+      if(!맞나(yy,mm,dd)) return {없음:true, 말:a[1]+"월 "+a[2]+"일"};
+      return 쓰(Date.UTC(yy,mm,dd),""); }
+    var b=t0.match(/(^|[^\d월])(\d{1,2})\s*일/);
+    if(b){ var dd2=+b[2], mm2=m, yy2=y; if(dd2<d){ mm2++; if(mm2>11){ mm2=0; yy2++; } }
+      if(!맞나(yy2,mm2,dd2)) return {없음:true, 말:(mm2+1)+"월 "+dd2+"일"};
+      return 쓰(Date.UTC(yy2,mm2,dd2),""); }
+    var 요표={"일":0,"월":1,"화":2,"수":3,"목":4,"금":5,"토":6}, w=t0.match(/(다음\s*주|담주|이번\s*주)?\s*(월|화|수|목|금|토|일)요일/) || (/주말/.test(t0)?[null,"","토"]:null);
+    if(w){ var 목=요표[w[2]], 차=(목-n.getUTCDay()+7)%7; if(/다음|담주/.test(w[1]||"")) 차+=7; return 쓰(오늘+차*하루, ((w[1]&&/다음|담주/.test(w[1]))?"다음 주 ":"")+w[2]+"요일"); }
     return null; }
   function 파크골프곳(r){ var 장=String(r.장소||"").replace(/\s+/g,""); if(/스크린/.test(장)) return String(r.시설||"").replace(/스포츠센터|커뮤니티센터|체육관|센터/g,"").trim()+" 스크린 파크골프장"; return String(r.장소||"").replace(/파크골프장/,"")+" 파크골프장"; }
   function 파크골프티(n){ var m=String(n||"").match(/^(오전|오후)\s*(\d+)부\((\d{1,2}):(\d{2})\)/); if(!m) return String(n||""); return m[1]+" "+m[2]+"부 "+(+m[3])+"시"+(+m[4]?" "+(+m[4])+"분":""); }
   function 파크골프일(ds){ var p=ds.split("-"), t=new Date(Date.UTC(+p[0],+p[1]-1,+p[2])); return (+p[1])+"월 "+(+p[2])+"일 "+"일월화수목금토"[t.getUTCDay()]+"요일"; }
-  function 파크골프답(t0){
-    if(!PARKGOLF.length) return "";
-    var 날=파크골프날(t0), 때=/(오전|아침)/.test(t0)?"오전":(/(오후|점심|낮)/.test(t0)?"오후":""), 줄=[], 승인=false, 결제=[], 안받음=[], 그날됨=false, 가까운=null;
-    PARKGOLF.forEach(function(r){ var 곳=파크골프곳(r), 날들=r.날||{};
+  function 파크골프나이(r){ var q=String(r&&r.받은때||"").match(/(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/); if(!q) return 1e9; return (Date.now()+(typeof 서버차==="number"?서버차:0)+9*3600000 - Date.UTC(+q[1],+q[2]-1,+q[3],+q[4],+q[5]))/3600000; }   // 시간
+  function 파크골프막날(r){ var k=r.규칙&&r.규칙.며칠전; return (typeof k==="number") ? 파크골프글(파크골프오늘()+k*86400000) : null; }   // 이날 「전」은 인터넷 예약 끝(공단 원문 「사용일 N일 전까지」)
+  // 탭 판: 공단 공개 주소에 바로 다시 물어본다(읽기만 · 자바 통로 CBDR.uiwang · 웹 판은 공단이 막아 못 함)
+  function 파크골프다시(r, ds){ try{ if(!(window.CBDR && CBDR.uiwang)) return null; var 자리=r.자리||[]; if(!자리.length||!r.시설코드) return null; var 새={가능:[],수:{}}, 달=ds.slice(0,7).replace("-","")+"01";
+      for(var i=0;i<자리.length;i++){ var 답=CBDR.uiwang("/rest/facilities/place_month_state_list?company_code="+encodeURIComponent(r.시설코드)+"&part_code="+encodeURIComponent(r.장소코드)+"&place_code="+encodeURIComponent(자리[i].번호)+"&base_date="+달+"&rent_type=&mem_no=");
+        var L=JSON.parse(답||"null"); if(!Array.isArray(L)) return null;
+        L.forEach(function(x){ if(x.date!==ds) return; 새.수[x.state_nm]=(새.수[x.state_nm]||0)+1; if(x.state_nm==="예약가능") 새.가능.push(x.place_nm); }); }
+      return 새; }catch(e){ return null; } }
+  function 파크골프답(t0, 다시){
+    if(지금공단==="수원") return "";   // 수원은 예약 없는 파크골프장 안내(파크골프말)
+    var 공단명=공단표[지금공단].이름;
+    if(!PARKGOLF.length) return 수첩깨짐 ? 공단명+" 파크골프 예약 자료를 지금 받지 못했어요. 빈자리가 있다고 말씀드리지 않을게요. 잠시 뒤에 다시 물어봐 주세요." : 공단명+" 파크골프 예약 자료가 아직 없어요. 공단 예약 사이트 대관신청에서 확인하실 수 있어요.";
+    var 날=파크골프날(t0); if(날&&날.없음) return 날.말+"은 달력에 없는 날이에요. 날짜를 다시 말씀해 주세요.";
+    var 때=/(오전|아침)/.test(t0)?"오전":(/(오후|점심|낮)/.test(t0)?"오후":""), 줄=[], 승인=false, 결제=[], 안받음=[], 그날됨=false, 가까운=null, 늦음=false, 현장=false, 살핌=false;
+    var 나이=Math.max.apply(null, PARKGOLF.map(파크골프나이)), 묵음=(PARKGOLF상태==="못 읽음" || 나이>13);
+    if(날){ var 끝=PARKGOLF.map(function(r){ return r.끝날||""; }).sort()[0]; if(끝 && 날.d>끝) return 파크골프일(날.d)+"은 아직 예약 자료가 없어요. 공단은 보통 한 달 앞까지 예약을 받아요. 그 무렵에 다시 물어봐 주세요."; }
+    PARKGOLF.forEach(function(r){ var 곳=파크골프곳(r), 날들=r.날||{}, 막=파크골프막날(r);
       if(/심의|승인/.test(r.접수방식||"")) 승인=true;
+      var 된다=function(k){ return (날들[k]&&날들[k].가능||[]).length && (!막 || k>=막); };
       var 아무날=Object.keys(날들).some(function(k){ return (날들[k].가능||[]).length; });
-      if(!아무날){ 안받음.push(곳); return; }   // 지금 한 칸도 안 받는 곳(겨울 야외 등)은 날짜마다 되풀이하지 않고 끝에 한 번
+      if(!아무날){ 안받음.push(곳); return; }
       var h=String(r.결제안내||"").match(/(\d+)\s*시간/); if(h) 결제.push(곳.replace(/ 스크린 파크골프장| 파크골프장/,"")+"은 "+h[1]+"시간");
-      if(날){ var e=날들[날.d], 가=((e&&e.가능)||[]).filter(function(x){ return !때 || String(x).indexOf(때)===0 || r.티타임수<=1; });
-        if(!가.length){ var 다음=Object.keys(날들).sort().filter(function(k){ return k>날.d && (날들[k].가능||[]).length; })[0]; if(다음 && (!가까운 || 다음<가까운.d)) 가까운={d:다음, 곳:곳}; } else 그날됨=true;
-        if(가.length) 줄.push(곳+"은 "+(r.티타임수>1? 가.slice(0,3).map(파크골프티).join(", ")+(가.length>3?" 등 "+가.length+"개가":"이")+" 비어 있어요" : "예약할 수 있어요"));
+      if(날){ var e=날들[날.d]; if(다시&&!묵음){ var 새=파크골프다시(r, 날.d); if(새){ e=새; 살핌=true; } }
+        var 가=((e&&e.가능)||[]).filter(function(x){ return !때 || String(x).indexOf(때)===0 || r.티타임수<=1; });
+        if(가.length && 막 && 날.d<막){ 늦음=true; if(r.규칙&&r.규칙.현장선착순) 현장=true; 줄.push(곳+"은 그날 인터넷 예약이 끝났어요"); }
+        else if(가.length){ 그날됨=true; 줄.push(곳+"은 "+(r.티타임수>1? 가.slice(0,3).map(파크골프티).join(", ")+(가.length>3?" 등 "+가.length+"개가":"이")+" 비어 있"+(살핌?"어요":"었어요") : "자리가 있"+(살핌?"어요":"었어요"))); }
         else if(e && e.수 && (e.수["마감"]||e.수["예약완료"])) 줄.push(곳+"은 그날 다 찼어요");
-        else 줄.push(곳+"은 그날은 예약을 받지 않아요"); }
-      else { var 빠른=Object.keys(날들).sort().filter(function(k){ return (날들[k].가능||[]).length; })[0];
-        줄.push(곳+"은 "+파크골프일(빠른)+"부터 예약할 수 있어요"); } });
+        else 줄.push(곳+"은 그날은 예약을 받지 않아요");
+        if(!가.length || 늦음){ var 다음=Object.keys(날들).sort().filter(function(k){ return k>날.d && 된다(k); })[0]; if(다음 && (!가까운 || 다음<가까운.d)) 가까운={d:다음, 곳:곳}; } }
+      else { var 빠른=Object.keys(날들).sort().filter(된다)[0];
+        if(빠른) 줄.push(곳+"은 "+파크골프일(빠른)+"부터 인터넷 예약이 돼요"); else 줄.push(곳+"은 인터넷으로 잡을 수 있는 날이 지금은 없어요"); } });
     if(안받음.length) 줄.push(안받음.join(", ")+"은 지금 예약을 받지 않아요");
-    if(날 && !그날됨 && 가까운) 줄.push("그다음 가장 빠른 날은 "+가까운.곳+" "+파크골프일(가까운.d)+"이에요");
-    var 기준=String((PARKGOLF[0]&&PARKGOLF[0].받은때)||""), q=기준.match(/\d{4}-(\d{2})-(\d{2}) (\d{2}):(\d{2})/), 기준말=q?((+q[1])+"월 "+(+q[2])+"일 "+(+q[3]<12?"오전 ":"오후 ")+((+q[3]%12)||12)+"시 기준"):"";
-    var 공단명=(PARKGOLF[0]&&PARKGOLF[0].공단)||"공단";
-    return 공단명+" 파크골프 예약이에요"+(기준말?"("+기준말+")":"")+". "+(날?((날.말&&!/요일/.test(날.말))?날.말+", ":"")+파크골프일(날.d)+(때?" "+때:"")+"에 ":"")+줄.join(". ")+". "
-      +(승인?"스크린 파크골프는 신청하면 공단이 승인한 뒤에 결제해요. ":"")+(결제.length?"결제는 접수하고 "+결제.join(", ")+" 안에 하셔야 예약이 지켜져요. ":"")
-      +(날?"":"날짜를 말씀하시면 그날 빈자리를 알려 드려요. "); }
+    if(날 && !그날됨 && 가까운) 줄.push("그다음 인터넷으로 잡을 수 있는 가장 빠른 날은 "+가까운.곳+" "+파크골프일(가까운.d)+"이에요");
+    var r0=PARKGOLF[0]||{}, 규=r0.규칙||{}, 기준=String(r0.받은때||""), q=기준.match(/\d{4}-(\d{2})-(\d{2}) (\d{2}):(\d{2})/), 기준말=q?((+q[1])+"월 "+(+q[2])+"일 "+(+q[3]<12?"오전 ":"오후 ")+((+q[3]%12)||12)+"시"):"";
+    var 앞=공단명+" 파크골프 예약이에요. "+(살핌?"방금 공단 사이트에서 다시 확인했어요. ":(기준말?기준말+" 기준이에요. ":""));
+    if(묵음) 앞=공단명+" 파크골프 예약이에요. 제가 가진 자료가 "+(기준말?기준말+" 것이라":"오래돼서")+" 지금 비었다고 단정하기 어려워요. 참고로만 들어 주세요. ";
+    var 다음달말="";
+    if(날 && 규.관내시작일 && 규.관외시작일){ var 오늘글=파크골프글(파크골프오늘()); if(날.d.slice(0,7)>오늘글.slice(0,7)) 다음달말="다음 달 자리는 의왕 시민은 매월 "+규.관내시작일+"일, 다른 지역 분은 "+규.관외시작일+"일부터 예약이 열려요. "; }
+    return 앞+(날?((날.말&&!/요일/.test(날.말))?날.말+", ":"")+파크골프일(날.d)+(때?" "+때:"")+"에 ":"")+줄.join(". ")+". "
+      +(늦음?"공단 규칙상 인터넷 예약은 사용일 "+(규.며칠전||3)+"일 전까지예요. "+(현장?"남은 자리는 그날 현장 안내데스크에서 먼저 온 순서로 받아요. ":""):"")
+      +다음달말
+      +(승인?"스크린 파크골프는 신청하면 공단이 승인한 뒤에 결제해요. ":"")+(결제.length?"결제 마감이 있어요. "+결제.join(", ")+"이에요. 넘기면 예약이 저절로 취소돼요. ":"")
+      +(!살핌&&!묵음&&그날됨?"예약하시기 전에 공단 사이트에서 한 번 더 확인해 드릴게요. ":"")
+      +(날?"":"날짜를 말씀하시면 그날 빈자리를 알려 드려요."); }
   function 파크골프말(d){
     d=new Date(d.getTime()+9*3600000); var 요=d.getUTCDay(), 월=d.getUTCMonth()+1, 주말=(요===0||요===6), 겨울=(월>=11||월<=2);
     var 여는=주말?9:8, 닫는=겨울?17:18;
@@ -1899,7 +1933,11 @@ input.txt::placeholder{color:var(--mute)}
     if(/가입하|가입할|가입시|가입좀|가입해|회원가입|회원이되|회원되|회원으로/.test(t회) && !/신청|넣어|접수|강좌|반|뭐|어떻게|방법/.test(t회)){ joinConfirm(text); return; }   // 10/3 「가입하고 싶어요」가 아무 강좌 3개로 갔다
     // 🔴 9/28 예선 심사위원 「우리 아버지도 파크골프장 예약」 → 수원 파크골프장은 예약제가 아니다(통합예약 「파크골프」 0건 · 공사 공식 「9홀 무료개방 · 월요일 휴장 · 우천·잔디관리 임시휴장」 · 과제S)
     //    → 「예약해 드릴게요」는 거짓말. 오늘 여는지 · 몇 시까지 · 어디인지를 정확히 말한다
-    if(/파크골프|파크꼴프|팍골프/.test(t0)){ var 파답=파크골프답(t0); if(파답){ info(파답, "", "파크골프<br>예약"); return; } info(파크골프말(new Date()), "", "파크골프는<br>예약 없어요"); return; }   // 🆕 12/1 수첩에 파크골프 칸이 있으면 예약 현황 · 없으면 예전 수원 안내
+    if(/파크골프|파크꼴프|팍골프/.test(t0)){
+      if(지금공단!=="수원"){   // 🆕 12/1 의왕 등 예약제 공단 — 수원 「예약 없어요」 안내로 새지 않는다 · 탭은 날짜가 있으면 공단에 바로 다시 물어본다
+        if(window.CBDR && CBDR.uiwang && 파크골프날(t0) && !파크골프날(t0).없음){ info("공단 사이트에서 그날 자리를 다시 확인하고 있어요.", "", "파크골프<br>예약"); setTimeout(function(){ info(파크골프답(t0, true), "", "파크골프<br>예약"); }, 60); return; }
+        info(파크골프답(t0), "", "파크골프<br>예약"); return; }
+      info(파크골프말(new Date()), "", "파크골프는<br>예약 없어요"); return; }
     if(/(내가|제가)?신청한(거|것|강좌|반|수업)|내강좌|내수업|신청해둔|등록한(거|강좌|반)/.test(t0) && !/신청해줘|신청해주|넣어줘/.test(t0)){ var 내L=내강좌들(); if(!내L.length){ info("이 폰으로 신청하신 강좌 기록이 없어요.","","신청 기록이<br>없어요"); return; }   // 🆕 11/02 「내가 신청한 거 뭐야?」
       if(내L.length===1){ 내강좌보기(내L[0]); return; }
       if(내L.length){ info(내L.map(function(y){ return (y.곳?y.곳+" ":"")+y.이름+(y.언제?", "+y.언제:""); }).join(". ")+". 신청하고 결제까지 끝난 강좌예요.","","신청한 강좌"); return; } }
@@ -1961,14 +1999,14 @@ input.txt::placeholder{color:var(--mute)}
         if(반.some(지금될듯)) 꼬리=" 지금 접수하고 있어요";
         else if(반.every(function(x){ return (자리못봄(x) && !묵은(x) || !인터넷반(x)) && !달말(x); })){ var 전=시설전화(f); 꼬리=" 반은 인터넷 신청이 안 돼요. 직접 가시거나 전화로 신청하셔야 해요"+(전?". 전화는 "+전+"이에요":""); 따로=true; }
         else { var 다=다음접수말(반[0]); if(다){ 꼬리=다.replace(/^\.\s*/,"에서 "); 따로=true; } else 꼬리=" 다음 접수 날짜가 아직 안 올라왔어요"; }
-        var 있=!따로 && 묶언.filter(function(m){ return m.꼬리===꼬리; })[0]; if(있) 있.곳.push(이름); else 묶언.push({곳:[이름], 꼬리:꼬리, 따로:따로}); });
+        var 있=묶언.filter(function(m){ return m.꼬리===꼬리 && m.따로===따로; })[0];   /* 🆕 12/1 의왕 5곳이 같은 접수 날짜를 다섯 번 되풀이 → 같은 말이면 한 문장(「의왕, 부곡 …에서 처음 오는 분 접수는 …」) */ if(있) 있.곳.push(이름); else 묶언.push({곳:[이름], 꼬리:꼬리, 따로:따로}); });
       var 걸곳=[]; 묶언.forEach(function(m){ if(m.꼬리.indexOf("인터넷 신청이 안 돼요")<0 && m.꼬리.indexOf("지금 접수하고")<0) m.곳.forEach(function(q){ 곳언.forEach(function(f){ if(짧은곳(L언.filter(function(x){ return x.시설===f; })[0])===q && 걸곳.indexOf(f)<0) 걸곳.push(f); }); }); });
       var 알언=알림걸기(걸곳, 머리언?String(g언.말머리).replace(/(은|는)$/,""):"");
       var 줄언=묶언.map(function(m){ var 앞=m.곳.join(", "); return (m.따로?앞:은는(앞))+m.꼬리+(m.꼬리===" 다음 접수 날짜가 아직 안 올라왔어요"&&알언?". 올라오면 이 폰으로 알려 드릴게요":""); });
       if(알언 && 묶언.some(function(m){ return m.따로 && m.꼬리.indexOf("부터")>=0; })) 줄언.push("접수날 아침에 이 폰으로 한 번 더 알려 드릴게요");
       if(가능묻기){ var 머리말=머리언?머리언.replace(/ 접수 날짜예요\. $/,"").replace(/(은|는)$/,""):"", 곳이름=곳언.map(function(f){ return 짧은곳(L언.filter(function(x){ return x.시설===f; })[0]); });
         // 🔴 11/01 대표 「수영 신청할 수 있는 거 있어? → 수영은 장안 광교 두 곳에서 신청 가능해요 이렇게 해야지」 — 어디에 있는지를 맨 앞에
-        if(머리말 && 곳이름.length){ 머리언=은는(머리말)+" "+곳이름.join(", ")+(곳이름.length>1?" "+(["","","두","세","네"][곳이름.length]||곳이름.length)+" 곳에":"에")+" 있어요. 지금은 "+(곳이름.length>1?"다 ":"")+"접수 기간이 아니에요. ";
+        if(머리말 && 곳이름.length){ 머리언=은는(머리말)+" "+곳이름.join(", ")+(곳이름.length>1?" "+(["","","두","세","네","다섯","여섯","일곱","여덟","아홉","열"][곳이름.length]||곳이름.length)+" 곳에":"에")+" 있어요. 지금은 "+(곳이름.length>1?"다 ":"")+"접수 기간이 아니에요. ";
           if(묶언.length===1 && !묶언[0].따로) 줄언=[(알언?"다음 접수 날짜가 올라오면 이 폰으로 알려 드릴게요":"다음 접수 날짜는 아직 안 올라왔어요")]; }
         else 머리언=(머리말?은는(머리말)+" ":"")+"지금 신청할 수 있는 반이 없어요. 접수 기간이 아니에요. "; }   // 11/01 「요가은」 → 받침 따라 은/는
       info(머리언+(줄언.length?줄언.join(". ")+".":"접수 날짜를 아직 못 찾았어요."), "", 가능묻기?"지금은<br>접수 안 해요":"접수 날짜");
@@ -2224,7 +2262,7 @@ input.txt::placeholder{color:var(--mute)}
   }
 
   /* 🆕 11/02 첫 화면 「신청함」 띠 — 이 폰으로 결제까지 끝낸 강좌(수업 날이 지나면 안 보임) · 누르면 읽어 드림 */
-  function 내강좌들(){ try{ var t=new Date(); t.setHours(0,0,0,0); return JSON.parse(localStorage.getItem("cbdr_내강좌")||"[]").filter(function(x){ if(x.상태==="취소") return false; if(!x.날) return Date.now()-x.시각<60*86400000; var p=x.날.split("-"); return new Date(+p[0],+p[1]-1,+p[2])>=t; }); }catch(e){ return []; } }
+  function 내강좌들(){ try{ var t=new Date(); t.setHours(0,0,0,0); return JSON.parse(localStorage.getItem(내것키("내강좌"))||"[]").filter(function(x){ if(x.상태==="취소") return false; if(!x.날) return Date.now()-x.시각<60*86400000; var p=x.날.split("-"); return new Date(+p[0],+p[1]-1,+p[2])>=t; }); }catch(e){ return []; } }
   /* 🆕 11/02 대표 「컬처픽은 찜·알림 있잖아 · 쇼핑 주문내역처럼 신청한 것·취소한 것 다 쌓여야 · 다음 달 다시 신청」
      설계 = 컬처픽(D:/gangjwa-map app.js vSaved·toggleSave·kSnap) 구조를 챙겨드림 말로 새로 짬:
      · 신청 내역 = localStorage cbdr_내강좌(결제끝·취소끝이 씀 · 취소해도 지우지 않고 상태만 「취소」) · 진짜 상태는 수원 수강내역(결제·취소 직후 앱이 읽음)
@@ -2244,15 +2282,15 @@ input.txt::placeholder{color:var(--mute)}
   function 찜알림(x){ var d=다음접수날(x); if(!d) return false; var p=d.split("-"), m=+p[1], dd=+p[2], 이름=이름정리(x.과목);
     return 알림("찜:"+찜키(x), "찜한 강좌 접수", [{at:new Date(+p[0],m-1,dd-1,20,0).getTime(), text:"내일 "+m+"월 "+dd+"일 "+(x.시설||"")+" 접수가 시작돼요. 찜한 "+이름+" 신청하시려면 챙겨드림에 말씀하세요."},{at:new Date(+p[0],m-1,dd,7,0).getTime(), text:"오늘 "+(x.시설||"")+" 접수가 시작돼요. 찜한 "+이름+", 「신청해 줘」라고 말씀하세요."}]); }
   window.__cbdr내것=function(){ try{ 내것보기(); return "ok"; }catch(e){ return "err "+e; } };
-  function 내역전체(){ try{ return JSON.parse(localStorage.getItem("cbdr_내강좌")||"[]"); }catch(e){ return []; } }
+  function 내역전체(){ try{ return JSON.parse(localStorage.getItem(내것키("내강좌"))||"[]"); }catch(e){ return []; } }
   function 지난수업(y){ if(!y.날) return false; var p=y.날.split("-"), t=new Date(); t.setHours(0,0,0,0); return new Date(+p[0],+p[1]-1,+p[2])<t; }
-  function 찜들(){ try{ return JSON.parse(localStorage.getItem("cbdr_찜")||"{}"); }catch(e){ return {}; } }
+  function 찜들(){ try{ return JSON.parse(localStorage.getItem(내것키("찜"))||"{}"); }catch(e){ return {}; } }
   function 찜키(x){ return [x.시설||"",String(x.과목||"").replace(/\s+/g,""),x.요일||"",x.시간||""].join("|"); }
   function 찜했나(x){ return !!찜들()[찜키(x)]; }
   function 찜토글(x){ var J=찜들(), k=찜키(x), 말, 뺌=!!J[k];
     if(뺌) delete J[k];
     else J[k]={시설:x.시설||"",과목:x.과목||"",요일:x.요일||"",시간:x.시간||"",수강료:x.수강료||"",종목:x.종목||"",예약번호:x.예약번호||"",at:Date.now()};
-    try{ localStorage.setItem("cbdr_찜",JSON.stringify(J)); }catch(e){ return 뺌?"찜에서 빼지 못했어요. 다시 시도해 주세요.":"찜을 저장하지 못했어요. 폰 저장 공간을 확인하고 다시 시도해 주세요."; }
+    try{ localStorage.setItem(내것키("찜"),JSON.stringify(J)); }catch(e){ return 뺌?"찜에서 빼지 못했어요. 다시 시도해 주세요.":"찜을 저장하지 못했어요. 폰 저장 공간을 확인하고 다시 시도해 주세요."; }
     if(뺌){ 알림끄기("찜:"+k); 말=이름정리(x.과목)+" 찜에서 뺐어요."; }
     else {
       말=이름정리(x.과목)+" 찜해 두었어요. 「내 강좌」에서 언제든 보실 수 있어요.";
@@ -2320,7 +2358,7 @@ input.txt::placeholder{color:var(--mute)}
         info((y.곳?y.곳+" ":"")+이름정리(y.이름)+". "+(취?"신청했다가 취소하신 강좌예요.":"수업이 끝난 강좌예요.")+" 같은 반을 다시 들으시려면 「다시 신청」을 누르세요. 지금 접수하는지 사이트에서 먼저 확인해 드려요.","",취?"취소한 강좌":"끝난 수업"); 다시단추(y.곳, y.이름); 지우기단추(y); })); });
       var 다지움=document.createElement("button"); 다지움.type="button"; 다지움.textContent="지난 내역 모두 지우기"; 다지움.style.cssText="display:block;margin:4px auto 0;padding:12px 18px;border-radius:14px;border:2px solid #b8a990;background:transparent;color:#6b5d4d;font-size:20px;font-family:inherit";
       다지움.onclick=function(){ if(다지움.dataset.한번!=="1"){ 다지움.dataset.한번="1"; 다지움.textContent="한 번 더 누르면 지난 내역 "+지난.length+"개가 지워져요"; speak("한 번 더 누르시면 지난 내역이 모두 지워져요. 지운 내역은 다시 볼 수 없어요."); return; }
-        var 남=내역전체().filter(function(y){ return !(y.상태==="취소" || 지난수업(y)); }); try{ localStorage.setItem("cbdr_내강좌",JSON.stringify(남)); }catch(e){ speak("지난 내역을 지우지 못했어요. 다시 시도해 주세요."); return; } speak("지난 내역을 지웠어요."); 내것보기(); };
+        var 남=내역전체().filter(function(y){ return !(y.상태==="취소" || 지난수업(y)); }); try{ localStorage.setItem(내것키("내강좌"),JSON.stringify(남)); }catch(e){ speak("지난 내역을 지우지 못했어요. 다시 시도해 주세요."); return; } speak("지난 내역을 지웠어요."); 내것보기(); };
       box.appendChild(다지움); }
     $("my-note").textContent=window.CBDR?"이 폰으로 신청·찜한 것이에요. 진짜 상태는 수원도시공사 「나의 수강내역」과 맞춰 봐요.":"이 폰에 적어 둔 것이에요";
     show("s-my"); speak("내 강좌예요. 신청한 강좌 "+지금.length+"개, 찜한 강좌 "+찜L.length+"개"+(지난.length?", 지난 내역 "+지난.length+"개":"")+" 있어요.");
@@ -2335,8 +2373,8 @@ input.txt::placeholder{color:var(--mute)}
   //   두 번 눌러야 지워짐(잘못 누름 막기) · 이 폰 기록만 지움(수원 사이트 수강내역은 그대로)
   function 지우기단추(y){ var b=$("infosave"); if(!b) return; b.hidden=false; b.textContent="내역에서 지우기"; var 한번=false;
     b.onclick=function(){ if(!한번){ 한번=true; b.textContent="한 번 더 누르면 지워져요"; speak("한 번 더 누르시면 이 내역이 지워져요. 지운 내역은 다시 볼 수 없어요. 수원도시공사 사이트 기록은 그대로 남아요."); return; }
-      var 남=내역전체().filter(function(x){ return !(x.시각===y.시각 && x.이름===y.이름); }); try{ localStorage.setItem("cbdr_내강좌",JSON.stringify(남)); }catch(e){ speak("내역을 지우지 못했어요. 다시 시도해 주세요."); return; } 내것에서=false; speak("내역에서 지웠어요."); 내것보기(); }; }
-  function 찜화면단추(z){ 다시단추(z.시설, z.과목); var s=$("infosave"); if(!s) return; s.hidden=false; s.textContent="♥ 찜 빼기"; s.onclick=function(){ var J=찜들(); delete J[찜키(z)]; try{ localStorage.setItem("cbdr_찜",JSON.stringify(J)); }catch(e){ speak("찜에서 빼지 못했어요. 다시 시도해 주세요."); return; } 알림끄기("찜:"+찜키(z)); speak("찜에서 뺐어요."); 내것보기(); }; }
+      var 남=내역전체().filter(function(x){ return !(x.시각===y.시각 && x.이름===y.이름); }); try{ localStorage.setItem(내것키("내강좌"),JSON.stringify(남)); }catch(e){ speak("내역을 지우지 못했어요. 다시 시도해 주세요."); return; } 내것에서=false; speak("내역에서 지웠어요."); 내것보기(); }; }
+  function 찜화면단추(z){ 다시단추(z.시설, z.과목); var s=$("infosave"); if(!s) return; s.hidden=false; s.textContent="♥ 찜 빼기"; s.onclick=function(){ var J=찜들(); delete J[찜키(z)]; try{ localStorage.setItem(내것키("찜"),JSON.stringify(J)); }catch(e){ speak("찜에서 빼지 못했어요. 다시 시도해 주세요."); return; } 알림끄기("찜:"+찜키(z)); speak("찜에서 뺐어요."); 내것보기(); }; }
   function draw내강좌(){ var b=$("mycls"); if(!b) return; var L=내강좌들(); if(!L.length){ b.hidden=true; b.onclick=null; return; }
     var 뺌=function(y){ return y.언제?String(y.이름).replace(/^\d+월 \d+일 /,""):y.이름; };   // 날짜가 두 번 나오지 않게
     var x=L[0]; b.querySelector("span").textContent=(x.언제?x.언제+" · ":"")+뺌(x)+(L.length>1?" 외 "+(L.length-1)+"개":"");
@@ -2519,9 +2557,9 @@ input.txt::placeholder{color:var(--mute)}
     var p=document.getElementById("cbdr-pay"); if(p) p.hidden=true; var g=$("resgo"); if(g) g.hidden=true; 취소단추(y); show("s-result"); speak((y.곳?y.곳+" ":"")+y.이름+". "+$("res-next").textContent); }
   window.__cbdrInfo=function(m,t){ try{ info(m,"",t); return "ok"; }catch(e){ return "err "+e; } };   // 앱(자바)이 큰 안내 화면을 띄울 때
   // 🆕 11/02 취소가 사이트에 「신청취소」로 적히면 앱이 부른다 → 「취소됐어요」 + 신청함에서 뺌
-  window.__cbdr취소끝=function(이름){ try{ var 내=JSON.parse(localStorage.getItem("cbdr_내강좌")||"[]"), 뺀=null, 핵=function(x){ return String(x||"").replace(/^\d+월 \d+일 /,"").replace(/^\d{1,2}\.\s*\d{1,2}\.\s*/,"").replace(/\s+/g,""); };
+  window.__cbdr취소끝=function(이름){ try{ var 내=JSON.parse(localStorage.getItem(내것키("내강좌"))||"[]"), 뺀=null, 핵=function(x){ return String(x||"").replace(/^\d+월 \d+일 /,"").replace(/^\d{1,2}\.\s*\d{1,2}\.\s*/,"").replace(/\s+/g,""); };
     if(내.filter(function(y){ return y.상태!=="취소" && (핵(y.이름)===핵(이름) || 핵(y.원과목)===핵(이름)); }).length>1){ info("같은 이름의 강좌가 여러 개라 이 폰의 내역은 바꾸지 않았어요. 사이트 수강내역에서 확인해 주세요.","","취소 내역 확인"); return "ambiguous"; }
-    내.forEach(function(y){ if(!뺀 && y.상태!=="취소" && (핵(y.이름)===핵(이름) || 핵(y.원과목)===핵(이름))){ 뺀=y; y.상태="취소"; y.취소시각=Date.now(); } }); localStorage.setItem("cbdr_내강좌",JSON.stringify(내));   // 11/02 지우지 않고 「취소」로 남김(내역)
+    내.forEach(function(y){ if(!뺀 && y.상태!=="취소" && (핵(y.이름)===핵(이름) || 핵(y.원과목)===핵(이름))){ 뺀=y; y.상태="취소"; y.취소시각=Date.now(); } }); localStorage.setItem(내것키("내강좌"),JSON.stringify(내));   // 11/02 지우지 않고 「취소」로 남김(내역)
     var y=뺀||{이름:이름정리(이름)}; try{ 알림끄기("수업:"+(y.곳||"")+핵이름(y.이름)); }catch(e){} 최근신청={종류:"취소",반:((y.곳||"")+" "+y.이름).trim(),다음:"",시각:Date.now()}; localStorage.setItem("cbdr_최근신청",JSON.stringify(최근신청));
     $("restitle").textContent="취소됐어요"; $("stamp").textContent="취소됨"; $("res-t").textContent=(y.곳?y.곳+" ":"")+y.이름+(y.돈?" · "+y.돈+"원":""); $("res-t").style.marginTop="56px";
     $("res-next").textContent="이 강좌는 이제 신청함에서 빠졌어요."; $("res-note").textContent="수원도시공사 「나의 수강내역」에 「신청취소」로 적혀 있어요.";
@@ -2540,8 +2578,8 @@ input.txt::placeholder{color:var(--mute)}
     $("res-note").textContent="결제까지 다 됐어요. 수원도시공사 「나의 수강내역」에도 「"+(o.상태||"신청완료")+"」로 적혀 있어요."; $("res-t").style.marginTop="56px";   // 도장이 긴 이름을 가리지 않게
     var p=document.getElementById("cbdr-pay"); if(p) p.hidden=true; var g=$("resgo"); if(g) g.hidden=true;
     취소단추({곳:곳,이름:이름,원과목:String(o.과목||"")});
-    var 저장한내역=null; try{ var 내=JSON.parse(localStorage.getItem("cbdr_내강좌")||"[]"); var 년=new Date().getFullYear(); if(날 && +날[1]<new Date().getMonth()+1-6) 년++;   /* 🆕 11/7 12월에 1월 강좌를 결제하면 올해 1월로 적혀 신청함에서 바로 사라졌다 */ var 끝날=날?(년+"-"+("0"+(+날[1])).slice(-2)+"-"+("0"+(+날[2])).slice(-2)):"";
-      내=내.filter(function(x){ return !(끝날 && x.곳===곳 && x.이름===이름 && (x.요일시간||"")===String(o.요일시간||"") && (x.날||"")===끝날 && x.상태!=="취소"); }); 내.unshift({곳:곳,이름:이름,원과목:String(o.과목||""),언제:언제.trim(),요일시간:String(o.요일시간||""),돈:돈,날:끝날,시각:Date.now(),상태:"신청완료"}); localStorage.setItem("cbdr_내강좌",JSON.stringify(내.slice(0,60))); 저장한내역=내[0];   // 11/02 대표 「주문내역처럼 쌓여야」 — 취소해도 지우지 않는다
+    var 저장한내역=null; try{ var 내=JSON.parse(localStorage.getItem(내것키("내강좌"))||"[]"); var 년=new Date().getFullYear(); if(날 && +날[1]<new Date().getMonth()+1-6) 년++;   /* 🆕 11/7 12월에 1월 강좌를 결제하면 올해 1월로 적혀 신청함에서 바로 사라졌다 */ var 끝날=날?(년+"-"+("0"+(+날[1])).slice(-2)+"-"+("0"+(+날[2])).slice(-2)):"";
+      내=내.filter(function(x){ return !(끝날 && x.곳===곳 && x.이름===이름 && (x.요일시간||"")===String(o.요일시간||"") && (x.날||"")===끝날 && x.상태!=="취소"); }); 내.unshift({곳:곳,이름:이름,원과목:String(o.과목||""),언제:언제.trim(),요일시간:String(o.요일시간||""),돈:돈,날:끝날,시각:Date.now(),상태:"신청완료"}); localStorage.setItem(내것키("내강좌"),JSON.stringify(내.slice(0,60))); 저장한내역=내[0];   // 11/02 대표 「주문내역처럼 쌓여야」 — 취소해도 지우지 않는다
       최근신청={종류:"결제완료",반:(곳+" "+이름).trim(),다음:$("res-next").textContent,시각:Date.now()}; localStorage.setItem("cbdr_최근신청",JSON.stringify(최근신청)); }catch(e){ $("res-note").textContent+=" 폰 저장에 문제가 있어요. 내역은 사이트에서 확인해 주세요."; }
     try{ draw내강좌(); }catch(e){}
     try{ var 막=저장한내역; if(막 && 수업알림(막)) $("res-note").textContent+=" 수업 전날 저녁 7시에 이 폰으로 알려 드릴게요."; }catch(e){}
