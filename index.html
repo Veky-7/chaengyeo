@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="챙겨드림">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="cbdr-version" content="20261201133354">
+<meta name="cbdr-version" content="20261201142145">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&display=swap">
 <style>
 :root{--paper:#EDE8DD;--ink:#2A2B28;--sub:#6E675E;--mute:#9A8E80;--terra:#CF5F2A;--terra2:#A94A1D;--sheet:#F6F3EA;--line:rgba(90,70,50,.14);--green:#3F7A5C;--hl:rgba(255,196,80,.55)}
@@ -1780,6 +1780,35 @@ input.txt::placeholder{color:var(--mute)}
     return true;
   }
   var 원말="";   // 🆕 11/01 heard 가 받은 말(띄어쓰기 그대로) — 강좌찾기 두 글자 낱말용
+  // 🆕 12/1 대표 「지금 신청 가능한 곳을 찾아 드릴게요 · 4곳 중 어느 곳 먼저 볼까요? 1번 광교 2번 여성 …」
+  //   시설도 종목도 없이 「지금 신청할 수 있는 거·뭐 할 거 있어」 → 4곳(128칸·88초)을 한꺼번에 묻지 않고 한 곳만(20~30초) · 사이트 부담도 4분의 1
+  //   탭(사이트 실시간 확인이 있는 판)에서만 — 웹 판은 새벽 기록으로 바로 답하니 느리지 않다
+  var 시설고르기=null, 시설순서=["광교웰빙국민체육센터","수원가족여성회관","서수원칠보체육관","장안구민회관"];
+  function 시설고르기길(text, t0){
+    if(시설고르기){
+      var 원=시설고르기.원말, 고른=null, n=번호(t0);
+      if(n>=1 && n<=시설고르기.곳.length) 고른=시설고르기.곳[n-1]; else { try{ 고른=말한시설(t0); }catch(e){} }
+      if(고른){ 시설고르기=null; heard(짧은곳({시설:고른})+" "+원); return true; }
+      if(/^(상관없|아무데|아무곳|다봐|전부|다|모두)/.test(t0) && t0.length<10){ 시설고르기=null; 시설고르기멈춤=Date.now(); heard(원); return true; }
+      시설고르기=null;   // 다른 말 = 새 질문으로 듣는다
+      return false; }
+    if(!(window.CBDR && CBDR.look) || !LESSON.length) return false;
+    if(시설고르기멈춤 && Date.now()-시설고르기멈춤<3000) return false;   // 「전부」를 고른 바로 뒤의 원래 물음은 그대로
+    var 곳=null; try{ 곳=말한시설(t0); }catch(e){} if(곳) return false;
+    if(살필낱말(text).length) return false;   // 수영·요가처럼 종목을 말하면 원래 길(그 종목 칸만 묻는다)
+    if(!/(신청할수|신청가능|신청되|신청받|할수있|들을수|다닐수|배울수|뭐할|할거|할게|할만|뭐있|뭐가있|뭐하지)/.test(t0)) return false;
+    if(/(신청해줘|신청해주|넣어줘|결과|취소|찜)/.test(t0)) return false;
+    var 곳들=시설순서.filter(function(f){ return 살핌시설[f] && LESSON.some(function(x){ return x.시설===f; }); });
+    if(곳들.length<2) return false;
+    시설고르기={원말:text, 곳:곳들}; 좁히기=null; 이어듣기=null; 지금갈래=null;   // 「1번」이 앞 대화의 번호로 잡히지 않게
+    var 말="지금 신청할 수 있는 강좌를 찾아 드릴게요. "+곳들.length+"곳 중에 어느 곳부터 볼까요? "+곳들.map(function(f,i){ return (i+1)+"번 "+짧은곳({시설:f}); }).join(", ")+". 번호나 이름으로 말씀해 주세요.";
+    info(말, "", "어느 곳부터<br>볼까요?");
+    var box=$("infopick"); if(box){ box.innerHTML="";
+      곳들.forEach(function(f,i){ var b=document.createElement("button"); b.type="button"; b.className="pick"; b.innerHTML="<b>"+(i+1)+"</b>"; b.appendChild(document.createTextNode(짧은곳({시설:f})));
+        b.addEventListener("click",function(){ shutUp(); heard(String(i+1)+"번"); }); box.appendChild(b); });
+      box.hidden=false; }
+    return true; }
+  var 시설고르기멈춤=0;
   function heard(text){
     shutUp();
     if(살핌.늦게){ clearTimeout(살핌.늦게); 살핌.늦게=null; }
@@ -1816,6 +1845,7 @@ input.txt::placeholder{color:var(--mute)}
         info((열쇠.length>=2&&!고른.length?"말씀하신 강좌는 신청한 것 중에 없어요. ":"")+취L.map(function(y,i){ return (i+1)+"번 "+y.이름; }).join(". ")+". 어느 강좌를 취소할지 이름으로 말씀해 주세요.","","어느 걸 취소할까요"); return; } }
     if(/결과|당첨|추첨|떨어(?!뜨|트)|붙었|어떻게됐|어떻게되|소식/.test(t0)&&!/신청해줘|신청해주|넣어줘|가입해/.test(t0)){ answerResult(); return; }
     if(OFFER&&/^(넣어|응|네|그래|해줘|좋아|알았|오케이|넣자)/.test(t0)&&t0.length<12 && !/아니|싫|됐어|안해|나중/.test(t0)){ 제안수락(); return; }
+    if(시설고르기길(text, t0)) return;   // 🆕 12/1 대표 「4곳을 한꺼번에 말고 어느 곳부터 볼지 먼저 고르게」
     if(살피고듣기(text)) return;   // 🔴 10/31 신청 이야기 전에 사이트에 먼저 묻는다(탭 앱 · 20분에 한 번)
     // 🔴 9/28 좁히는 중의 대답 — 번호 · 「광교」「저녁」「월수금」처럼 말로 · 「상관없어」
     if(좁히기 && 좁히기.보기){
