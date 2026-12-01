@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="챙겨드림">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="cbdr-version" content="20261201210042">
+<meta name="cbdr-version" content="20261201211138">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&display=swap">
 <style>
 :root{--paper:#EDE8DD;--ink:#2A2B28;--sub:#6E675E;--mute:#9A8E80;--terra:#CF5F2A;--terra2:#A94A1D;--sheet:#F6F3EA;--line:rgba(90,70,50,.14);--green:#3F7A5C;--hl:rgba(255,196,80,.55)}
@@ -1718,14 +1718,19 @@ input.txt::placeholder{color:var(--mute)}
     PARKGOLF.forEach(function(r){ var 곳=파크골프곳(r), 날들=r.날||{}, 막=파크골프막날(r);
       if(/심의|승인/.test(r.접수방식||"")) 승인=true;
       if(!막) 규칙모름=true;   // 12/1 코덱스 2차: 「사용일 N일 전까지」를 못 읽었으면 허용이 아니라 「모름」
-      var 된다=function(k){ return (날들[k]&&날들[k].가능||[]).length && !!막 && k>=막; };
+      var 규r=r.규칙||{}, 오늘글r=파크골프글(파크골프오늘()), 오늘일r=+오늘글r.slice(8,10);
+      var 안열림=function(k){ return k.slice(0,7)>오늘글r.slice(0,7) && typeof 규r.관내시작일==="number" && 오늘일r<규r.관내시작일; };   // 12/1 코덱스 3차: 다음 달 자리는 관내 시작일 전엔 아직 안 열림
+      var 시민만=function(k){ return k.slice(0,7)>오늘글r.slice(0,7) && typeof 규r.관외시작일==="number" && 오늘일r<규r.관외시작일; };
+      var 된다=function(k){ return (날들[k]&&날들[k].가능||[]).length && !!막 && k>=막 && !안열림(k); };
       var 아무날=Object.keys(날들).some(function(k){ return (날들[k].가능||[]).length; });
       if(!아무날){ 안받음.push(곳); return; }
       var h=String(r.결제안내||"").match(/(\d+)\s*시간/); if(h) 결제.push(곳.replace(/ 스크린 파크골프장| 파크골프장/,"")+"은 "+h[1]+"시간");
-      if(날){ var e=날들[날.d]; if(다시&&!묵음){ var 새=파크골프다시(r, 날.d); if(새){ e=새; 살핌=true; } }
+      if(날){ var e=날들[날.d]; if(다시){ var 새=파크골프다시(r, 날.d); if(새){ e=새; 살핌=true; } }   /* 12/1 코덱스 3차: 묵은 자료일수록 다시 물어야 한다 */
         var 가=((e&&e.가능)||[]).filter(function(x){ return !때 || String(x).indexOf(때)===0 || r.티타임수<=1; });
         if(가.length && 막 && 날.d<막){ 늦음=true; if(r.규칙&&r.규칙.현장선착순) 현장=true; 줄.push(곳+"은 그날 인터넷 예약이 끝났어요"); }
+        else if(가.length && 안열림(날.d)){ 줄.push(곳+"은 그날 예약이 아직 열리기 전이에요"); }
         else if(가.length && !막){ 줄.push(곳+"은 자리가 보이지만, 공단의 인터넷 예약 마감 규칙을 확인하지 못해서 예약된다고 말씀드리기 어려워요"); }
+        else if(가.length && 시민만(날.d)){ 그날됨=true; 줄.push(곳+"은 지금은 의왕 시민만 예약할 수 있어요"); }
         else if(가.length){ 그날됨=true; 줄.push(곳+"은 "+(r.티타임수>1? 가.slice(0,3).map(파크골프티).join(", ")+(가.length>3?" 등 "+가.length+"개가":"이")+" 비어 있"+(살핌?"어요":"었어요") : "자리가 있"+(살핌?"어요":"었어요"))); }
         else if(e && e.수 && (e.수["마감"]||e.수["예약완료"])) 줄.push(곳+"은 그날 다 찼어요");
         else 줄.push(곳+"은 그날은 예약을 받지 않아요");
@@ -1736,7 +1741,7 @@ input.txt::placeholder{color:var(--mute)}
     if(날 && !그날됨 && 가까운) 줄.push("그다음 인터넷으로 잡을 수 있는 가장 빠른 날은 "+가까운.곳+" "+파크골프일(가까운.d)+"이에요");
     var r0=PARKGOLF[0]||{}, 규=r0.규칙||{}, 기준=String(r0.받은때||""), q=기준.match(/\d{4}-(\d{2})-(\d{2}) (\d{2}):(\d{2})/), 기준말=q?((+q[1])+"월 "+(+q[2])+"일 "+(+q[3]<12?"오전 ":"오후 ")+((+q[3]%12)||12)+"시"):"";
     var 앞=공단명+" 파크골프 예약이에요. "+(살핌?"방금 공단 사이트에서 다시 확인했어요. ":(기준말?기준말+" 기준이에요. ":""));
-    if(묵음) 앞=공단명+" 파크골프 예약이에요. 제가 가진 자료가 "+(기준말?기준말+" 것이라":"오래돼서")+" 지금 비었다고 단정하기 어려워요. 참고로만 들어 주세요. ";
+    if(묵음 && !살핌) 앞=공단명+" 파크골프 예약이에요. 제가 가진 자료가 "+(기준말?기준말+" 것이라":"오래돼서")+" 지금 비었다고 단정하기 어려워요. 참고로만 들어 주세요. ";
     var 다음달말="";
     if(날 && 규.관내시작일 && 규.관외시작일){ var 오늘글=파크골프글(파크골프오늘()); if(날.d.slice(0,7)>오늘글.slice(0,7)) 다음달말="다음 달 자리는 의왕 시민은 매월 "+규.관내시작일+"일, 다른 지역 분은 "+규.관외시작일+"일부터 예약이 열려요. "; }
     return 앞+(날?((날.말&&!/요일/.test(날.말))?날.말+", ":"")+파크골프일(날.d)+(때?" "+때:"")+"에 ":"")+줄.join(". ")+". "
