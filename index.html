@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="챙겨드림">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="cbdr-version" content="20261201113607">
+<meta name="cbdr-version" content="20261201132117">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&display=swap">
 <style>
 :root{--paper:#EDE8DD;--ink:#2A2B28;--sub:#6E675E;--mute:#9A8E80;--terra:#CF5F2A;--terra2:#A94A1D;--sheet:#F6F3EA;--line:rgba(90,70,50,.14);--green:#3F7A5C;--hl:rgba(255,196,80,.55)}
@@ -730,6 +730,8 @@ input.txt::placeholder{color:var(--mute)}
   // 🔴 10/26 대표 「자리 있었는데 왜 없다고 나왔어」 — 새벽 5:28 점검 때 사이트가 인터넷 접수를 잠깐 막아 칠보 43반이 전부 -1(안 열림)로 적혔고,
   //   앱이 그 값을 하루 종일 믿어 공지 접수 기간(10/24~27) 한가운데에 「접수 기간이 아니에요」로 문을 닫았다(11:48 다시 보니 43반 전부 열림)
   //   → 공지에 오늘이 접수 기간인 시설은 「안 열림」을 믿지 않고 「모름」으로 둔다 → 신청 화면까지 가고, 정말 닫혔으면 사이트가 거절한다
+  function 추첨중(x){ try{ var t=new Date(Date.now()+(typeof 서버차==="number"?서버차:0)); var 오늘=t.getFullYear()+"-"+("0"+(t.getMonth()+1)).slice(-2)+"-"+("0"+t.getDate()).slice(-2);
+    return OPEN.some(function(o){ return o.시설===x.시설 && 종목같나(o,x) && /^\d{4}-\d{2}-\d{2}$/.test(o.시작||"") && /^\d{4}-\d{2}-\d{2}$/.test(o.마감||"") && o.시작<=오늘 && 오늘<=o.마감 && /추첨/.test(String(o.방식||"")+String(o.대상||"")+String(o.비고||"")+String(o.구조||"")); }); }catch(e){ return false; } }   // 🆕 12/1 가족여성 1분기(12/1~7 1차 추첨) — 선착순처럼 들리지 않게 「추첨이에요」를 붙인다
   function 공지기간안(x){ try{ var t=new Date(Date.now()+(typeof 서버차==="number"?서버차:0)); var 오늘=t.getFullYear()+"-"+("0"+(t.getMonth()+1)).slice(-2)+"-"+("0"+t.getDate()).slice(-2);
     return OPEN.some(function(o){ return o.시설===x.시설 && 종목같나(o,x) && /^\d{4}-\d{2}-\d{2}$/.test(o.시작||"") && /^\d{4}-\d{2}-\d{2}$/.test(o.마감||"") && o.시작<=오늘 && 오늘<=o.마감 && !(/스포츠/.test(o.출처||"") && x.쌍 && String(x.쌍[2])==="1"); }); }catch(e){ return false; } }   // 🆕 10/27: 장안 「스포츠시설」 공지(수영·스쿼시 10/27~31)가 장안 문화강좌(쌍 구분 1 · 경락 등)까지 「모름」으로 열었다 → 스포츠 공지는 문화강좌에 안 씀
   function 지금상태(x){ if(!x || x.신청상태==null || String(x.신청상태).trim()==="" || !날짜값(x.자리확인) || 오래됨(x)) return null; if(typeof 살핌!=="undefined" && 살핌 && 살핌.못봄[x.시설] && 지난확인(x)) return null;   /* 🔴 10/31 사이트 확인 실패 = 모름 */ var v=+x.신청상태; if(v===2||v===3||v===4) return true; if(v===0||v===1) return "이미"; if(지난확인(x)) return null; return false; }   // 🔴 10/31: 방금(30분 안) 사이트에 물어 닫혀 있으면 공지 날짜와 상관없이 닫힘
@@ -753,6 +755,7 @@ input.txt::placeholder{color:var(--mute)}
     var d=돈(x); if(d){ if(d.indexOf("확인해")>=0) 금액숙제(x); else p.push(d); }
     // 🔴 10/3: 장안 「헬스 정규」 5개처럼 이름·요일·시간·값이 똑같고 강사만 다른 반 — 똑같은 줄이 여럿이면 어르신이 못 고른다 → 강사 이름을 붙인다
     if(글(x.강사) && LESSON.some(function(y){ return y!==x && y.시설===x.시설 && y.과목===x.과목 && (y.해당월||"")===(x.해당월||"") && 글(y.요일)===글(x.요일) && 글(y.시간)===글(x.시간) && (y.상태||"모집")==="모집"; })) p.push(글(x.강사)+" 선생님");
+    if(지금상태(x)===true && 추첨중(x)) p.push("추첨이에요");
     if(꽉참(x)) p.push(지난확인(x)?"자리 없음("+(자리날(x).replace(/^\d+월 \d+일 /,"")||"새벽")+" · 신청하면 다시 확인)":"자리 없음");   // 10/30: 사진이 30분 넘으면 몇 시 기준인지
     else if(지금상태(x)===false) p.push("지금 접수 안 해요");
     else if(웹장안(x)) p.push("전화로만 신청돼요");   // 🔴 10/27 대표 「안 되는 거면 신청해 드릴까요라고 묻지를 말아야지」 — 웹 판은 장안을 못 넣는다 → 목록에서부터
@@ -1031,6 +1034,7 @@ input.txt::placeholder{color:var(--mute)}
       (시설들||[]).forEach(function(f){ if(!f) return; var x=LESSON.filter(function(y){ return y.시설===f; })[0]; CBDR.watch(f, x?짧은곳(x):f, 종목||""); 걸++; }); return 걸>0; }catch(e){ return false; } }
   function 알림말(시설들, 종목){ return 알림걸기(시설들, 종목) ? "날짜가 나오면 이 폰으로 알려 드릴게요. 접수날 아침에도 한 번 더 알려 드려요" : ""; }
   function 인터넷안됨말(x){   // 10/16: 수원 인터넷 예약 목록(매일 새벽 전부 읽음)에 없는 반 — 왜 안 되는지 + 어떻게 하는지
+    if(x && x.예약번호 && x.시설!=="장안구민회관" && x.자리확인==null) return (달말(x)?달말(x)+"이고, ":"")+"아직 사이트에서 자리와 접수 상태를 확인하지 못해서 지금은 제가 넣지 않아요. 확인되면 다시 알려 드릴게요";   // 🆕 12/1: 예약 목록에 있는 반(예약번호 있음)인데 「목록에 안 올라왔어요」라고 하던 것 — 새로 들어온 반(가족여성 1분기)은 자리 확인 전이다
     if(달말(x)){ var 알=알림말([x.시설], 이름정리(x.과목)); return 달말(x)+"이라 아직 인터넷 예약 목록에 안 올라왔어요"+(알?". "+알.replace(/^날짜가 나오면/,"올라오면"):""); }
     var 전=시설전화(x.시설);
     return "수원 인터넷 예약 목록에 없는 반이라 인터넷으로는 신청이 안 돼요. "+x.시설+"에 직접 가시거나 전화로 신청하셔야 해요"+(전?". 전화는 "+전+"이에요":"");
@@ -1613,7 +1617,7 @@ input.txt::placeholder{color:var(--mute)}
   // ── 추첨 결과: 서버가 {type:"결과",받는사람,결과} 를 올려두면 폰이 갖고 있다가 물으면 바로 읽는다. 벨은 안 울린다 (대표 9/15)
   var RESULT=(function(){try{return localStorage.getItem("cbdr_result")||""}catch(e){return ""}})();
   // 🔴 10/1 수원은 선착순(추첨 없음) — 「결과 나왔어?」엔 「아직 안 나왔어요」가 아니라 지금 하실 일로 답한다
-  var NO_RESULT="수원 강좌는 추첨이 아니라 먼저 신청하는 순서예요. 아직 맡기신 신청이 없어요. 「나 할 거 뭐 있어」라고 말씀해 보세요.";
+  var NO_RESULT="추첨 결과는 아직 제가 받은 게 없어요. 추첨 강좌는 발표 날 공단 홈페이지 마이페이지에서 확인할 수 있어요. 아직 맡기신 신청이 없어요. 「나 할 거 뭐 있어」라고 말씀해 보세요.";
   var 최근신청=(function(){try{return JSON.parse(localStorage.getItem("cbdr_최근신청")||"null")}catch(e){return null}})();
   function 최근신청저장(d){ 최근신청={종류:d.완료종류||"",반:(cur?(cur.시설||"")+" "+(cur.반||""):"").trim(),다음:d.다음||"",시각:Date.now()}; try{localStorage.setItem("cbdr_최근신청",JSON.stringify(최근신청))}catch(e){} }
   function 할일말(){
