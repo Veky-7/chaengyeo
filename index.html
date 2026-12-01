@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="챙겨드림">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="cbdr-version" content="20261201184754">
+<meta name="cbdr-version" content="20261201194053">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&display=swap">
 <style>
 :root{--paper:#EDE8DD;--ink:#2A2B28;--sub:#6E675E;--mute:#9A8E80;--terra:#CF5F2A;--terra2:#A94A1D;--sheet:#F6F3EA;--line:rgba(90,70,50,.14);--green:#3F7A5C;--hl:rgba(255,196,80,.55)}
@@ -787,7 +787,7 @@ input.txt::placeholder{color:var(--mute)}
     else if(지금상태(x)===false) p.push("지금 접수 안 해요");
     else if(웹장안(x)) p.push("전화로만 신청돼요");   // 🔴 10/27 대표 「안 되는 거면 신청해 드릴까요라고 묻지를 말아야지」 — 웹 판은 장안을 못 넣는다 → 목록에서부터
     else if(묵은(x)) p.push("자리 확인이 늦어졌어요");
-    else if(자리못봄(x) || !x.예약번호) p.push(달말(x) ? "아직 접수 전이에요" : "인터넷 신청 안 돼요");   // 10/16 대표 「인터넷 신청이 아닌 건 정확히 안내」   // 10/4: 다음 달 반은 아직 예약 목록에 안 떴을 뿐   // 10/3 대표 「광교 배드민턴 — 다 물어보고 마지막에 안 된대」 → 목록에서부터
+    else if(자리못봄(x) || !인터넷반(x)) p.push(달말(x) ? "아직 접수 전이에요" : "인터넷 신청 안 돼요");   // 10/16 대표 「인터넷 신청이 아닌 건 정확히 안내」   // 10/4: 다음 달 반은 아직 예약 목록에 안 떴을 뿐   // 10/3 대표 「광교 배드민턴 — 다 물어보고 마지막에 안 된대」 → 목록에서부터
     return p.join(", ");
   }
   function 짧은곳(x){ var 곳=String(x.시설||"").trim(); if(시설별칭&&시설별칭[곳]&&시설별칭[곳][0]) return 시설별칭[곳][0]; return 곳.replace(/국민체육센터|웰빙|체육관|구민회관|가족여성회관|수원|서수원/g,"")||곳; }
@@ -1038,7 +1038,7 @@ input.txt::placeholder{color:var(--mute)}
     if(x.자리비공개) p.push("접수 전이라 자리 수는 아직 공개하지 않아요");   // 코덱스 V-B: 가족여성은 사이트가 일부러 숨긴다
     else if(자!==null) p.push((자===0 ? "지금은 자리가 다 찼어요" : "인터넷 신청 자리 "+자+"개 남았어요")+(날?"("+날+")":""));
     else if(묵은(x)) p.push("이 반은 자리와 접수 상태를 확인한 지 며칠 지나서 지금은 제가 넣지 않아요. 새로 확인되면 다시 알려 드릴게요");
-    else if(자리못봄(x) || !x.예약번호) p.push(인터넷안됨말(x));
+    else if(자리못봄(x) || !인터넷반(x)) p.push(인터넷안됨말(x));
     if(글(x.강사)) p.push(글(x.강사)+" 선생님");
     들은강좌=x; 들은때=Date.now();
     var 접수확인가능=지금상태(x)!==false || (지난확인(x) && !다음접수말(x) && x.시설!=="장안구민회관");
@@ -1060,11 +1060,12 @@ input.txt::placeholder{color:var(--mute)}
   function 알림걸기(시설들, 종목){ try{ if(!(window.CBDR && CBDR.watch)) return false; var 걸=0;
       (시설들||[]).forEach(function(f){ if(!f) return; var x=LESSON.filter(function(y){ return y.시설===f; })[0]; CBDR.watch(f, x?짧은곳(x):f, 종목||""); 걸++; }); return 걸>0; }catch(e){ return false; } }
   function 알림말(시설들, 종목){ return 알림걸기(시설들, 종목) ? "날짜가 나오면 이 폰으로 알려 드릴게요. 접수날 아침에도 한 번 더 알려 드려요" : ""; }
+  function 인터넷반(x){ return !!(x && (x.예약번호 || x.공단예약번호)); }   // 🆕 12/1 의왕(스포와이즈)은 공단예약번호 — 수원 신청 길(예약번호)과 섞지 않으면서 「인터넷 신청 돼요」로 본다
   function 인터넷안됨말(x){   // 10/16: 수원 인터넷 예약 목록(매일 새벽 전부 읽음)에 없는 반 — 왜 안 되는지 + 어떻게 하는지
     if(x && x.예약번호 && x.시설!=="장안구민회관" && x.자리확인==null) return (달말(x)?달말(x)+"이고, ":"")+"아직 사이트에서 자리와 접수 상태를 확인하지 못해서 지금은 제가 넣지 않아요. 확인되면 다시 알려 드릴게요";   // 🆕 12/1: 예약 목록에 있는 반(예약번호 있음)인데 「목록에 안 올라왔어요」라고 하던 것 — 새로 들어온 반(가족여성 1분기)은 자리 확인 전이다
     if(달말(x)){ var 알=알림말([x.시설], 이름정리(x.과목)); return 달말(x)+"이라 아직 인터넷 예약 목록에 안 올라왔어요"+(알?". "+알.replace(/^날짜가 나오면/,"올라오면"):""); }
     var 전=시설전화(x.시설);
-    return "수원 인터넷 예약 목록에 없는 반이라 인터넷으로는 신청이 안 돼요. "+x.시설+"에 직접 가시거나 전화로 신청하셔야 해요"+(전?". 전화는 "+전+"이에요":"");
+    return 내지역+" 인터넷 예약 목록에 없는 반이라 인터넷으로는 신청이 안 돼요. "+x.시설+"에 직접 가시거나 전화로 신청하셔야 해요"+(전?". 전화는 "+전+"이에요":"");
   }
   function 말한시설(t){
     if(!시설별칭) return "";
@@ -1464,6 +1465,7 @@ input.txt::placeholder{color:var(--mute)}
   }
   function 강좌신청확인(x, raw){
     var 말=(x.시설+" "+(달말(x)?달말(x)+" ":"")+(x.과목||"")+" "+(x.요일||"")+" "+(x.시간||"")).replace(/\s+/g," ").trim();   // 코덱스 1004 C2: 확인 말에도 「11월 강좌」
+    if(지금공단!=="수원" && x.공단예약번호){ 들은강좌=null; var 카=(OPEN||[]).filter(function(o){ return o.시설===x.시설; })[0]; info(말+"은 "+공단표[지금공단].이름+" 강좌예요. "+(카&&카.구조?카.구조+" ":"")+"접수 기간이 되면 신청 화면까지 제가 도와 드릴게요.", 시설전화(x.시설), "접수 날짜"); return; }   // 🆕 12/1 의왕 신청 길은 접수 기간(재등록 18~23일·신규 26일~)에 붙인다 — 수원 예약번호 길로 보내지 않는다
     if(!x.예약번호){ 숙제올리기(raw||말); 들은강좌=null; info(말+"은 "+인터넷안됨말(x)+".", 시설전화(x.시설), "인터넷 신청이<br>안 돼요"); return; }   // 10/16: 「번호 못 찾았어요」 대신 왜 안 되는지·어떻게 하는지
     if(묵은(x)){ 들은강좌=null; info(말+"은 자리와 접수 상태를 확인한 지 며칠 지나서 지금은 제가 넣지 않아요. 새로 확인되면 다시 알려 드릴게요.", "", "확인이<br>필요해요"); return; }
     if(자리못봄(x)){ 들은강좌=null; info(말+"은 "+인터넷안됨말(x)+".", 시설전화(x.시설), "인터넷 신청이<br>안 돼요"); return; }   // 10/16 대표 검도: 「찾지 못해서 넣을 수 없어요」는 고장 소리로 들림
@@ -1957,7 +1959,7 @@ input.txt::placeholder{color:var(--mute)}
       var 묶언=[];   // 같은 답이 나온 곳은 한 문장으로(「광교, 장안은 …」)
       곳언.forEach(function(f){ var 반=L언.filter(function(x){ return x.시설===f; }), 이름=짧은곳(반[0]), 꼬리, 따로=false;
         if(반.some(지금될듯)) 꼬리=" 지금 접수하고 있어요";
-        else if(반.every(function(x){ return (자리못봄(x) && !묵은(x) || !x.예약번호) && !달말(x); })){ var 전=시설전화(f); 꼬리=" 반은 인터넷 신청이 안 돼요. 직접 가시거나 전화로 신청하셔야 해요"+(전?". 전화는 "+전+"이에요":""); 따로=true; }
+        else if(반.every(function(x){ return (자리못봄(x) && !묵은(x) || !인터넷반(x)) && !달말(x); })){ var 전=시설전화(f); 꼬리=" 반은 인터넷 신청이 안 돼요. 직접 가시거나 전화로 신청하셔야 해요"+(전?". 전화는 "+전+"이에요":""); 따로=true; }
         else { var 다=다음접수말(반[0]); if(다){ 꼬리=다.replace(/^\.\s*/,"에서 "); 따로=true; } else 꼬리=" 다음 접수 날짜가 아직 안 올라왔어요"; }
         var 있=!따로 && 묶언.filter(function(m){ return m.꼬리===꼬리; })[0]; if(있) 있.곳.push(이름); else 묶언.push({곳:[이름], 꼬리:꼬리, 따로:따로}); });
       var 걸곳=[]; 묶언.forEach(function(m){ if(m.꼬리.indexOf("인터넷 신청이 안 돼요")<0 && m.꼬리.indexOf("지금 접수하고")<0) m.곳.forEach(function(q){ 곳언.forEach(function(f){ if(짧은곳(L언.filter(function(x){ return x.시설===f; })[0])===q && 걸곳.indexOf(f)<0) 걸곳.push(f); }); }); });
