@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="챙겨드림">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="cbdr-version" content="20261202224722">
+<meta name="cbdr-version" content="20261203081051">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&display=swap">
 <style>
 :root{--paper:#EDE8DD;--ink:#2A2B28;--sub:#6E675E;--mute:#9A8E80;--terra:#CF5F2A;--terra2:#A94A1D;--sheet:#F6F3EA;--line:rgba(90,70,50,.14);--green:#3F7A5C;--hl:rgba(255,196,80,.55)}
@@ -1719,14 +1719,21 @@ input.txt::placeholder{color:var(--mute)}
   function 파크골프나이(r){ var q=String(r&&r.받은때||"").match(/(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/); if(!q) return 1e9; return (Date.now()+(typeof 서버차==="number"?서버차:0)+9*3600000 - Date.UTC(+q[1],+q[2]-1,+q[3],+q[4],+q[5]))/3600000; }   // 시간
   function 파크골프막날(r){ var k=r.규칙&&r.규칙.며칠전; return (typeof k==="number") ? 파크골프글(파크골프오늘()+k*86400000) : null; }   // 이날 「전」은 인터넷 예약 끝(공단 원문 「사용일 N일 전까지」)
   // 탭 판: 공단 공개 주소에 바로 다시 물어본다(읽기만 · 자바 통로 CBDR.uiwang · 웹 판은 공단이 막아 못 함)
-  var 파크골프기억={}, 파크골프묻는중=false;   // 12/1 코덱스 2차: 같은 물음을 연달아 해도 공단에 계속 묻지 않게(60초 기억 · 한 번에 하나)
+  var 파크골프기억={}, 파크골프묻는중=false, 파크골프갈곳=null;   // 갈곳 = 12/3 방금 공단에 다시 물어 빈 걸 확인한 첫 자리(탭 「공단 사이트에서 예약하기」)
+     // 12/1 코덱스 2차: 같은 물음을 연달아 해도 공단에 계속 묻지 않게(60초 기억 · 한 번에 하나)
   function 파크골프다시(r, ds){ var 열쇠=(r.시설코드||"")+"|"+(r.장소코드||"")+"|"+ds, 기=파크골프기억[열쇠]; if(기 && Date.now()-기.at<60000) return 기.값; if(파크골프묻는중) return null; 파크골프묻는중=true; try{ var 값=파크골프다시1(r, ds); if(값) 파크골프기억[열쇠]={at:Date.now(), 값:값}; return 값; } finally { 파크골프묻는중=false; } }
   function 파크골프다시1(r, ds){ try{ if(!(window.CBDR && CBDR.uiwang)) return null; var 자리=r.자리||[]; if(!자리.length||!r.시설코드) return null; var 새={가능:[],수:{}}, 달=ds.slice(0,7).replace("-","")+"01";
       for(var i=0;i<자리.length;i++){ var 답=CBDR.uiwang("/rest/facilities/place_month_state_list?company_code="+encodeURIComponent(r.시설코드)+"&part_code="+encodeURIComponent(r.장소코드)+"&place_code="+encodeURIComponent(자리[i].번호)+"&base_date="+달+"&rent_type=&mem_no=");
         var L=JSON.parse(답||"null"); if(!Array.isArray(L)) return null;
         L.forEach(function(x){ if(x.date!==ds) return; 새.수[x.state_nm]=(새.수[x.state_nm]||0)+1; if(x.state_nm==="예약가능") 새.가능.push(x.place_nm); }); }
       return 새; }catch(e){ return null; } }
+  // 🆕 12/3 대표 「의왕 당연히 만들어」 — 방금 빈 걸 확인한 자리만 · 탭만 · 누르면 그 장소·날짜 대관 화면 + 주황 길잡이(「대관신청」은 어르신 손)
+  function 파크골프가기단추(){ var g=파크골프갈곳; if(!g || !(window.CBDR && CBDR.uiwangGo)) return;
+    $("infotext").textContent += " 아래 「공단 사이트에서 예약하기」를 누르시면 그 화면으로 모셔 갈게요.";
+    $("infoapply").textContent="공단 사이트에서 예약하기"; $("infoapply").hidden=false;
+    다시할일=function(){ speak(g.곳+" "+파크골프일(g.d)+" 예약 화면으로 갈게요. 주황색으로 짚어 드리는 곳을 차례로 누르시고, 마지막 대관신청 단추는 직접 누르셔야 해요."); try{ CBDR.uiwangGo(String(g.c), String(g.p), String(g.pl), g.d); }catch(e){} }; }
   function 파크골프답(t0, 다시){
+    파크골프갈곳=null;
     if(지금공단==="수원") return "";   // 수원은 예약 없는 파크골프장 안내(파크골프말)
     var 공단명=공단표[지금공단].이름;
     if(!PARKGOLF.length) return (수첩깨짐 || PARKGOLF상태==="못 읽음") ? 공단명+" 파크골프 예약 자료를 지금 받지 못했어요. 빈자리가 있다고 말씀드리지 않을게요. 잠시 뒤에 다시 물어봐 주세요." : 공단명+" 파크골프 예약 자료가 아직 없어요. 공단 예약 사이트 대관신청에서 확인하실 수 있어요.";
@@ -1750,7 +1757,7 @@ input.txt::placeholder{color:var(--mute)}
         else if(가.length && 안열림(날.d)){ 줄.push(곳+"은 그날 예약이 아직 열리기 전이에요"); }
         else if(가.length && !막){ 줄.push(곳+"은 자리가 보이지만, 공단의 인터넷 예약 마감 규칙을 확인하지 못해서 예약된다고 말씀드리기 어려워요"); }
         else if(가.length && 시민만(날.d)){ 그날됨=true; 줄.push(곳+"은 지금은 의왕 시민만 예약할 수 있어요"); }
-        else if(가.length){ 그날됨=true; 줄.push(곳+"은 "+(r.티타임수>1? 가.slice(0,3).map(파크골프티).join(", ")+(가.length>3?" 등 "+가.length+"개가":"이")+" 비어 있"+(살핌?"어요":"었어요") : "자리가 있"+(살핌?"어요":"었어요"))); }
+        else if(가.length){ 그날됨=true; if(다시 && 새 && !파크골프갈곳){ var 자=(r.자리||[]).filter(function(z){ return z.이름===가[0]; })[0]||(r.자리||[])[0]; if(자 && r.시설코드 && r.장소코드) 파크골프갈곳={c:r.시설코드, p:r.장소코드, pl:자.번호, d:날.d, 곳:곳}; } 줄.push(곳+"은 "+(r.티타임수>1? 가.slice(0,3).map(파크골프티).join(", ")+(가.length>3?" 등 "+가.length+"개가":"이")+" 비어 있"+(살핌?"어요":"었어요") : "자리가 있"+(살핌?"어요":"었어요"))); }
         else if(e && e.수 && (e.수["마감"]||e.수["예약완료"])) 줄.push(곳+"은 그날 다 찼어요");
         else 줄.push(곳+"은 그날은 예약을 받지 않아요");
         if(!가.length || 늦음){ var 다음=Object.keys(날들).sort().filter(function(k){ return k>날.d && 된다(k); })[0]; if(다음 && (!가까운 || 다음<가까운.d)) 가까운={d:다음, 곳:곳}; } }
@@ -1963,7 +1970,7 @@ input.txt::placeholder{color:var(--mute)}
     //    → 「예약해 드릴게요」는 거짓말. 오늘 여는지 · 몇 시까지 · 어디인지를 정확히 말한다
     if(/파크골프|파크꼴프|팍골프/.test(t0)){
       if(지금공단!=="수원"){   // 🆕 12/1 의왕 등 예약제 공단 — 수원 「예약 없어요」 안내로 새지 않는다 · 탭은 날짜가 있으면 공단에 바로 다시 물어본다
-        if(window.CBDR && CBDR.uiwang && 파크골프날(t0) && !파크골프날(t0).없음){ info("공단 사이트에서 그날 자리를 다시 확인하고 있어요.", "", "파크골프<br>예약"); setTimeout(function(){ info(파크골프답(t0, true), "", "파크골프<br>예약"); }, 60); return; }
+        if(window.CBDR && CBDR.uiwang && 파크골프날(t0) && !파크골프날(t0).없음){ info("공단 사이트에서 그날 자리를 다시 확인하고 있어요.", "", "파크골프<br>예약"); setTimeout(function(){ info(파크골프답(t0, true), "", "파크골프<br>예약"); 파크골프가기단추(); }, 60); return; }
         info(파크골프답(t0), "", "파크골프<br>예약"); return; }
       info(파크골프말(new Date()), "", "파크골프는<br>예약 없어요"); return; }
     if(/(내가|제가)?신청한(거|것|강좌|반|수업)|내강좌|내수업|신청해둔|등록한(거|강좌|반)/.test(t0) && !/신청해줘|신청해주|넣어줘/.test(t0)){ var 내L=내강좌들(); if(!내L.length){ info("이 폰으로 신청하신 강좌 기록이 없어요.","","신청 기록이<br>없어요"); return; }   // 🆕 11/02 「내가 신청한 거 뭐야?」
