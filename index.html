@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="챙겨드림">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="cbdr-version" content="20261202132727">
+<meta name="cbdr-version" content="20261202135237">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&display=swap">
 <style>
 :root{--paper:#EDE8DD;--ink:#2A2B28;--sub:#6E675E;--mute:#9A8E80;--terra:#CF5F2A;--terra2:#A94A1D;--sheet:#F6F3EA;--line:rgba(90,70,50,.14);--green:#3F7A5C;--hl:rgba(255,196,80,.55)}
@@ -1519,7 +1519,8 @@ input.txt::placeholder{color:var(--mute)}
   var MEMBER0={};
   var MEMBER=(function(){try{var a=JSON.parse(localStorage.getItem("cbdr_member")||"[]");return Array.isArray(a)?a:[]}catch(e){return []}})().concat(MEMBER0[NAME]||[]);   // 11/9: 배열 아닌 저장값이면 시작부터 멈췄다
   function orgOf(fac){ return 공단; }   // 한 지자체만 보므로 시설이 무엇이든 그 공단이다
-  function isMember(fac){ try{ if(window.CBDR && CBDR.isMember()) return true; }catch(e){} return MEMBER.indexOf(orgOf(fac))>=0; }   // 🆕 11/7 금고에 아이디가 있으면 회원 — 공개 파일에서 이름표를 뺀 뒤 cbdr_member 가 비면 신청 앞에서 「이미 회원이세요」로 맴돌 수 있었다
+  function 금고회원(){ try{ if(!window.CBDR) return false; if(CBDR.isMemberFor) return !!CBDR.isMemberFor(지금공단); return 지금공단==="수원" && !!CBDR.isMember(); }catch(e){ return false; } }   // 🆕 12/2 금고 확인이 수원 칸만 봤다 → 의왕 계정이 있어도 「가입 전」 · 수원 계정만 있어도 의왕 회원으로 봄 → 지금 고른 공단 칸만 본다
+  function isMember(fac){ if(금고회원()) return true; return MEMBER.indexOf(orgOf(fac))>=0; }   // 🆕 11/7 금고에 아이디가 있으면 회원 — 공개 파일에서 이름표를 뺀 뒤 cbdr_member 가 비면 신청 앞에서 「이미 회원이세요」로 맴돌 수 있었다
   function addMember(org){ if(MEMBER.indexOf(org)<0){ MEMBER.push(org); try{localStorage.setItem("cbdr_member",JSON.stringify(MEMBER))}catch(e){} } }
   function visitLine(fac){ return isMember(fac)?" 회원가입은 이미 돼 있으니, 창구에서 신청만 하시면 돼요.":" 창구에서도 회원인지 물어봐요. 가입이 아직 안 돼 있으니, "+사이트이름+"에서 먼저 가입해 두시면 좋아요."; }   // 🆕 11/10 같은 모순
   function saveProfile(){ try{localStorage.setItem("cbdr_profile",JSON.stringify(PROFILE))}catch(e){} }
@@ -1612,8 +1613,8 @@ input.txt::placeholder{color:var(--mute)}
         if(답 === "예"){
           addMember(공단); 준비끝();
           if(window.CBDR){
-            var 금고회원=false; try{ 금고회원=!!CBDR.isMember(); }catch(e){}
-            if(!금고회원){ info(NAME+"님, 사이트에서 지금 상태를 확인하려면 이 폰 금고에 아이디가 있어야 해요. 금고의 아이디를 확인해 주세요. 넣으신 뒤에 「무슨 강좌 있어?」 하고 물어보세요.", "", "금고 아이디를<br>확인해 주세요"); return; }
+            var 금고회원_=금고회원();
+            if(!금고회원_){ info(NAME+"님, 사이트에서 지금 상태를 확인하려면 이 폰 금고에 아이디가 있어야 해요. 금고의 아이디를 확인해 주세요. 넣으신 뒤에 「무슨 강좌 있어?」 하고 물어보세요.", "", "금고 아이디를<br>확인해 주세요"); return; }
           }
           info(NAME + "님, 준비 다 됐어요. 이제 「무슨 강좌 있어?」 하고 물어보시면 돼요.", "", "다 됐어요");
           return;
@@ -1631,7 +1632,7 @@ input.txt::placeholder{color:var(--mute)}
 
   function joinConfirm(raw){
     // 🔒 10/3 앱 판(window.CBDR)은 대리 가입을 하지 않는다(10/1 대표 결정 — 생년월일·통신사·인증번호를 받지 않는다)
-    if(true){ var 이미=false; try{ 이미=window.CBDR ? !!CBDR.isMember() : isMember(공단); }catch(e){}   // 🔒 10/19 웹 판도 대리 가입 ✗(생년월일·통신사·전화를 받지 않는다 · 10/1 법 틀)
+    if(true){ var 이미=false; try{ 이미=window.CBDR ? 금고회원() : isMember(공단); }catch(e){}   // 🔒 10/19 웹 판도 대리 가입 ✗(생년월일·통신사·전화를 받지 않는다 · 10/1 법 틀)
       info(이미 ? ""+사이트이름+" 회원으로 기록돼 있어요. 하고 싶은 강좌를 말씀해 주세요."
                 : "회원가입은 본인 확인 때문에 "+사이트이름+"에서 직접 하셔야 해요. 가입하신 뒤 아이디를 이 폰 금고에 한 번 넣어 두시면, 그다음부터는 제가 대신 찾아가 드려요.",
            "", 이미 ? "이미<br>회원이세요" : "가입은<br>직접 하세요"); return; }
@@ -2679,7 +2680,7 @@ input.txt::placeholder{color:var(--mute)}
   // 🔴 앱을 켤 때 — 처음이면 관문으로, 이미 준비됐는데 접수가 코앞인데 회원이 아니면 미리 알린다
   function 켤때(){
     if(!준비됨){ setTimeout(첫관문, 400); return; }
-    if(MEMBER.indexOf(공단) >= 0) return;
+    if(MEMBER.indexOf(공단) >= 0 || 금고회원()) return;
     var 임박 = OPEN.filter(function(o){ return soon(o.시작) || (fromText(o.시작) && dueText(o.마감)!=="접수 끝남"); });
     if(!임박.length) return;
     // 🔴 9/28 대표 「처음부터 헷갈릴 것 같은데」 — 켤 때마다 「먼저 가입하셔야 해요」 화면이 가로막고, 그걸 읽느라 마이크 창까지 떴다
