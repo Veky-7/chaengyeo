@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="챙겨드림">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="cbdr-version" content="20261202111108">
+<meta name="cbdr-version" content="20261202132727">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&display=swap">
 <style>
 :root{--paper:#EDE8DD;--ink:#2A2B28;--sub:#6E675E;--mute:#9A8E80;--terra:#CF5F2A;--terra2:#A94A1D;--sheet:#F6F3EA;--line:rgba(90,70,50,.14);--green:#3F7A5C;--hl:rgba(255,196,80,.55)}
@@ -1646,11 +1646,11 @@ input.txt::placeholder{color:var(--mute)}
     });
   }
   // ── 추첨 결과: 서버가 {type:"결과",받는사람,결과} 를 올려두면 폰이 갖고 있다가 물으면 바로 읽는다. 벨은 안 울린다 (대표 9/15)
-  var RESULT=(function(){try{return localStorage.getItem("cbdr_result")||""}catch(e){return ""}})();
+  var RESULT=(function(){try{return localStorage.getItem(내것키("result"))||""}catch(e){return ""}})();
   // 🔴 10/1 수원은 선착순(추첨 없음) — 「결과 나왔어?」엔 「아직 안 나왔어요」가 아니라 지금 하실 일로 답한다
   var NO_RESULT="추첨 결과는 아직 제가 받은 게 없어요. 추첨 강좌는 발표 날 공단 홈페이지 마이페이지에서 확인할 수 있어요. 아직 맡기신 신청이 없어요. 「나 할 거 뭐 있어」라고 말씀해 보세요.";
-  var 최근신청=(function(){try{return JSON.parse(localStorage.getItem("cbdr_최근신청")||"null")}catch(e){return null}})();
-  function 최근신청저장(d){ 최근신청={종류:d.완료종류||"",반:(cur?(cur.시설||"")+" "+(cur.반||""):"").trim(),다음:d.다음||"",시각:Date.now()}; try{localStorage.setItem("cbdr_최근신청",JSON.stringify(최근신청))}catch(e){} }
+  var 최근신청=(function(){try{return JSON.parse(localStorage.getItem(내것키("최근신청"))||"null")}catch(e){return null}})();
+  function 최근신청저장(d){ 최근신청={종류:d.완료종류||"",반:(cur?(cur.시설||"")+" "+(cur.반||""):"").trim(),다음:d.다음||"",시각:Date.now()}; try{localStorage.setItem(내것키("최근신청"),JSON.stringify(최근신청))}catch(e){} }
   function 할일말(){
     var r=최근신청; if(!r||Date.now()-r.시각>3*24*3600*1000) return "";
     var 반=r.반?r.반+"은 ":"";
@@ -1661,7 +1661,7 @@ input.txt::placeholder{color:var(--mute)}
     if(r.종류==="결제완료") return 반+"신청하고 결제까지 끝났어요. "+(r.다음||"");
     return "";
   }
-  function keepResult(d){ if(!나에게(d)) return; RESULT=d.결과||""; try{localStorage.setItem("cbdr_result",RESULT)}catch(e){} }
+  function keepResult(d){ if(!나에게(d)) return; RESULT=d.결과||""; try{localStorage.setItem(내것키("result"),RESULT)}catch(e){} }
   function answerResult(){
     var 할일=할일말(); if(할일){ info(할일); return; }
     if(RESULT){ info(RESULT); return; }
@@ -1760,7 +1760,7 @@ input.txt::placeholder{color:var(--mute)}
     return "수원 파크골프장은 예약 없이 무료예요. 가서 순서대로 치시면 돼요. 칠보체육관 옆 칠보 파크골프장과 고색동 중보들공원 두 곳이에요. "
          + 오늘 + "비 오거나 잔디 손볼 땐 문을 닫아요. 아침 일찍 사람이 많아요.";
   }
-  var OFFER=(function(){try{return JSON.parse(localStorage.getItem("cbdr_offer")||"null")}catch(e){return null}})();
+  var OFFER=(function(){try{return JSON.parse(localStorage.getItem(내것키("offer"))||"null")}catch(e){return null}})();
   // 🆕 10/19 일개미(팀 게이트웨이 클로드·GPT·제미나이) 말투 시험에서 나온 구멍 — 강좌 이름 뒤의 영어 숫자·알파벳 · 소리로 읽은 줄임말
   //    「만 원」「얼마 원」 「포기」「비 오는」은 안 바꾼다: 숫자는 앞말이 금액(만·천·백·십·억·얼마·몇)이 아니고 뒤가 요·반·번·끝일 때만 · 알파벳은 뒤가 반·요·끝일 때만
   function 영어읽기(t){
@@ -2196,7 +2196,7 @@ input.txt::placeholder{color:var(--mute)}
       }
     }
     // 서버가 먼저 「접수 열렸어요, 넣어드릴까요?」 한 뒤의 대답 — 「넣어 줘·응·네·그래·해줘」
-    if(OFFER&&/아니|싫|됐어|안해|나중/.test(t0)){ var 알o=알림걸기([OFFER&&OFFER.시설]); OFFER=null; try{localStorage.removeItem("cbdr_offer")}catch(e){} info("네, 안 넣을게요."+(알o?" 다음에 또 열리면 이 폰으로 알려 드릴게요.":"")); return; }
+    if(OFFER&&/아니|싫|됐어|안해|나중/.test(t0)){ var 알o=알림걸기([OFFER&&OFFER.시설]); OFFER=null; try{localStorage.removeItem(내것키("offer"))}catch(e){} info("네, 안 넣을게요."+(알o?" 다음에 또 열리면 이 폰으로 알려 드릴게요.":"")); return; }
     if(/(내가|제가)?신청한(거|것|강좌|반|수업)|내강좌|내수업|신청해둔|등록한(거|강좌|반)/.test(t0) && !/신청해줘|신청해주|넣어줘/.test(t0)){ var 내L=내강좌들();   // 🆕 11/02 「내가 신청한 거 뭐야?」
       if(내L.length===1){ 내강좌보기(내L[0]); return; }
       if(내L.length){ info(내L.map(function(y){ return (y.곳?y.곳+" ":"")+y.이름+(y.언제?", "+y.언제:""); }).join(". ")+". 신청하고 결제까지 끝난 강좌예요.","","신청한 강좌"); return; } }
@@ -2460,7 +2460,7 @@ input.txt::placeholder{color:var(--mute)}
   $("callanswer").addEventListener("click",function(){ speak(pendingMsg); });
   $("callclose").addEventListener("click",function(){ shutUp(); $("call").hidden=true; });
   // 🆕 11/10 팀AI 깊이검토: 「네, 넣어 주세요」가 heard("넣어 줘")로 가서 신청 갈래에 먼저 걸렸다 → 최근 들은 다른 반 신청 화면 · 공지 카드는 예약번호가 없어 신청이 이어지지도 않았다(끝없이 기다림) → 지킬 수 있는 말만
-  function 제안수락(){ var c=OFFER; OFFER=null; try{localStorage.removeItem("cbdr_offer")}catch(e){} var 이름=(c&&(c.종목||c.반))||"강좌";
+  function 제안수락(){ var c=OFFER; OFFER=null; try{localStorage.removeItem(내것키("offer"))}catch(e){} var 이름=(c&&(c.종목||c.반))||"강좌";
     info("공지만 보고는 반까지 정할 수 없어요. 챙겨드림 앱에서 「"+(c&&c.시설?짧은곳(c)+" ":"")+이름+" 신청해 줘」라고 말씀하시면 반을 골라 드릴게요. 아직 신청되지 않았어요.","","아직<br>신청 안 됐어요"); }
   $("callyes").addEventListener("click",function(){ shutUp(); $("call").hidden=true; 제안수락(); });
   $("callno").addEventListener("click",function(){ shutUp(); $("call").hidden=true; heard("아니요"); });
@@ -2536,7 +2536,7 @@ input.txt::placeholder{color:var(--mute)}
     es.onmessage=function(ev){ try{ var m=JSON.parse(ev.data); if(m.event!=="message") return; var d=JSON.parse(m.message); if(!나에게(d)) return;
       if(d.type==="list") return;   // 🆕 11/26 전수검사: 공개 중계(ntfy)는 누구나 쓸 수 있다 — 가짜 목록이 showList(innerHTML)로 그려져 스크립트가 돌 수 있었다 · 목록은 목록.json 으로만 받는다
       if(d.type==="결과"){ keepResult(d); return; }
-      if(d.type==="제안"&&d.카드){ OFFER=d.카드; try{localStorage.setItem("cbdr_offer",JSON.stringify(d.카드))}catch(e){} return; }
+      if(d.type==="제안"&&d.카드){ OFFER=d.카드; try{localStorage.setItem(내것키("offer"),JSON.stringify(d.카드))}catch(e){} return; }
       if(d.type==="ring"&&d.결과){ ring(d.결과,d.메모); return; }
       if(d.상태==="질문"&&d.항목){ handleAsk(d); return; }
       if($("s-progress").hidden&&$("s-code").hidden&&$("s-ask").hidden && !(cur && d.상태==="완료" && d.결과)) return;
@@ -2571,7 +2571,7 @@ input.txt::placeholder{color:var(--mute)}
   window.__cbdr취소끝=function(이름){ try{ var 내=JSON.parse(localStorage.getItem(내것키("내강좌"))||"[]"), 뺀=null, 핵=function(x){ return String(x||"").replace(/^\d+월 \d+일 /,"").replace(/^\d{1,2}\.\s*\d{1,2}\.\s*/,"").replace(/\s+/g,""); };
     if(내.filter(function(y){ return y.상태!=="취소" && (핵(y.이름)===핵(이름) || 핵(y.원과목)===핵(이름)); }).length>1){ info("같은 이름의 강좌가 여러 개라 이 폰의 내역은 바꾸지 않았어요. 사이트 수강내역에서 확인해 주세요.","","취소 내역 확인"); return "ambiguous"; }
     내.forEach(function(y){ if(!뺀 && y.상태!=="취소" && (핵(y.이름)===핵(이름) || 핵(y.원과목)===핵(이름))){ 뺀=y; y.상태="취소"; y.취소시각=Date.now(); } }); localStorage.setItem(내것키("내강좌"),JSON.stringify(내));   // 11/02 지우지 않고 「취소」로 남김(내역)
-    var y=뺀||{이름:이름정리(이름)}; try{ 알림끄기("수업:"+(y.곳||"")+핵이름(y.이름)); }catch(e){} 최근신청={종류:"취소",반:((y.곳||"")+" "+y.이름).trim(),다음:"",시각:Date.now()}; localStorage.setItem("cbdr_최근신청",JSON.stringify(최근신청));
+    var y=뺀||{이름:이름정리(이름)}; try{ 알림끄기("수업:"+(y.곳||"")+핵이름(y.이름)); }catch(e){} 최근신청={종류:"취소",반:((y.곳||"")+" "+y.이름).trim(),다음:"",시각:Date.now()}; localStorage.setItem(내것키("최근신청"),JSON.stringify(최근신청));
     $("restitle").textContent="취소됐어요"; $("stamp").textContent="취소됨"; $("res-t").textContent=(y.곳?y.곳+" ":"")+y.이름+(y.돈?" · "+y.돈+"원":""); $("res-t").style.marginTop="56px";
     $("res-next").textContent="이 강좌는 이제 신청함에서 빠졌어요."; $("res-note").textContent="수원도시공사 「나의 수강내역」에 「신청취소」로 적혀 있어요.";
     $("rescancel").hidden=true; var p=document.getElementById("cbdr-pay"); if(p) p.hidden=true; var g=$("resgo"); if(g) g.hidden=true;
@@ -2591,7 +2591,7 @@ input.txt::placeholder{color:var(--mute)}
     취소단추({곳:곳,이름:이름,원과목:String(o.과목||"")});
     var 저장한내역=null; try{ var 내=JSON.parse(localStorage.getItem(내것키("내강좌"))||"[]"); var 년=new Date().getFullYear(); if(날 && +날[1]<new Date().getMonth()+1-6) 년++;   /* 🆕 11/7 12월에 1월 강좌를 결제하면 올해 1월로 적혀 신청함에서 바로 사라졌다 */ var 끝날=날?(년+"-"+("0"+(+날[1])).slice(-2)+"-"+("0"+(+날[2])).slice(-2)):"";
       내=내.filter(function(x){ return !(끝날 && x.곳===곳 && x.이름===이름 && (x.요일시간||"")===String(o.요일시간||"") && (x.날||"")===끝날 && x.상태!=="취소"); }); 내.unshift({곳:곳,이름:이름,원과목:String(o.과목||""),언제:언제.trim(),요일시간:String(o.요일시간||""),돈:돈,날:끝날,시각:Date.now(),상태:"신청완료"}); localStorage.setItem(내것키("내강좌"),JSON.stringify(내.slice(0,60))); 저장한내역=내[0];   // 11/02 대표 「주문내역처럼 쌓여야」 — 취소해도 지우지 않는다
-      최근신청={종류:"결제완료",반:(곳+" "+이름).trim(),다음:$("res-next").textContent,시각:Date.now()}; localStorage.setItem("cbdr_최근신청",JSON.stringify(최근신청)); }catch(e){ $("res-note").textContent+=" 폰 저장에 문제가 있어요. 내역은 사이트에서 확인해 주세요."; }
+      최근신청={종류:"결제완료",반:(곳+" "+이름).trim(),다음:$("res-next").textContent,시각:Date.now()}; localStorage.setItem(내것키("최근신청"),JSON.stringify(최근신청)); }catch(e){ $("res-note").textContent+=" 폰 저장에 문제가 있어요. 내역은 사이트에서 확인해 주세요."; }
     try{ draw내강좌(); }catch(e){}
     try{ var 막=저장한내역; if(막 && 수업알림(막)) $("res-note").textContent+=" 수업 전날 저녁 7시에 이 폰으로 알려 드릴게요."; }catch(e){}
     show("s-result"); speak("신청이 끝났어요. "+(곳?곳+" ":"")+이름+". "+$("res-next").textContent);
