@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="챙겨드림">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="cbdr-version" content="20261203165920">
+<meta name="cbdr-version" content="20261203171147">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&display=swap">
 <style>
 :root{--paper:#EDE8DD;--ink:#2A2B28;--sub:#6E675E;--mute:#9A8E80;--terra:#CF5F2A;--terra2:#A94A1D;--sheet:#F6F3EA;--line:rgba(90,70,50,.14);--green:#3F7A5C;--hl:rgba(255,196,80,.55)}
@@ -244,6 +244,7 @@ input.txt::placeholder{color:var(--mute)}
   </div>
   <div class="btns" id="typebtns" hidden><button class="btn small" id="typedok" type="button">이렇게 보내기</button></div>
 
+  <button id="nowpick" type="button" data-say="지금 신청할 수 있는 거 뭐 있어" style="display:block;width:100%;margin:6px 0 14px;padding:20px 16px;border-radius:20px;border:0;background:#CF5F2A;color:#fff;font-size:26px;font-weight:800;font-family:inherit;box-shadow:0 5px 0 #a8461c">지금 신청할 수 있는 강좌<br><span style="font-size:20px;font-weight:600;opacity:.92">뭘 배울지 모르시면 눌러 보세요</span></button>   <!-- 🆕 12/3 대표 「어르신은 뭘 배워야 할지도 몰라서 못 쓴다 · 지금 신청 가능한 강좌를 불러와 주는 기능」 -->
   <div class="exrow" id="exidle">
     <button type="button" data-say="수영 뭐 있어">“수영 뭐 있어?”</button>
     <button type="button" data-say="댄스 언제 접수해">“댄스 언제 접수해?”</button>
@@ -2184,6 +2185,7 @@ input.txt::placeholder{color:var(--mute)}
       var 명시지금=/(지금|당장|바로|오늘|이번달)/.test(t0) && /(신청|할수있|되는|가능|받는|들을수|다닐수|할수있는)/.test(t0); var 지금만=명시지금 || (/(뭐할|할거|할게|할만|뭐하|신청할수|신청가능|신청되|할수있|다닐수|들을수|배울수)/.test(t0) && !/(다보여|전부|모든|목록|종류|구경|뭐뭐|어떤강좌들|무슨강좌들|강좌들|일정|언제)/.test(t0));   // 🆕 12/1 대표 「월 중순에 광교에 뭐 할 거 있어? 물으면 신청 가능한 것만 추려서」 — 「다 보여 줘·목록·종류」는 그대로 전부
       if(지금만 && L.length && !g.닫힘 && !명시지금 && !L.filter(지금될듯).length && L.every(function(x){ return 지금상태(x)===null; })) 지금만=false;   // 🆕 12/1: 사이트를 아직 못 본 반뿐이면(웹 판·확인 실패) 「없어요」로 단정하지 않고 예전처럼 보여 준다 — 머리말은 「이런 강좌가 있어요」
       if(지금만 && L.length && !g.닫힘){ var 된=L.filter(지금될듯);   // 10/30: 공지 기간 안 「모름」도
+        if(!된.length && 지금공단!=="수원" && L.length && L.every(공단접수닫힘)){ var 다음=공단다음접수말(); info(은는(공단표[지금공단].이름)+" 지금 접수 기간이 아니에요"+(다음||"")+". 그 전에 마음에 드는 반을 찜해 두세요. 「수영 있어?」「요가 있어?」처럼 종류로 물어봐 주세요.", "", "지금은<br>접수 기간이<br>아니에요"); return; }   // 🆕 12/3 대표 「지금 신청 가능한 강좌」 단추 — 의왕은 다음 접수 날까지 말해 준다
         if(!된.length){ var 곳된=[]; L.forEach(function(x){ if(곳된.indexOf(x.시설)<0 && x.예약번호 && !(자리못봄(x)&&!묵은(x))) 곳된.push(x.시설); }); var 알=알림말(곳된); var 곳말=말한시설(t0); info((곳말?짧은곳({시설:곳말})+"에서 ":"말씀하신 것 중에 ")+"지금 바로 신청할 수 있는 반은 없어요."+(알?" 접수 "+알+".":"")+" 어떤 반이 있는지 보시려면 「"+(곳말?짧은곳({시설:곳말})+" ":"")+"수영 있어?」처럼 종류로 물어봐 주세요.", "", "지금은<br>없어요"); return; }
         g={목록:된, 말머리:g.메뉴?"지금 바로 신청할 수 있는 강좌예요.":g.말머리, 메뉴:g.메뉴, 갈래:g.갈래}; L=된; }
       if(g.닫힘){ 닫힌반말(g.닫힘); return; }
@@ -2447,6 +2449,7 @@ input.txt::placeholder{color:var(--mute)}
 
   /* 예시 말 단추 → heard() */
   (function(){
+    var np=$("nowpick"); if(np) np.addEventListener("click",function(){ heard(np.getAttribute("data-say")); });
     var ex=$("exidle"); if(!ex) return;
     Array.prototype.forEach.call(ex.querySelectorAll("button"),function(b){
       b.addEventListener("click",function(){ heard(b.getAttribute("data-say")); });
