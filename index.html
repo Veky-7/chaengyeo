@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="챙겨드림">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="cbdr-version" content="20261203171147">
+<meta name="cbdr-version" content="20261204094127">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&display=swap">
 <style>
 :root{--paper:#EDE8DD;--ink:#2A2B28;--sub:#6E675E;--mute:#9A8E80;--terra:#CF5F2A;--terra2:#A94A1D;--sheet:#F6F3EA;--line:rgba(90,70,50,.14);--green:#3F7A5C;--hl:rgba(255,196,80,.55)}
@@ -1740,7 +1740,7 @@ input.txt::placeholder{color:var(--mute)}
   function 파크골프가기단추(){ var g=파크골프갈곳; if(!g || !(window.CBDR && CBDR.uiwangGo)) return;
     $("infotext").textContent += " 아래 「공단 사이트에서 예약하기」를 누르시면 그 화면으로 모셔 갈게요.";
     $("infoapply").textContent="공단 사이트에서 예약하기"; $("infoapply").hidden=false;
-    다시할일=function(){ speak(g.곳+" "+파크골프일(g.d)+" 예약 화면으로 갈게요. 주황색으로 짚어 드리는 곳을 차례로 누르시고, 마지막 대관신청 단추는 직접 누르셔야 해요."); try{ CBDR.uiwangGo(String(g.c), String(g.p), String(g.pl), g.d); }catch(e){} }; }
+    다시할일=function(){ speak(g.곳+" "+파크골프일(g.d)+" 예약 화면으로 갈게요. 주황색으로 짚어 드리는 곳을 차례로 누르시면 돼요. 공단에 그날 신청이 되는지도 한 번 더 물어볼게요."); try{ CBDR.uiwangGo(String(g.c), String(g.p), String(g.pl), g.d); }catch(e){} }; }
   function 파크골프답(t0, 다시){
     파크골프갈곳=null;
     if(지금공단==="수원") return "";   // 수원은 예약 없는 파크골프장 안내(파크골프말)
@@ -1772,7 +1772,8 @@ input.txt::placeholder{color:var(--mute)}
         if(!가.length || 늦음){ var 다음=Object.keys(날들).sort().filter(function(k){ return k>날.d && 된다(k); })[0]; if(다음 && (!가까운 || 다음<가까운.d)) 가까운={d:다음, 곳:곳}; } }
       else { var 빠른=Object.keys(날들).sort().filter(된다)[0];
         if(빠른) 줄.push(곳+"은 "+파크골프일(빠른)+"부터 인터넷 예약이 돼요"); else if(!막) 줄.push(곳+"은 공단의 인터넷 예약 마감 규칙을 확인하지 못해서 날짜를 말씀드리기 어려워요"); else 줄.push(곳+"은 인터넷으로 잡을 수 있는 날이 지금은 없어요"); } });
-    if(안받음.length) 줄.push(안받음.join(", ")+"은 지금 예약을 받지 않아요");
+    if(안받음.length){ var 월k=+파크골프글(파크골프오늘()).slice(5,7), 겨울k=(월k===12||월k<=2), 야외k=안받음.some(function(x){ return !/스크린/.test(x); }), 실내k=PARKGOLF.some(function(r){ return /스크린/.test(String(r.장소||"")) && 안받음.indexOf(파크골프곳(r))<0; });
+      줄.push(안받음.join(", ")+"은 지금 예약을 받지 않아요"+(겨울k&&야외k?". 겨울철이라 야외 파크골프장은 쉬는 것으로 보여요"+(실내k?". 실내 스크린 파크골프는 날씨와 상관없이 치실 수 있어요":""):"")); }   // 12/4 대표 「주 이용은 파크골프」 — 금천천 겨울 휴장 → 실내로 이어서
     if(날 && !그날됨 && 가까운) 줄.push("그다음 인터넷으로 잡을 수 있는 가장 빠른 날은 "+가까운.곳+" "+파크골프일(가까운.d)+"이에요");
     var r0=PARKGOLF[0]||{}, 규=r0.규칙||{}, 기준=String(r0.받은때||""), q=기준.match(/\d{4}-(\d{2})-(\d{2}) (\d{2}):(\d{2})/), 기준말=q?((+q[1])+"월 "+(+q[2])+"일 "+(+q[3]<12?"오전 ":"오후 ")+((+q[3]%12)||12)+"시"):"";
     var 앞=공단명+" 파크골프 예약이에요. "+(살핌?"방금 공단 사이트에서 다시 확인했어요. ":(기준말?기준말+" 기준이에요. ":""));
@@ -1857,6 +1858,7 @@ input.txt::placeholder{color:var(--mute)}
       예약번호:String(r.skbno), 출처:"사이트(방금 확인)", 상태:"모집", 딱지:어린이?"어린이":"누구나", 지역:"수원",
       해당월:String(r.ym).slice(0,4)+"-"+String(r.ym).slice(4), 쌍:r.a==="17110002"?[String(r.g1),String(r.g2),String(r.wg||"")]:[String(r.g1),String(r.g2)], 장소:r._장소||"" }; }
   window.__cbdr수첩=function(){ return LESSON; };   // 시험용(읽기만)
+  window.__cbdr파크골프=function(t,d){ return 파크골프답(String(t),!!d); };   // 시험용(읽기만 · 12/4)
   window.__cbdr찾기=function(t){ var g=강좌찾기(String(t).replace(/\s+/g,"")); return {메뉴:!!g.메뉴, 없음:g.없음||"", 말머리:g.말머리||"", 개수:(g.목록||[]).length, 앞:(g.목록||[]).slice(0,4).map(function(x){return x.시설+" "+x.과목;})}; };   // 시험용(읽기만)
   // 🆕 11/02 진행 막대 — 앱(자바)이 1초마다 「d개/n개」를 보낸다(진짜 숫자 · 지어내지 않음) · 반쯤에 한 번만 소리로
   var 진행말한=false;
