@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="챙겨드림">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="cbdr-version" content="20261204094127">
+<meta name="cbdr-version" content="20261204103018">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&display=swap">
 <style>
 :root{--paper:#EDE8DD;--ink:#2A2B28;--sub:#6E675E;--mute:#9A8E80;--terra:#CF5F2A;--terra2:#A94A1D;--sheet:#F6F3EA;--line:rgba(90,70,50,.14);--green:#3F7A5C;--hl:rgba(255,196,80,.55)}
@@ -1766,7 +1766,8 @@ input.txt::placeholder{color:var(--mute)}
         else if(가.length && 안열림(날.d)){ 줄.push(곳+"은 그날 예약이 아직 열리기 전이에요"); }
         else if(가.length && !막){ 줄.push(곳+"은 자리가 보이지만, 공단의 인터넷 예약 마감 규칙을 확인하지 못해서 예약된다고 말씀드리기 어려워요"); }
         else if(가.length && 시민만(날.d)){ 그날됨=true; 줄.push(곳+"은 지금은 의왕 시민만 예약할 수 있어요"); }
-        else if(가.length){ 그날됨=true; if(다시 && 새 && !파크골프갈곳){ var 자=(r.자리||[]).filter(function(z){ return z.이름===가[0]; })[0]||(r.자리||[])[0]; if(자 && r.시설코드 && r.장소코드) 파크골프갈곳={c:r.시설코드, p:r.장소코드, pl:자.번호, d:날.d, 곳:곳}; } 줄.push(곳+"은 "+(r.티타임수>1? 가.slice(0,3).map(파크골프티).join(", ")+(가.length>3?" 등 "+가.length+"개가":"이")+" 비어 있"+(살핌?"어요":"었어요") : "자리가 있"+(살핌?"어요":"었어요"))); }
+        else if(가.length){ 그날됨=true;
+          if(다시 && 새 && !파크골프갈곳){ var 자=(r.자리||[]).filter(function(z){ return z.이름===가[0]; })[0]||(r.자리||[])[0]; if(자 && r.시설코드 && r.장소코드) 파크골프갈곳={c:r.시설코드, p:r.장소코드, pl:자.번호, d:날.d, 곳:곳}; } 줄.push(곳+"은 "+(r.티타임수>1? 가.slice(0,3).map(파크골프티).join(", ")+(가.length>3?" 등 "+가.length+"개가":"이")+" 비어 있"+(살핌?"어요":"었어요") : "자리가 있"+(살핌?"어요":"었어요"))); }
         else if(e && e.수 && (e.수["마감"]||e.수["예약완료"])) 줄.push(곳+"은 그날 다 찼어요");
         else 줄.push(곳+"은 그날은 예약을 받지 않아요");
         if(!가.length || 늦음){ var 다음=Object.keys(날들).sort().filter(function(k){ return k>날.d && 된다(k); })[0]; if(다음 && (!가까운 || 다음<가까운.d)) 가까운={d:다음, 곳:곳}; } }
