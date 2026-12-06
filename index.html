@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="챙겨드림">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="cbdr-version" content="20261206114659">
+<meta name="cbdr-version" content="20261206115144">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&display=swap">
 <style>
 :root{--paper:#EDE8DD;--ink:#2A2B28;--sub:#6E675E;--mute:#9A8E80;--terra:#CF5F2A;--terra2:#A94A1D;--sheet:#F6F3EA;--line:rgba(90,70,50,.14);--green:#3F7A5C;--hl:rgba(255,196,80,.55)}
@@ -1088,7 +1088,11 @@ input.txt::placeholder{color:var(--mute)}
     if(글(x.정원)) p.push("정원 "+글(x.정원)+"명");
     var 자=자리값(x), 날=자리날(x);
     if(x.자리비공개) p.push("접수 전이라 자리 수는 아직 공개하지 않아요");   // 코덱스 V-B: 가족여성은 사이트가 일부러 숨긴다
-    else if(자!==null) p.push((자===0 ? "지금은 자리가 다 찼어요" : "인터넷 신청 자리 "+자+"개 남았어요")+(날?"("+날+")":""));
+    else if(자!==null){ var 닫힘_=공단접수닫힘(x)?true:!(지금상태(x)!==false || (지난확인(x) && !다음접수말(x) && x.시설!=="장안구민회관"));
+      /* 🆕 12/6 대표 「접수 기간이 아니라더니 아래엔 자리가 남았대 · 이건 무슨 상황」 — 접수가 닫혀 있으면 「신청 자리 남았어요」라고 하지 않는다 */
+      p.push(자===0 ? "지금은 자리가 다 찼어요"+(날?"("+날+")":"")
+        : 닫힘_ ? "지금 이 반에 빈자리는 "+자+"개 보이지만"+(날?"("+날+")":"")+", 신청은 접수 기간에만 받아요. 접수가 열리면 자리를 다시 확인해 드릴게요"
+        : "인터넷 신청 자리 "+자+"개 남았어요"+(날?"("+날+")":"")); }
     else if(묵은(x)){ var 전묵=시설전화(x.시설); p.push("이 반은 지금 남은 자리를 확인하지 못해서 제가 신청을 도와드릴 수 없어요"+(전묵?". 전화는 "+전묵+"이에요":"")); }   // 🔴 12/2 대표 「책임 없는 멘트」 — 「새로 확인되면 알려 드릴게요」로 미루지 않고 지금 할 수 있는 길(전화)
     else if(자리못봄(x) || !인터넷반(x)) p.push(인터넷안됨말(x));
     if(글(x.강사)) p.push(글(x.강사)+" 선생님");
