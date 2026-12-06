@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="챙겨드림">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="cbdr-version" content="20261206115834">
+<meta name="cbdr-version" content="20261206121001">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&display=swap">
 <style>
 :root{--paper:#EDE8DD;--ink:#2A2B28;--sub:#6E675E;--mute:#9A8E80;--terra:#CF5F2A;--terra2:#A94A1D;--sheet:#F6F3EA;--line:rgba(90,70,50,.14);--green:#3F7A5C;--hl:rgba(255,196,80,.55)}
@@ -2534,7 +2534,11 @@ input.txt::placeholder{color:var(--mute)}
   })();
   $("mic").addEventListener("click",function(){ if(listening) stop(); else start(); });
   $("totype").addEventListener("click",toType);
-  $("typedok").addEventListener("click",function(){ var v=$("typed").value.trim(); if(v){ $("ex1").hidden=false; $("ex1").textContent="“"+v+"”"; heard(v); } });
+  $("typedok").addEventListener("click",function(){ var v=$("typed").value.trim();
+    /* 🆕 12/6 홈 화면 앱 안에서도 진단을 켜고 끄게 — 적는 칸에 「진단」(끄기는 「진단끝」) */
+    if(/^진단(켜기?|켜줘)?$/.test(v.replace(/\s+/g,""))){ try{ localStorage.setItem("cbdr_진단","1"); }catch(e){} location.reload(); return; }
+    if(/^진단(끝|끄기|꺼줘)$/.test(v.replace(/\s+/g,""))){ try{ localStorage.removeItem("cbdr_진단"); }catch(e){} location.reload(); return; }
+    if(v){ $("ex1").hidden=false; $("ex1").textContent="“"+v+"”"; heard(v); } });
   $("typed").addEventListener("keydown",function(e){ if(e.key==="Enter") $("typedok").click(); });
   $("no").addEventListener("click",function(){ shutUp(); if(cur&&cur.type==="회원가입"){ PROFILE={}; saveProfile(); joinConfirm(cur.raw); return; } resetIdle(); show("s-idle"); speak("네, 다시 말씀해 주세요."); });
   $("infook").addEventListener("click",function(){ shutUp(); 이어듣기=null; 메뉴=null; 지금갈래=null; resetIdle(); show("s-idle"); });
