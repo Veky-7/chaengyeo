@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="챙겨드림">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="cbdr-version" content="20261206113645">
+<meta name="cbdr-version" content="20261206114659">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&display=swap">
 <style>
 :root{--paper:#EDE8DD;--ink:#2A2B28;--sub:#6E675E;--mute:#9A8E80;--terra:#CF5F2A;--terra2:#A94A1D;--sheet:#F6F3EA;--line:rgba(90,70,50,.14);--green:#3F7A5C;--hl:rgba(255,196,80,.55)}
@@ -370,6 +370,30 @@ input.txt::placeholder{color:var(--mute)}
 </div>
 <button id="stopsay" type="button" hidden>그만 읽기</button>
 
+<script>
+/* 🆕 12/6 대표 아이폰 「처음만 듣고 대답 안 함 · 다시 누르면 안 됨」 — 아이폰을 노트북에서 못 보니, 주소 끝에 #진단 을 붙여 열면 화면 아래에 마이크·목소리 기록이 뜬다(평소엔 아무것도 안 함) */
+(function(){ var on=/진단|%EC%A7%84%EB%8B%A8/.test(location.hash)||(function(){try{return localStorage.getItem("cbdr_진단")==="1"}catch(e){return false}})(); if(!on) return;
+  try{ localStorage.setItem("cbdr_진단","1"); }catch(e){}
+  var t0=Date.now(), box=null, 줄=[];
+  function 적(m){ 줄.push(((Date.now()-t0)/1000).toFixed(1)+" "+m); if(줄.length>40) 줄.shift(); if(box) box.textContent=줄.join("\n"); }
+  window.__진단=적;
+  document.addEventListener("DOMContentLoaded",function(){ box=document.createElement("pre"); box.style.cssText="position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;margin:0;padding:6px 8px;background:rgba(0,0,0,.82);color:#9f9;font:11px/1.35 monospace;z-index:99999;white-space:pre-wrap"; document.body.appendChild(box);
+    var b=document.createElement("button"); b.textContent="진단 끄기"; b.style.cssText="position:fixed;right:6px;bottom:calc(38vh + 6px);z-index:100000;font:12px sans-serif"; b.onclick=function(){ try{localStorage.removeItem("cbdr_진단")}catch(e){} location.hash=""; location.reload(); }; document.body.appendChild(b);
+    적("판 "+((document.querySelector('meta[name=cbdr-version]')||{}).content||"?")+" · 홈화면앱="+(!!navigator.standalone||matchMedia("(display-mode: standalone)").matches)+" · "+navigator.userAgent.replace(/^.*?\(/,"(").slice(0,90)); });
+  var S=window.SpeechRecognition||window.webkitSpeechRecognition, n=0;
+  if(S){ var W=function(){ var r=new S(), k=++n; ["start","audiostart","soundstart","speechstart","speechend","soundend","audioend","nomatch","end"].forEach(function(ev){ r.addEventListener(ev,function(){ 적("귀"+k+" "+ev); }); });
+      r.addEventListener("result",function(e){ var x=e.results[e.results.length-1]; 적("귀"+k+" result "+(x&&x.isFinal?"끝":"중간")+" “"+(x&&x[0]&&x[0].transcript||"")+"”"); });
+      r.addEventListener("error",function(e){ 적("귀"+k+" ❌error "+e.error+" "+(e.message||"")); });
+      var st=r.start, sp=r.stop, ab=r.abort; r.start=function(){ 적("귀"+k+" start() 부름"); try{ return st.apply(r,arguments); }catch(e){ 적("귀"+k+" ❌start 실패 "+(e.name||e)); throw e; } }; r.stop=function(){ 적("귀"+k+" stop()"); return sp.apply(r,arguments); }; r.abort=function(){ 적("귀"+k+" abort()"); return ab.apply(r,arguments); };
+      return r; };
+    W.prototype=S.prototype; window.SpeechRecognition=window.webkitSpeechRecognition=W; 적("인식기 있음"); } else 적("❌ 인식기 없음");
+  try{ var ss=window.speechSynthesis, sk=ss.speak.bind(ss), cn=ss.cancel.bind(ss);
+    ss.speak=function(u){ var t=String(u.text||"").slice(0,24); 적("입 speak “"+t+"” 소리="+u.volume); try{ u.addEventListener("start",function(){ 적("입 start “"+t+"”"); }); u.addEventListener("end",function(){ 적("입 end “"+t+"”"); }); u.addEventListener("error",function(e){ 적("입 ❌error "+(e.error||"")+" “"+t+"”"); }); }catch(e){} return sk(u); };
+    ss.cancel=function(){ 적("입 cancel (말하는중="+ss.speaking+")"); return cn(); };
+  }catch(e){ 적("입 감시 실패 "+e); }
+  document.addEventListener("click",function(ev){ var b=ev.target.closest("button"); if(b) 적("👆 "+(b.id||b.className||"단추")+" "+(b.textContent||"").trim().slice(0,12)); },true);
+})();
+</script>
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)};
