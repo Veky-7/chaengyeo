@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="챙겨드림">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="cbdr-version" content="20261206115144">
+<meta name="cbdr-version" content="20261206115834">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&display=swap">
 <style>
 :root{--paper:#EDE8DD;--ink:#2A2B28;--sub:#6E675E;--mute:#9A8E80;--terra:#CF5F2A;--terra2:#A94A1D;--sheet:#F6F3EA;--line:rgba(90,70,50,.14);--green:#3F7A5C;--hl:rgba(255,196,80,.55)}
@@ -803,7 +803,7 @@ input.txt::placeholder{color:var(--mute)}
   // 코덱스 X-A2: 예약번호는 있는데 이번 달 예약 목록에서 못 찾은 반(자리 모름) — 신청을 권하지 않는다 · 장안은 자리를 원래 안 받는다
   // 코덱스 1004 2차 P0: 오래돼서 「모름」이 된 반에 신청 버튼이 그대로 나왔다(자리확인이 남아 있어서) → 오래된 반도 「제가 못 넣는 반」 · 장안은 원래 자리·상태 없이 넣는다
   function 묵은(x){ return !!(x && x.예약번호 && x.시설!=="장안구민회관" && 오래됨(x)); }
-  function 확실못함(x){ return 묵은(x) || 자리못봄(x) || 지금상태(x)===false || 지금상태(x)==="이미" || 웹장안(x) || (꽉참(x) && !지난확인(x)); }   // 12/2 고르는 목록에서 뺄 반
+  function 확실못함(x){ return 묵은(x) || 자리못봄(x) || 지금상태(x)===false || 공단접수닫힘(x) ||   /* 🔴 12/6 대표 「접수 기간 아닌데 고르라 하고 들어가면 접수 기간 아니라니 · 계속 지적했잖아」 — 의왕 등 공단 접수 닫힘도 목록에서 뺀다 */ 지금상태(x)==="이미" || 웹장안(x) || (꽉참(x) && !지난확인(x)); }   // 12/2 고르는 목록에서 뺄 반
   function 자리못봄(x){ return 묵은(x) || !!(x && x.예약번호 && x.시설!=="장안구민회관" && !x.자리비공개 && 자리값(x)===null && x.자리확인==null); }
   function 웹장안(x){ return false; }   // 10/27 아침: 서버(신청받기.판정_장안)가 장안(/jacc)도 결제 앞까지 간다(09:08 실측) — 웹 판도 탭처럼 신청. 다시 막아야 하면 여기만
   function 자리날(x){ var m=String(x.자리확인||"").match(/^\d{4}-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/); if(!m) return ""; var 시=m[3]!=null?+m[3]:null, 분=m[4]!=null?+m[4]:0;   // 🆕 10/30: 날짜만 말하면 「오늘 기준」이 정확한 줄 안다 → 몇 시 기준인지까지
@@ -1045,7 +1045,7 @@ input.txt::placeholder{color:var(--mute)}
         var 이름=곳.map(function(f){ return 짧은곳(L.filter(function(x){ return x.시설===f; })[0]); }).join(", ");
         var 까닭=L.every(function(x){ return 묵은(x)||자리못봄(x); }) ? "지금은 남은 자리를 확인하지 못해서 제가 신청을 도와드릴 수 없어요"
                 : L.every(function(x){ return 꽉참(x); }) ? "지금 자리가 다 찼어요"
-                : L.every(function(x){ return 지금상태(x)===false; }) ? "지금은 접수 기간이 아니에요"+(다음접수말(L[0])||". 다음 접수 날짜는 아직 안 올라왔어요")
+                : L.every(function(x){ return 지금상태(x)===false || 공단접수닫힘(x); }) ? "지금은 접수 기간이 아니에요"+((공단접수닫힘(L[0])?공단다음접수말():다음접수말(L[0]))||". 다음 접수 날짜는 아직 안 올라왔어요")
                 : L.every(function(x){ return 지금상태(x)==="이미"; }) ? "이미 신청하셨어요" : "지금은 신청할 수 있는 반이 없어요";
         var 전=곳.length===1?시설전화(곳[0]):"";
         var 상자=$("infopick"); if(상자){ 상자.innerHTML=""; 상자.hidden=true; } if($("infomore")) $("infomore").hidden=true;
@@ -1090,9 +1090,9 @@ input.txt::placeholder{color:var(--mute)}
     if(x.자리비공개) p.push("접수 전이라 자리 수는 아직 공개하지 않아요");   // 코덱스 V-B: 가족여성은 사이트가 일부러 숨긴다
     else if(자!==null){ var 닫힘_=공단접수닫힘(x)?true:!(지금상태(x)!==false || (지난확인(x) && !다음접수말(x) && x.시설!=="장안구민회관"));
       /* 🆕 12/6 대표 「접수 기간이 아니라더니 아래엔 자리가 남았대 · 이건 무슨 상황」 — 접수가 닫혀 있으면 「신청 자리 남았어요」라고 하지 않는다 */
-      p.push(자===0 ? "지금은 자리가 다 찼어요"+(날?"("+날+")":"")
-        : 닫힘_ ? "지금 이 반에 빈자리는 "+자+"개 보이지만"+(날?"("+날+")":"")+", 신청은 접수 기간에만 받아요. 접수가 열리면 자리를 다시 확인해 드릴게요"
-        : "인터넷 신청 자리 "+자+"개 남았어요"+(날?"("+날+")":"")); }
+      p.push(닫힘_ ? null : 자===0 ? "지금은 자리가 다 찼어요"+(날?"("+날+")":"")
+        : false ? null   /* 12/6 대표 「접수 기간 아닌데 빈자리 안내는 필요 없다 · 다 빼」 */
+        : "인터넷 신청 자리 "+자+"개 남았어요"+(날?"("+날+")":"")); if(p[p.length-1]===null) p.pop(); }
     else if(묵은(x)){ var 전묵=시설전화(x.시설); p.push("이 반은 지금 남은 자리를 확인하지 못해서 제가 신청을 도와드릴 수 없어요"+(전묵?". 전화는 "+전묵+"이에요":"")); }   // 🔴 12/2 대표 「책임 없는 멘트」 — 「새로 확인되면 알려 드릴게요」로 미루지 않고 지금 할 수 있는 길(전화)
     else if(자리못봄(x) || !인터넷반(x)) p.push(인터넷안됨말(x));
     if(글(x.강사)) p.push(글(x.강사)+" 선생님");
