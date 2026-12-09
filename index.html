@@ -405,7 +405,7 @@ input.txt::placeholder{color:var(--mute)}
   var 지금공단=공단표[고른공단]?고른공단:"수원";
   var 사이트이름=지금공단+" 예약 사이트";   // 🆕 12/2 의왕 화면에 「수원 예약 사이트」가 나오던 것
   function 내것키(k){ return 지금공단==="수원" ? "cbdr_"+k : "cbdr_"+k+"_"+지금공단; }   // 🆕 12/1 코덱스: 찜·신청 내역이 공단끼리 섞임 → 공단별 저장 칸(수원은 예전 칸 그대로 · 기존 찜 유지)
-  function 목록주소(){ var f=공단표[지금공단].파일; if(지금공단==="수원" || /github\.io$/.test(location.hostname)) return f; return "https://veky-7.github.io/chaengyeo/"+encodeURIComponent(f); }   // 탭은 수원 수첩만 몸에 지니고 있어서 다른 공단은 공개 주소에서 받는다
+  function 목록주소(){ var f=공단표[지금공단].파일; if(/github\.io$/.test(location.hostname)) return f; return "https://veky-7.github.io/chaengyeo/"+encodeURIComponent(f); }   // 🆕 12/9 대표 「왜 매번 물어봐야 최신판이야」 → 탭 앱도 수원까지 열 때마다 공개 주소에서 오늘 강좌표를 받는다(못 받으면 몸에 지닌 목록 그대로)
   function 공단고르기화면(처음){
     var 판=document.getElementById("gongdanpick"); if(판) 판.remove();
     판=document.createElement("div"); 판.id="gongdanpick";
