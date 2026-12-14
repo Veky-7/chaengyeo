@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="챙겨드림">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="cbdr-version" content="20261206121001">
+<meta name="cbdr-version" content="20261214194735">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&display=swap">
 <style>
 :root{--paper:#EDE8DD;--ink:#2A2B28;--sub:#6E675E;--mute:#9A8E80;--terra:#CF5F2A;--terra2:#A94A1D;--sheet:#F6F3EA;--line:rgba(90,70,50,.14);--green:#3F7A5C;--hl:rgba(255,196,80,.55)}
@@ -2673,6 +2673,15 @@ input.txt::placeholder{color:var(--mute)}
     $("res-next").textContent=(y.언제?y.언제+"에 가시면 돼요.":"수업 날짜에 가시면 돼요."); $("res-note").textContent="취소하시려면 아래 「취소하러 가기」를 누르시거나 「취소해 줘」라고 말씀하세요.";
     var p=document.getElementById("cbdr-pay"); if(p) p.hidden=true; var g=$("resgo"); if(g) g.hidden=true; 취소단추(y); show("s-result"); speak((y.곳?y.곳+" ":"")+y.이름+". "+$("res-next").textContent); }
   window.__cbdrInfo=function(m,t){ try{ info(m,"",t); return "ok"; }catch(e){ return "err "+e; } };   // 앱(자바)이 큰 안내 화면을 띄울 때
+  // 🆕 12/14 대표 대본 약속 「취소 기간이 지나면 센터 전화 안내」 — 수원 창 「수강을 취소 할 수 있는 기간이 지났기 때문에 불가능합니다」를 앱(자바)이 알아채면 부른다
+  //   곳 = 앱이 넘긴 시설 이름(짧은 이름이어도 됨) → 수첩 「시설전화」로 큰 전화 단추 · 전화번호를 못 찾으면 단추 없이 안내만
+  function 온시설이름(곳){ 곳=String(곳||"").replace(/\s+/g,""); if(!곳) return ""; var 후=[]; if(시설전화표) for(var f in 시설전화표) if(시설전화표.hasOwnProperty(f)&&f.charAt(0)!=="_") 후.push(f);
+    if(시설별칭) for(var g in 시설별칭) if(시설별칭.hasOwnProperty(g)&&후.indexOf(g)<0) 후.push(g);
+    for(var i=0;i<후.length;i++){ var f2=후[i]; if(f2===곳||f2.indexOf(곳)>=0||곳.indexOf(f2)>=0) return f2; var al=(시설별칭&&시설별칭[f2])||[]; for(var k=0;k<al.length;k++) if(al[k]===곳) return f2; }
+    return ""; }
+  window.__cbdr취소기간끝=function(곳){ try{ var f=온시설이름(곳), 전=f?시설전화(f):"";
+    var 말="취소할 수 있는 기간이 지나서 챙겨드림으로는 취소가 안 돼요. "+(f?f+"에 ":"센터에 ")+"전화하시면 도와드려요."+(전?" 전화는 "+전+"이에요.":"");
+    info(말, 전, "취소 기간이<br>지났어요"); return "ok "+(전||"nophone"); }catch(e){ return "err "+e; } };
   // 🆕 11/02 취소가 사이트에 「신청취소」로 적히면 앱이 부른다 → 「취소됐어요」 + 신청함에서 뺌
   window.__cbdr취소끝=function(이름){ try{ var 내=JSON.parse(localStorage.getItem(내것키("내강좌"))||"[]"), 뺀=null, 핵=function(x){ return String(x||"").replace(/^\d+월 \d+일 /,"").replace(/^\d{1,2}\.\s*\d{1,2}\.\s*/,"").replace(/\s+/g,""); };
     if(내.filter(function(y){ return y.상태!=="취소" && (핵(y.이름)===핵(이름) || 핵(y.원과목)===핵(이름)); }).length>1){ info("같은 이름의 강좌가 여러 개라 이 폰의 내역은 바꾸지 않았어요. 사이트 수강내역에서 확인해 주세요.","","취소 내역 확인"); return "ambiguous"; }
