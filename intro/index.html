@@ -125,6 +125,28 @@ section{padding:64px 0}
 .namecard a{display:block;margin-top:6px;font-weight:800;font-size:18px;color:var(--n);text-decoration:none}
 footer{text-align:center;color:#9AA1AC;font-size:13px;padding:26px 0 46px;line-height:1.7}
 
+
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.kpi .card{padding:20px 20px 18px}
+.kpi .num{font-size:46px}
+.kpi .lab{margin-top:8px;font-size:14px;line-height:1.45}
+.ip{padding:26px 24px;margin-top:14px;position:relative;overflow:hidden}
+.ip img{position:absolute;right:14px;top:14px;width:70px;opacity:.95}
+.ip h3{font-size:18px;font-weight:800;color:#F7F1E8}
+.ip ul{margin-top:8px}.ip ul{margin-top:14px}.ip li{list-style:none;font-size:14px;color:#C9D0DA;padding:12px 0;line-height:1.5;border-top:1px solid rgba(255,255,255,.12)}
+.ip li b{display:block;color:#F7F1E8;font-family:'Paper';font-weight:900;font-size:19px;letter-spacing:.02em;margin:2px 0}
+.ip li em{font-style:normal;color:#F4C9A8;font-weight:800;font-size:13px}
+@media (min-width:880px){.kpi{grid-template-columns:repeat(4,1fr)}}
+
+.fit{padding:28px 24px;margin-top:18px}
+.fit h3{font-family:'NSerif';font-weight:900;font-size:clamp(22px,5.8vw,30px);line-height:1.35}
+.fit p{font-size:15px;color:var(--sub);margin-top:10px;line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{background:#F3ECE2;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px}
+.proof{display:grid;gap:10px;margin-top:18px}
+.proof div{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--sub);line-height:1.5}
+.proof b{color:var(--n);font-weight:800}
+.proof i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--o);display:grid;place-items:center;margin-top:1px}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
 .rv.on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
@@ -240,6 +262,28 @@ footer{text-align:center;color:#9AA1AC;font-size:13px;padding:26px 0 46px;line-h
 
 <section style="padding-top:20px">
  <div class="w rv">
+  <span class="pill o">준비된 팀</span>
+  <h2 class="ttl">이미 만들고,<br>지켜 두었습니다</h2>
+  <div class="kpi">
+   <div class="card"><div class="num">2<u>곳</u></div><div class="lab">실제 공공 강좌<br>사이트에서 확인</div></div>
+   <div class="card"><div class="num">5<u>단계</u></div><div class="lab">가입부터 탈퇴까지<br>실제로 확인</div></div>
+   <div class="card"><div class="num">3<u>건</u></div><div class="lab">특허 2건 · 상표 1건<br>출원 완료</div></div>
+   <div class="card"><div class="num">4<u>번</u></div><div class="lab">하루에 강좌표를<br>서버가 새로 받아 옴</div></div>
+  </div>
+  <div class="navy ip">
+   <img class="sh" src="img/deal.webp" alt="">
+   <div><h3>특허·상표로 지켜 둔 것</h3><ul>
+    <li><em>특허 · 우선심사 신청</em><b>10-2026-0227949</b>어르신 신청을 돕되, 결제 앞에서 멈추는 방식</li>
+    <li><em>특허</em><b>10-2026-0260889</b>시설마다 다른 예약 규칙 판정(파크골프 등)</li>
+    <li><em>상표 「챙겨드림」</em><b>40-2026-0245471</b></li>
+   </ul></div>
+  </div>
+  <p class="src">「모두의 AI 실험실」 본선 진출 · 2026.12</p>
+ </div>
+</section>
+
+<section style="padding-top:20px">
+ <div class="w rv">
   <span class="pill o">공단·지자체와 함께</span>
   <h2 class="ttl">어르신은 직접 신청하고,<br>공단은 빈자리를 채웁니다</h2>
   <div class="two">
@@ -255,6 +299,16 @@ footer{text-align:center;color:#9AA1AC;font-size:13px;padding:26px 0 46px;line-h
      <div class="card"><h3><span class="pill o" style="font-size:13px;padding:6px 12px">챙겨드림</span>만들고, 지키고, 책임집니다</h3><ul><li>그 공단 사이트에 맞춘 연결 개발</li><li>서버·AI·유지보수 · 사용 현황 정기 보고</li></ul></div>
     </div>
     <div class="navy plain"><img class="sh" src="img/card.webp" alt=""><div><b>어르신 결제 돈은<br>챙겨드림을 거치지 않습니다</b><span>중개 수수료 없음 · 카드번호는 묻지도, 넣지도 않습니다</span></div></div>
+   </div>
+  </div>
+  <div class="card fit">
+   <span class="pill n">맞춤 설계</span>
+   <h3 style="margin-top:14px">우리 공단에 맞춰,<br>요청하시는 대로 설계합니다</h3>
+   <p>공단마다 사이트도, 접수 방식도, 시설 규칙도 다릅니다. 챙겨드림은 한 가지 틀을 그대로 얹지 않고, 그 공단의 방식에 맞춰 만듭니다.</p>
+   <div class="chips"><span>시설·강좌 종류</span><span>선착순·추첨·재등록</span><span>시설 예약 규칙</span><span>안내 문구·말투</span><span>공단 이름으로 제공</span><span>관리자 화면 항목</span></div>
+   <div class="proof">
+    <div><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>서로 다른 두 공단 사이트</b> — 수원도시공사·의왕도시공사, 각각의 화면 흐름에 맞춰 연결했습니다</span></div>
+    <div><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>시설마다 다른 예약 규칙</b> — 파크골프처럼 까다로운 규칙도 그 시설 기준대로 판정합니다(특허 출원)</span></div>
    </div>
   </div>
  </div>
