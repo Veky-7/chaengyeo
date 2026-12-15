@@ -400,27 +400,43 @@ input.txt::placeholder{color:var(--mute)}
   var NAME=(function(){try{var q=new URLSearchParams(location.search).get("n");if(q){try{localStorage.setItem("cbdr_name",q)}catch(e){}return q}return localStorage.getItem("cbdr_name")||"어르신"}catch(e){return "어르신"}})();
   // 🆕 12/1 대표 「협약한 공단을 첫 화면에 고르게 · 앱은 하나 · 그 공단만 설정 · 오른쪽 위에 공단명·어르신 이름」
   //   공단마다 수첩 파일 하나(서버가 하루 4번 만든다) — 고른 공단의 파일만 받아서 다른 공단 강좌가 섞이지 않는다
-  var 공단표={"수원":{이름:"수원도시공사",곳:"수원시",파일:"목록.json"},"의왕":{이름:"의왕도시공사",곳:"의왕시",파일:"목록_의왕.json"}};
+  // 🆕 12/16 대표 「스포와이즈 쓰는 곳 다 세팅」 → 18곳(광주도시관리공사는 해외 접속을 막아 깃허브 서버가 못 받음 → 뺌) · 지역부터 고른다 · 도움 = 신청 화면까지 돕는 길이 있는 곳(의왕) · 나머지는 강좌 찾기·접수 안내만(수첩 = 서버가 매일 새벽 1번)
+  var 공단표={"수원":{이름:"수원도시공사",곳:"수원시",파일:"목록.json",지역:"경기"},"의왕":{이름:"의왕도시공사",곳:"의왕시",파일:"목록_의왕.json",지역:"경기",도움:1},
+    "군포":{이름:"군포도시공사",곳:"군포시",지역:"경기"},"부천":{이름:"부천도시공사",곳:"부천시",지역:"경기"},"과천":{이름:"과천도시공사",곳:"과천시",지역:"경기"},
+    "시흥":{이름:"시흥도시공사",곳:"시흥시",지역:"경기"},"오산":{이름:"오산도시공사",곳:"오산시",지역:"경기"},"평택":{이름:"평택시 공공체육시설",곳:"평택시",지역:"경기"},
+    "중구":{이름:"중구시설관리공단",곳:"서울 중구",지역:"서울"},"성동":{이름:"성동구도시관리공단",곳:"서울 성동구",지역:"서울"},"은평":{이름:"은평구시설관리공단",곳:"서울 은평구",지역:"서울"},
+    "강북":{이름:"강북구도시관리공단",곳:"서울 강북구",지역:"서울"},"동대문":{이름:"동대문구시설관리공단",곳:"서울 동대문구",지역:"서울"},"노원":{이름:"노원구서비스공단",곳:"서울 노원구",지역:"서울"},
+    "종로":{이름:"종로구시설관리공단",곳:"서울 종로구",지역:"서울"},"구로":{이름:"구로구시설관리공단",곳:"서울 구로구",지역:"서울"},"강남":{이름:"강남구 통합예약",곳:"서울 강남구",지역:"서울"},
+    "부산":{이름:"부산시설공단",곳:"부산시",지역:"부산"}};
+  Object.keys(공단표).forEach(function(k){ if(!공단표[k].파일) 공단표[k].파일="목록_"+k+".json"; });
   var 고른공단=(function(){try{return localStorage.getItem("cbdr_gongdan")||""}catch(e){return ""}})();
   var 지금공단=공단표[고른공단]?고른공단:"수원";
   var 사이트이름=지금공단+" 예약 사이트";   // 🆕 12/2 의왕 화면에 「수원 예약 사이트」가 나오던 것
   function 내것키(k){ return 지금공단==="수원" ? "cbdr_"+k : "cbdr_"+k+"_"+지금공단; }   // 🆕 12/1 코덱스: 찜·신청 내역이 공단끼리 섞임 → 공단별 저장 칸(수원은 예전 칸 그대로 · 기존 찜 유지)
   function 목록주소(){ var f=공단표[지금공단].파일; if(/github\.io$/.test(location.hostname)) return f; return "https://veky-7.github.io/chaengyeo/"+encodeURIComponent(f); }   // 🆕 12/9 대표 「왜 매번 물어봐야 최신판이야」 → 탭 앱도 수원까지 열 때마다 공개 주소에서 오늘 강좌표를 받는다(못 받으면 몸에 지닌 목록 그대로)
-  function 공단고르기화면(처음){
+  function 공단고르기화면(처음, 고른지역){
     var 판=document.getElementById("gongdanpick"); if(판) 판.remove();
     판=document.createElement("div"); 판.id="gongdanpick";
     판.style.cssText="position:fixed;inset:0;z-index:9999;background:var(--paper);overflow-y:auto;display:flex;justify-content:center;padding:28px 18px";
     var 안="<div style='width:100%;max-width:460px'><div class='note' style='letter-spacing:.12em;margin-bottom:22px'>"+(처음?"처음 준비":"공단 바꾸기")+"</div>"
       +"<h1 class='pen'>어느 공단을<br>쓰세요?</h1>"
       +"<svg class='under' width='150' height='14' viewBox='0 0 150 14' fill='none'><path d='M2 9 C 30 3, 67.5 12, 105 6 S 144 9, 148 5' stroke='#CF5F2A' stroke-width='3.5' stroke-linecap='round'/></svg>"
-      +"<div class='lead' style='margin:10px 0 18px'>사시는 동네 공단을 눌러 주세요.<br>나중에 위쪽 이름을 누르면 바꿀 수 있어요.</div>";
-    Object.keys(공단표).forEach(function(k,i){ var 고름=(k===지금공단 && !처음);
+      +"<div class='lead' style='margin:10px 0 18px'>"+(고른지역?고른지역+"에서 사시는 동네 공단을 눌러 주세요.":"먼저 사시는 지역을 눌러 주세요.")+"<br>나중에 위쪽 이름을 누르면 바꿀 수 있어요.</div>";
+    var 지역들=["서울","경기","부산"];
+    if(!고른지역){ 지역들.forEach(function(g,i){ var n=Object.keys(공단표).filter(function(k){ return 공단표[k].지역===g; }).length;
+        안+="<button type='button' class='sheet' data-region='"+g+"' style='display:flex;align-items:center;gap:16px;width:100%;border:0;text-align:left;margin:0 0 16px;padding:16px 18px;cursor:pointer;font-family:inherit;color:var(--ink);transform:rotate("+(i%2?".4":"-.4")+"deg)'>"
+          +"<span style='flex:none;width:50px;height:50px;border-radius:50%;background:var(--terra);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700'>"+(i+1)+"</span>"
+          +"<span><span class='say pen' style='display:block;font-size:36px;padding:0'>"+g+"</span><span class='note' style='font-size:18px'>"+n+"곳"+(공단표[지금공단].지역===g && !처음?" · 지금 쓰는 곳 있음":"")+"</span></span></button>"; }); }
+    else 안+="<button type='button' class='link' data-region-back='1' style='display:block;margin:0 0 14px'>← 지역 다시 고르기</button>";
+    if(고른지역) Object.keys(공단표).filter(function(k){ return 공단표[k].지역===고른지역; }).forEach(function(k,i){ var 고름=(k===지금공단 && !처음);
       안+="<button type='button' class='sheet' data-gd='"+k+"' style='display:flex;align-items:center;gap:16px;width:100%;border:0;text-align:left;margin:0 0 16px;padding:16px 18px;cursor:pointer;font-family:inherit;color:var(--ink);transform:rotate("+(i%2?".5":"-.5")+"deg);"+(고름?"outline:3px solid var(--terra);outline-offset:-3px;":"")+"'>"
         +"<span style='flex:none;width:50px;height:50px;border-radius:50%;background:var(--terra);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700'>"+(i+1)+"</span>"
-        +"<span><span class='say pen' style='display:block;font-size:36px;padding:0'>"+공단표[k].이름+"</span><span class='note' style='font-size:18px'>"+공단표[k].곳+(고름?" · 지금 쓰는 곳":"")+"</span></span></button>"; });
+        +"<span><span class='say pen' style='display:block;font-size:"+(공단표[k].이름.length>7?28:36)+"px;padding:0'>"+공단표[k].이름+"</span><span class='note' style='font-size:18px'>"+공단표[k].곳+(고름?" · 지금 쓰는 곳":"")+"</span></span></button>"; });
     if(!처음) 안+="<button type='button' class='link' data-gd-name='1' style='display:block;margin:6px auto'>이름 바꾸기</button><button type='button' class='btn' data-gd-close='1' style='margin-top:14px'>닫기</button>";
     판.innerHTML=안+"</div>";
     판.addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return;
+      if(b.getAttribute("data-region")){ 공단고르기화면(처음, b.getAttribute("data-region")); return; }
+      if(b.getAttribute("data-region-back")){ 공단고르기화면(처음); return; }
       if(b.getAttribute("data-gd")){ try{localStorage.setItem("cbdr_gongdan",b.getAttribute("data-gd"))}catch(x){} location.reload(); }
       else if(b.getAttribute("data-gd-close")) 판.remove();
       else if(b.getAttribute("data-gd-name")){ var v=window.prompt("누구 이름으로 쓸까요?",NAME); if(v&&v.trim()){ try{localStorage.setItem("cbdr_name",v.trim())}catch(x){} location.href=location.pathname+"?n="+encodeURIComponent(v.trim()); } } });
@@ -503,8 +519,8 @@ input.txt::placeholder{color:var(--mute)}
     var 율=(h.율!=null && h.율!=="" && !isNaN(+h.율))?+h.율:50,   /* 11/02 팀AI(GPT): 율 0을 50으로 바꾸던 것 */ 값=Math.round(v*(100-율)/100/10)*10;
     return (h.나이||65)+"세 이상은 "+String(값).replace(/\B(?=(\d{3})+(?!\d))/g,",")+"원";   // 할인은 신청 직전 실제 화면에서 다시 본다(1급 자료)
   }
-  function 은는(w){ var 끝=w.charAt(w.length-1); if(/\d/.test(끝)) return w+("013678".indexOf(끝)>=0?"은":"는");   // 10/3: 「탁구1는」 → 「탁구1은」
-    var c=w.charCodeAt(w.length-1); var 받침=(c>=0xAC00&&c<=0xD7A3)&&((c-0xAC00)%28)!==0; return w+(받침?"은":"는"); }
+  function 은는(w){ var 끝말=String(w).replace(/\s*\([^)]*\)\s*$/,"")||String(w); var 끝=끝말.charAt(끝말.length-1);   // 🆕 12/16 「과천시민회관(체육)는」 — 괄호 앞 글자로 본다 if(/\d/.test(끝)) return w+("013678".indexOf(끝)>=0?"은":"는");   // 10/3: 「탁구1는」 → 「탁구1은」
+    var c=끝말.charCodeAt(끝말.length-1); var 받침=(c>=0xAC00&&c<=0xD7A3)&&((c-0xAC00)%28)!==0; return w+(받침?"은":"는"); }
   // 「확인해서 알려드릴게요」는 약속이다 — 못 답한 물음을 서버에 올려 둔다
   function 이름표(){ var h=2166136261; for(var i=0;i<NAME.length;i++){ h^=NAME.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } return "p"+h.toString(16); }
   function 나에게(d){ return !d.받는사람 || d.받는사람===NAME || d.받는사람===이름표(); }
@@ -790,8 +806,8 @@ input.txt::placeholder{color:var(--mute)}
     return OPEN.some(function(o){ return o.시설===x.시설 && 종목같나(o,x) && /^\d{4}-\d{2}-\d{2}$/.test(o.시작||"") && /^\d{4}-\d{2}-\d{2}$/.test(o.마감||"") && o.시작<=오늘 && 오늘<=o.마감 && !(/스포츠/.test(o.출처||"") && x.쌍 && String(x.쌍[2])==="1"); }); }catch(e){ return false; } }   // 🆕 10/27: 장안 「스포츠시설」 공지(수영·스쿼시 10/27~31)가 장안 문화강좌(쌍 구분 1 · 경락 등)까지 「모름」으로 열었다 → 스포츠 공지는 문화강좌에 안 씀
   function 지금상태(x){ if(!x || x.신청상태==null || String(x.신청상태).trim()==="" || !날짜값(x.자리확인) || 오래됨(x)) return null; if(typeof 살핌!=="undefined" && 살핌 && 살핌.못봄[x.시설] && 지난확인(x)) return null;   /* 🔴 10/31 사이트 확인 실패 = 모름 */ var v=+x.신청상태; if(v===2||v===3||v===4) return true; if(v===0||v===1) return "이미"; if(지난확인(x)) return null; return false; }   // 🔴 10/31: 방금(30분 안) 사이트에 물어 닫혀 있으면 공지 날짜와 상관없이 닫힘
   var 접수규칙=null;   // 🆕 12/3 대표 아이폰 「의왕 신청하기 버튼이 없는게 맞니」 — 의왕은 공개 목록이 반마다 「접수종료/접수중」을 준다
-  function 공단접수닫힘(x){ return 지금공단!=="수원" && !!(x && x.공단예약번호) && /종료|마감|예정|대기|불가/.test(String(x.접수||"")); }
-  function 공단다음접수말(){ try{ if(!접수규칙||!접수규칙.재등록) return ""; var t=new Date(Date.now()+(typeof 서버차==="number"?서버차:0)); var d=t.getDate(), m=t.getMonth()+1, a=접수규칙.재등록[0], b=접수규칙.재등록[1], n=접수규칙.신규;
+  function 공단접수닫힘(x){ return 지금공단!=="수원" && !!(x && x.공단예약번호) && (x.신청상태===-1 || /종료|마감|예정|대기|불가|준비|재등록|현장|확인 안 됨/.test(String(x.접수||""))); }
+  function 공단다음접수말(){ try{ if(!접수규칙||!접수규칙.재등록) return 공단표[지금공단].도움 ? "" : ". 다음 접수 날짜는 "+공단표[지금공단].이름+" 예약 사이트 공지에서 확인해 주세요";   // 🆕 12/16 접수 날짜를 읽지 않는 공단 — 「아직 안 올라왔어요」라고 단정하지 않는다 var t=new Date(Date.now()+(typeof 서버차==="number"?서버차:0)); var d=t.getDate(), m=t.getMonth()+1, a=접수규칙.재등록[0], b=접수규칙.재등록[1], n=접수규칙.신규;
       var 다음달=(m%12)+1, 끝=new Date(t.getFullYear(), m, 0).getDate();
       if(d<=b) return ". "+다음달+"월 반은 다니시던 분은 "+m+"월 "+(d<a?a+"일부터 ":"")+b+"일까지, 처음 오시는 분은 "+m+"월 "+n+"일부터 신청하실 수 있어요";
       if(d<n) return ". "+다음달+"월 반은 처음 오시는 분이 "+m+"월 "+n+"일부터 신청하실 수 있어요";
@@ -1530,9 +1546,18 @@ input.txt::placeholder{color:var(--mute)}
     지금갈래={이름:"비슷한 반", 목록:비슷, 신청:true}; 이어듣기=(비슷.length>n비)?{목록:비슷, 다음:n비, 말머리:"비슷한 반은"}:null; 들은강좌=null;
     info(말비, "", 제목||"자리가<br>다 찼어요"); 단추들(비슷.slice(0,n비), 0, true, 곳비); $("infomore").hidden=!이어듣기; return true;
   }
+  function 공단접수말(x){ var a=String((x&&x.접수)||""), 때=""; var m=String((x&&x.자리확인)||"").match(/^\d{4}-(\d{2})-(\d{2})/); if(m) 때=" ("+(+m[1])+"월 "+(+m[2])+"일 확인)";
+    if(a==="접수중") return (x.신청상태===0?"지금 접수 중인데 자리가 다 찼어요":"지금 인터넷 접수 중이에요")+때+".";
+    if(/대기/.test(a)||/정원 참/.test(a)) return "지금은 자리가 다 차서 대기 신청만 받아요"+때+".";
+    if(/재등록/.test(a)) return "지금은 다니던 분들이 다시 등록하는 기간이에요"+때+".";
+    if(/현장/.test(a)) return "이 반은 현장에서 접수해요"+때+".";
+    if(/준비/.test(a)) return "아직 접수가 시작되지 않았어요"+때+".";
+    if(/종료/.test(a)) return "이번 접수는 끝났어요"+때+".";
+    return "접수 상태를 확인하지 못했어요."; }
   function 강좌신청확인(x, raw){
     var 말=(x.시설+" "+(달말(x)?달말(x)+" ":"")+(x.과목||"")+" "+(x.요일||"")+" "+(x.시간||"")).replace(/\s+/g," ").trim();   // 코덱스 1004 C2: 확인 말에도 「11월 강좌」
-    if(지금공단!=="수원" && x.공단예약번호){ 들은강좌=null; var 카=(OPEN||[]).filter(function(o){ return o.시설===x.시설; })[0]; info(말+"은 "+공단표[지금공단].이름+" 강좌예요. "+(카&&카.구조?카.구조+" ":"")+"접수 기간이 되면 신청 화면까지 제가 도와 드릴게요.", 시설전화(x.시설), "접수 날짜"); return; }   // 🆕 12/1 의왕 신청 길은 접수 기간(재등록 18~23일·신규 26일~)에 붙인다 — 수원 예약번호 길로 보내지 않는다
+    if(지금공단!=="수원" && x.공단예약번호){ 들은강좌=null; var 카=(OPEN||[]).filter(function(o){ return o.시설===x.시설; })[0]; if(!공단표[지금공단].도움){ info(말+"은 "+공단표[지금공단].이름+" 강좌예요. "+공단접수말(x)+" 신청은 "+공단표[지금공단].이름+" 예약 사이트에서 하실 수 있어요. 이 공단은 아직 제가 신청 화면까지 도와 드리지는 못해요.", 시설전화(x.시설), "접수 안내"); return; }   // 🆕 12/16 새로 넣은 공단 — 지킬 수 없는 「도와 드릴게요」 약속을 하지 않는다
+      info(말+"은 "+공단표[지금공단].이름+" 강좌예요. "+(카&&카.구조?카.구조+" ":"")+"접수 기간이 되면 신청 화면까지 제가 도와 드릴게요.", 시설전화(x.시설), "접수 날짜"); return; }   // 🆕 12/1 의왕 신청 길은 접수 기간(재등록 18~23일·신규 26일~)에 붙인다 — 수원 예약번호 길로 보내지 않는다
     if(!x.예약번호){ 숙제올리기(raw||말); 들은강좌=null; info(말+"은 "+인터넷안됨말(x)+".", 시설전화(x.시설), "인터넷 신청이<br>안 돼요"); return; }   // 10/16: 「번호 못 찾았어요」 대신 왜 안 되는지·어떻게 하는지
     if(묵은(x)){ 들은강좌=null; var 전묵2=시설전화(x.시설); info(말+"은 지금 남은 자리를 확인하지 못해서 제가 신청을 도와드릴 수 없어요."+(전묵2?" 전화는 "+전묵2+"이에요.":""), 전묵2||"", "지금은<br>신청이 안 돼요"); return; }   // 🔴 12/2 대표
     if(자리못봄(x)){ 들은강좌=null; info(말+"은 "+인터넷안됨말(x)+".", 시설전화(x.시설), "인터넷 신청이<br>안 돼요"); return; }   // 10/16 대표 검도: 「찾지 못해서 넣을 수 없어요」는 고장 소리로 들림
@@ -1785,6 +1810,7 @@ input.txt::placeholder{color:var(--mute)}
     파크골프갈곳=null;
     if(지금공단==="수원") return "";   // 수원은 예약 없는 파크골프장 안내(파크골프말)
     var 공단명=공단표[지금공단].이름;
+    if(!PARKGOLF.length && PARKGOLF상태==="없음") return 공단명+" 파크골프 예약은 챙겨드림에서 아직 볼 수 없어요. 공단 예약 사이트에서 확인해 주세요.";   // 🆕 12/16 파크골프 칸을 만들지 않는 공단
     if(!PARKGOLF.length) return (수첩깨짐 || PARKGOLF상태==="못 읽음") ? 공단명+" 파크골프 예약 자료를 지금 받지 못했어요. 빈자리가 있다고 말씀드리지 않을게요. 잠시 뒤에 다시 물어봐 주세요." : 공단명+" 파크골프 예약 자료가 아직 없어요. 공단 예약 사이트 대관신청에서 확인하실 수 있어요.";
     var 날=파크골프날(t0); if(날&&날.없음) return 날.말+"은 달력에 없는 날이에요. 날짜를 다시 말씀해 주세요.";
     var 때=/(오전|아침)/.test(t0)?"오전":(/(오후|점심|낮)/.test(t0)?"오후":""), 줄=[], 승인=false, 결제=[], 안받음=[], 그날됨=false, 가까운=null, 늦음=false, 현장=false, 살핌=false, 규칙모름=false;
@@ -2042,7 +2068,7 @@ input.txt::placeholder{color:var(--mute)}
     //    → 「예약해 드릴게요」는 거짓말. 오늘 여는지 · 몇 시까지 · 어디인지를 정확히 말한다
     if(/파크골프|파크꼴프|팍골프/.test(t0)){
       if(지금공단!=="수원"){   // 🆕 12/1 의왕 등 예약제 공단 — 수원 「예약 없어요」 안내로 새지 않는다 · 탭은 날짜가 있으면 공단에 바로 다시 물어본다
-        if(window.CBDR && CBDR.uiwang && 파크골프날(t0) && !파크골프날(t0).없음){ info("공단 사이트에서 그날 자리를 다시 확인하고 있어요.", "", "파크골프<br>예약"); setTimeout(function(){ info(파크골프답(t0, true), "", "파크골프<br>예약"); 파크골프가기단추(); }, 60); return; }
+        if(지금공단==="의왕" && window.CBDR && CBDR.uiwang && 파크골프날(t0) && !파크골프날(t0).없음){ info("공단 사이트에서 그날 자리를 다시 확인하고 있어요.", "", "파크골프<br>예약"); setTimeout(function(){ info(파크골프답(t0, true), "", "파크골프<br>예약"); 파크골프가기단추(); }, 60); return; }
         info(파크골프답(t0), "", "파크골프<br>예약"); return; }
       info(파크골프말(new Date()), "", "파크골프는<br>예약 없어요"); return; }
     if(/(내가|제가)?신청한(거|것|강좌|반|수업)|내강좌|내수업|신청해둔|등록한(거|강좌|반)/.test(t0) && !/신청해줘|신청해주|넣어줘/.test(t0)){ var 내L=내강좌들(); if(!내L.length){ info("이 폰으로 신청하신 강좌 기록이 없어요.","","신청 기록이<br>없어요"); return; }   // 🆕 11/02 「내가 신청한 거 뭐야?」

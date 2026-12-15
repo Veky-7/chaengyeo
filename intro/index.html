@@ -140,6 +140,10 @@ footer{text-align:center;color:#9AA1AC;font-size:13px;padding:26px 0 46px;line-h
 .kpi{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
 .kpi .card{padding:20px 20px 18px}
 .kpi .num{font-size:46px}
+.kpi .num{white-space:nowrap}
+.kpi{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:480px){.kpi .num{font-size:38px}}
+@media(max-width:380px){.kpi .num{font-size:31px}}
 .kpi .lab{margin-top:8px;font-size:14px;line-height:1.45}
 .ip{padding:26px 24px;margin-top:14px;position:relative;overflow:hidden}
 .ip img{position:absolute;right:14px;top:14px;width:70px;opacity:.95}
@@ -342,10 +346,20 @@ footer{text-align:center;color:#9AA1AC;font-size:13px;padding:26px 0 46px;line-h
   <span class="pill o">준비된 팀</span>
   <h2 class="ttl">이미 만들고,<br>지켜 두었습니다</h2>
   <div class="kpi">
-   <div class="card"><div class="num">1,900<u>개+</u></div><div class="lab">네 지역 공공 강좌를<br>이미 연결해 받아 옴</div></div>
-   <div class="card"><div class="num">20<u>곳+</u></div><div class="lab">같은 예약 프로그램 공단<br>설정만 바꿔 넓힘</div></div>
+   <div class="card"><div class="num">8,300<u>개+</u></div><div class="lab">19곳의 공공 강좌 정보를<br>실제로 받아 봄</div></div>
+   <div class="card"><div class="num">18<u>곳</u></div><div class="lab">같은 예약 프로그램 기관<br>설정 한 줄로 강좌표 받음</div></div>
    <div class="card"><div class="num">3<u>건</u></div><div class="lab">특허 2건 · 상표 1건<br>출원 완료</div></div>
    <div class="card"><div class="num">4<u>번</u></div><div class="lab">하루에 강좌표를<br>서버가 새로 받아 옴</div></div>
+  </div>
+  <div class="card reach" style="margin-top:12px;padding:22px 22px 18px">
+   <h3 style="margin:0;font-size:19px">강좌표를 받아 본 곳</h3>
+   <p style="margin:6px 0 0;color:var(--sub);font-size:14px">서울 9 · 경기 9 · 부산 1 — 공단·공사 17곳과 구청·시 직영 2곳</p>
+   <div class="chips">
+    <span>서울 중구</span><span>성동</span><span>은평</span><span>강북</span><span>동대문</span><span>노원</span><span>종로</span><span>구로</span><span>강남구</span>
+    <span>수원</span><span>의왕</span><span>군포</span><span>부천</span><span>과천</span><span>경기 광주</span><span>시흥</span><span>오산</span><span>평택시</span>
+    <span>부산시설공단</span>
+   </div>
+   <p class="src" style="margin-top:12px">2026.12.16 기준 · 공개된 강좌표를 한 번 받아 본 숫자 · 접수가 끝났거나 준비 중인 반 포함</p>
   </div>
   <div class="navy ip">
    <img class="sh" src="img/deal.webp" alt="">
