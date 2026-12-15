@@ -147,6 +147,19 @@ footer{text-align:center;color:#9AA1AC;font-size:13px;padding:26px 0 46px;line-h
 .proof div{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--sub);line-height:1.5}
 .proof b{color:var(--n);font-weight:800}
 .proof i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--o);display:grid;place-items:center;margin-top:1px}
+
+[hidden]{display:none!important}
+.qf{margin-top:22px;display:grid;gap:10px;max-width:460px}
+.qf label{font-size:13px;font-weight:800;color:#F4C9A8;margin-top:4px}
+.qf input,.qf textarea{font:500 16px 'Pre',sans-serif;color:var(--n);background:#FBF7F1;border:0;border-radius:24px;padding:15px 20px;width:100%;outline:none;box-shadow:inset 0 2px 4px rgba(0,0,0,.08)}
+.qf textarea{min-height:84px;resize:vertical}
+.qf input:focus,.qf textarea:focus{box-shadow:0 0 0 3px rgba(244,201,168,.7)}
+.qf .hp{position:absolute;left:-9999px;width:1px;height:1px}
+.qf button{border:0;cursor:pointer;margin-top:6px;font-family:'Pre',sans-serif}
+.qf button:disabled{opacity:.6}
+.qf small{font-size:12.5px;color:#9FA9B7;line-height:1.5}
+.qdone{margin-top:22px;background:rgba(255,255,255,.08);border-radius:24px;padding:22px;font-size:16px;line-height:1.6;color:#F7F1E8}
+.qdone b{display:block;font-size:19px;color:#F4C9A8;margin-bottom:4px}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
 .rv.on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
@@ -321,7 +334,18 @@ footer{text-align:center;color:#9AA1AC;font-size:13px;padding:26px 0 46px;line-h
     <span class="pill o">함께해 주세요</span>
     <h2 style="margin-top:16px">함께할 공단·지자체를<br>찾습니다</h2>
     <p>어르신이 우리 시설 강좌를 말 한마디로 신청하실 수 있게.<br>작은 시설 한 곳의 실증부터 함께 시작하고 싶습니다.</p>
-    <a class="btn o" href="mailto:ys_jung86@naver.com?subject=%EC%B1%99%EA%B2%A8%EB%93%9C%EB%A6%BC%20%EB%AC%B8%EC%9D%98">메일로 연락하기</a>
+    <form class="qf" id="qf" autocomplete="on">
+     <label for="q-org">어느 공단·지자체이신가요?</label>
+     <input id="q-org" name="organization" maxlength="40" required placeholder="예) ○○시설관리공단">
+     <label for="q-ct">연락받으실 번호나 메일</label>
+     <input id="q-ct" name="contact" maxlength="60" required placeholder="편한 것 하나만">
+     <label for="q-msg">하고 싶은 말 <span style="color:#9FA9B7;font-weight:500">(안 쓰셔도 돼요)</span></label>
+     <textarea id="q-msg" maxlength="300"></textarea>
+     <input class="hp" id="q-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+     <button class="btn o" type="submit" id="q-go">문의 남기기</button>
+     <small>남겨 주신 연락처는 답장을 드리는 데에만 씁니다.</small>
+    </form>
+    <div class="qdone" id="qdone" hidden><b>잘 받았습니다!</b>챙겨드림 팀이 먼저 연락드리겠습니다.</div>
    </div>
    <img class="sh" src="img/thumbs.webp" alt="">
   </div>
@@ -334,6 +358,31 @@ footer{text-align:center;color:#9AA1AC;font-size:13px;padding:26px 0 46px;line-h
 </div>
 <footer>특허 출원 2건 · 「모두의 AI 실험실」 본선<br>© 2026 챙겨드림 팀</footer>
 </main>
+<script>
+(function(){
+ var T="cbdr-ask-4cc37d1a4d6f7093",K="MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1RDUAUaUnmjkLqOR8EeQTf0Br8djsdkZ/kxjeGSToowA2tV3A4F1yvovr+hoXAl62jxBYQcAQvtGlhGbb5ep4vYeT6HND6traZvDEA1yv7HRhwsgaAP0KkB+oHdXMiDu8o2mNNotqGW+AcYdKCWcVb/OTalsusfVWRuN2f4JKcbK/wmITX0fHuoZ8BOcXXShz7Q/KsiKsJhvJDUDQbj11U/zGkHpSZjvbnRv6WwV0ozNz8aO7OJcTE5n5P5xFVnNjJuPbljN0ybqoj/zr+QzeRAfRMTJANZvLUR21GGu1s5dapQjbpWfD4FUaO6xExTUH6WC3FIBHaX7a/jA2V0YZQIDAQAB",f=document.getElementById('qf');
+ function b64(u){var s='';u=new Uint8Array(u);for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
+ async function lock(obj){
+  var raw=Uint8Array.from(atob(K),function(c){return c.charCodeAt(0)});
+  var pub=await crypto.subtle.importKey('spki',raw,{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);
+  var ak=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt']);
+  var iv=crypto.getRandomValues(new Uint8Array(12));
+  var c=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},ak,new TextEncoder().encode(JSON.stringify(obj)));
+  var k=await crypto.subtle.encrypt({name:'RSA-OAEP'},pub,await crypto.subtle.exportKey('raw',ak));
+  return JSON.stringify({v:1,k:b64(k),iv:b64(iv),c:b64(c)});
+ }
+ f.addEventListener('submit',async function(e){
+  e.preventDefault(); if(document.getElementById('q-hp').value) return;
+  var btn=document.getElementById('q-go'); btn.disabled=true; btn.textContent='보내는 중…';
+  try{
+   var body=await lock({org:document.getElementById('q-org').value.trim(),contact:document.getElementById('q-ct').value.trim(),msg:document.getElementById('q-msg').value.trim()});
+   var r=await fetch('https://ntfy.sh/'+T,{method:'POST',body:body});
+   if(!r.ok) throw 0;
+   f.hidden=true; document.getElementById('qdone').hidden=false;
+  }catch(err){ btn.disabled=false; btn.textContent='다시 눌러 주세요'; }
+ });
+})();
+</script>
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.1});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
