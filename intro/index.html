@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>챙겨드림 — 말 한마디로 묻고, 마지막 단추는 어르신이 직접</title>
+<meta name="description" content="공공 체육·문화 강좌 신청 도우미 챙겨드림. 어르신이 말하면 강좌를 찾아 신청 화면까지 모셔다 드립니다.">
+<meta property="og:title" content="챙겨드림 — 공공 체육·문화 강좌 신청 도우미">
+<meta property="og:description" content="말 한마디로 묻고, 마지막 단추는 어르신이 직접.">
+<meta property="og:image" content="https://veky-7.github.io/chaengyeo/intro/img/cf_poster.jpg">
+<link rel="icon" href="../icons/icon-192.png">
+<style>
+@font-face{font-family:'NSerif';src:url(font/nserif.woff2) format('woff2');font-weight:400 900;font-display:swap}
+@font-face{font-family:'Pre';src:url(font/pre-500.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Pre';src:url(font/pre-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Pre';src:url(font/pre-800.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:'Paper';src:url(font/paper.woff2) format('woff2');font-weight:900;font-display:swap}
+:root{--n:#2C3A4F;--o:#C0603C;--sub:#5B6677;--mute:#8A93A1;--g:#6F8F6A}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Pre',system-ui,sans-serif;font-weight:500;color:var(--n);word-break:keep-all;-webkit-font-smoothing:antialiased;
+ background:radial-gradient(900px 600px at 75% 20%,#FFFDF9 0%,rgba(255,253,249,0) 70%),linear-gradient(170deg,#F6F1E8 0%,#EEEAE3 50%,#E6E9EE 100%);position:relative;min-height:100vh}
+body::before{content:"";position:absolute;inset:0;background:url(img/hanji.jpg) center top/1400px auto repeat;opacity:.2;mix-blend-mode:multiply;pointer-events:none;z-index:0}
+main{position:relative;z-index:1}
+.w{max-width:1080px;margin:0 auto;padding:0 22px}
+img{display:block;max-width:100%}
+.sh{filter:drop-shadow(0 18px 20px rgba(44,58,79,.22))}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:17px;padding:22px 0 0}
+.brand i{width:30px;height:30px;border-radius:9px;background:var(--n);box-shadow:0 6px 12px rgba(44,58,79,.25),inset 0 -3px 0 rgba(0,0,0,.18)}
+.brand span{color:var(--mute);font-weight:700}
+.pill{display:inline-block;padding:8px 16px;border-radius:999px;font-weight:700;font-size:14px;letter-spacing:.03em}
+.pill.n{background:var(--n);color:#F7F1E8;box-shadow:0 6px 14px rgba(44,58,79,.22)}
+.pill.o{background:#F4C9A8;color:#7A3A1F}
+.ttl{font-family:'NSerif';font-weight:900;color:var(--n);letter-spacing:-.03em;line-height:1.28;
+ text-shadow:0 1px 0 #E6D8CB,0 2px 0 #DCCBBB,0 3px 0 #D2BEAC,0 4px 0 #C7B19E,0 10px 18px rgba(44,58,79,.16)}
+h2.ttl{font-size:clamp(29px,7.4vw,48px);margin-top:16px}
+.card{background:rgba(255,253,249,.88);border-radius:24px;box-shadow:0 24px 48px rgba(44,58,79,.13),0 5px 12px rgba(44,58,79,.06),inset 0 1px 0 #fff}
+.navy{background:var(--n);color:#F7F1E8;border-radius:24px;box-shadow:0 24px 48px rgba(44,58,79,.25)}
+.src{font-size:12px;color:#9AA1AC;margin-top:18px;line-height:1.5}
+.lab{font-weight:700;font-size:14px;color:var(--sub)}
+.num{font-family:'Paper';font-weight:900;line-height:1;color:var(--n)}
+.num u{text-decoration:none;font-family:'Pre';font-weight:800;color:var(--o);font-size:.42em;margin-left:3px}
+.o{color:var(--o)}
+section{padding:64px 0}
+
+.hero{padding-top:30px;display:grid;gap:10px}
+.hero h1{font-size:clamp(66px,19vw,150px);line-height:1;margin-top:16px}
+.hero .say{font-family:'NSerif';font-weight:500;font-size:clamp(21px,5.6vw,32px);line-height:1.55;margin-top:18px}
+.hero .say b{font-weight:900;color:var(--o)}
+.stage{position:relative;height:min(118vw,560px);margin-top:4px}
+.stage .floor{position:absolute;left:50%;bottom:0;width:min(116vw,640px);transform:translateX(-50%)}
+.stage .gm{position:absolute;left:50%;bottom:9%;height:84%;transform:translateX(-78%)}
+.stage .ph{position:absolute;left:50%;bottom:30%;height:50%;transform:translateX(18%) rotate(6deg)}
+.stage .tagp{position:absolute;left:62%;top:0}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;padding:16px 24px;border-radius:24px;text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.o{background:var(--o);color:#fff;box-shadow:0 10px 20px rgba(192,96,60,.3),inset 0 -3px 0 rgba(0,0,0,.14)}
+.btn.l{background:rgba(255,253,249,.92);color:var(--n);box-shadow:0 8px 18px rgba(44,58,79,.1)}
+
+.quote{padding:34px 28px;margin-top:28px;position:relative;overflow:hidden}
+.quote .who{font-weight:700;font-size:14px;color:#AEB7C4}
+.quote q{display:block;font-family:'NSerif';font-weight:900;font-size:clamp(25px,6.6vw,38px);line-height:1.45;margin-top:14px;quotes:"「" "」"}
+.quote p{font-size:15px;color:#C9D0DA;margin-top:16px}
+.side{display:grid;gap:14px;margin-top:14px}
+.side .card{padding:22px 24px}
+.side b{display:block;font-family:'NSerif';font-weight:900;font-size:21px;line-height:1.45;margin-top:8px}
+
+.bars{padding:28px 24px;margin-top:28px}
+.bar{margin-top:18px}
+.bar .t{display:flex;align-items:flex-end;gap:12px}
+.bar .track{flex:1;height:22px;border-radius:999px;background:#E9E2D8;overflow:hidden}
+.bar .fill{height:100%;border-radius:999px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
+.bar .num{font-size:44px}
+.big{padding:26px 24px;margin-top:14px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.big .num{font-size:72px}
+
+.road{position:relative;margin-top:30px;padding-left:8px}
+.road::before{content:"";position:absolute;left:44px;top:30px;bottom:30px;width:14px;border-radius:999px;background:#E7DCCB;box-shadow:inset 0 2px 0 rgba(0,0,0,.06)}
+.road::after{content:"";position:absolute;left:50px;top:40px;bottom:40px;width:2px;background:repeating-linear-gradient(#FFFDF9 0 8px,transparent 8px 16px)}
+.stop{position:relative;display:flex;gap:16px;align-items:center;margin-bottom:16px}
+.stop .pic{flex:none;width:86px;height:86px;position:relative;z-index:1;display:grid;place-items:center}
+.stop .pic img{max-height:86px;max-width:86px}
+.stop .no{position:absolute;left:-4px;top:-4px;width:26px;height:26px;border-radius:50%;background:var(--n);color:#fff;font-family:'Paper';font-size:13px;display:grid;place-items:center;z-index:2}
+.stop .card{flex:1;padding:16px 18px;border-radius:24px}
+.stop b{display:block;font-size:18px;font-weight:800}
+.stop span{font-size:14.5px;color:var(--sub);line-height:1.5}
+.stop.me .card{background:#FBE9DE}
+.stop.me b{color:#9A4626}
+.talk{display:inline-block;background:#fff;border-radius:20px 20px 20px 6px;padding:10px 16px;font-family:'NSerif';font-weight:900;font-size:17px;box-shadow:0 10px 20px rgba(44,58,79,.12);margin:18px 0 0}
+
+.vid{padding:14px;margin-top:22px}
+.vid video{width:100%;border-radius:24px;display:block;background:#1B1714}
+.vid .meta{display:flex;gap:12px;align-items:center;padding:14px 6px 4px}
+.vid .meta i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--o);display:grid;place-items:center}
+.vid .meta b{font-size:16px;display:block}.vid .meta span{font-size:13px;color:var(--sub)}
+.steps5{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.steps5 span{background:rgba(255,253,249,.9);border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;box-shadow:0 4px 10px rgba(44,58,79,.08)}
+.steps5 span i{font-style:normal;font-family:'Paper';color:var(--o);margin-right:6px}
+
+.gain{padding:26px 24px;margin-top:28px}
+.gain li{list-style:none;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:16px 0;border-top:1px solid #ECE4D8}
+.gain li:first-child{border-top:0;padding-top:4px}
+.gain li i{grid-row:span 2;width:30px;height:30px;border-radius:50%;background:var(--g);display:grid;place-items:center;margin-top:2px}
+.gain b{font-size:17px;font-weight:800}.gain span{font-size:14.5px;color:var(--sub);line-height:1.5}
+.deal{display:grid;gap:14px;margin-top:14px}
+.deal .card{padding:22px 24px}
+.deal h3{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800}
+.deal ul{margin-top:10px}.deal li{list-style:none;font-size:15px;color:var(--sub);padding:4px 0}
+.deal li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--o);margin:0 10px 3px 0}
+.plain{padding:24px;margin-top:14px;display:flex;gap:16px;align-items:center}
+.plain img{width:84px;flex:none}
+.plain b{font-family:'NSerif';font-weight:900;font-size:20px;line-height:1.45;display:block;color:#F7F1E8}
+.plain span{font-size:14px;color:#C9D0DA}
+
+.ask{padding:36px 26px 0;overflow:hidden;display:grid}
+.ask h2{color:#F7F1E8;font-family:'NSerif';font-weight:900;font-size:clamp(28px,7vw,44px);line-height:1.3}
+.ask p{color:#C9D0DA;font-size:16px;line-height:1.65;margin-top:14px}
+.ask .btn{margin-top:22px;justify-self:start}
+.ask img{justify-self:end;height:200px;margin-top:-10px}
+.end{text-align:center;padding:72px 22px 30px}
+.end .ttl{font-size:clamp(19px,5.1vw,38px);line-height:1.6}
+.namecard{display:inline-block;text-align:left;padding:22px 30px;margin-top:34px;border-radius:24px}
+.namecard b{font-size:26px;font-weight:800}.namecard small{font-size:15px;color:var(--mute);font-weight:700;margin-left:10px}
+.namecard a{display:block;margin-top:6px;font-weight:800;font-size:18px;color:var(--n);text-decoration:none}
+footer{text-align:center;color:#9AA1AC;font-size:13px;padding:26px 0 46px;line-height:1.7}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+@media (min-width:880px){
+ .hero{grid-template-columns:1fr 1fr;align-items:center;padding-top:40px}
+ .stage{height:600px}
+ .two{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start;margin-top:28px}
+ .two>.quote,.two>.bars,.two>.gain{margin-top:0}
+ .side{margin-top:0}
+ .road{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:0}
+ .road::before{left:6%;right:6%;top:36px;bottom:auto;width:auto;height:14px}
+ .road::after{left:6%;right:6%;top:42px;bottom:auto;width:auto;height:2px;background:repeating-linear-gradient(90deg,#FFFDF9 0 8px,transparent 8px 16px)}
+ .stop{flex-direction:column;text-align:center;margin:0}
+ .stop .card{width:100%}
+ .ask{grid-template-columns:1fr auto;padding:44px 44px 0;align-items:end}
+ .ask>div{padding-bottom:44px}
+ .ask img{height:300px}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="w">
+ <div class="brand"><i></i>챙겨드림<span>· YSAIOP</span></div>
+ <header class="hero">
+  <div>
+   <span class="pill n">공공 체육·문화 강좌 신청 도우미</span>
+   <h1 class="ttl">챙겨드림</h1>
+   <p class="say">말 한마디로 묻고,<br><b>마지막 단추는 어르신이 직접.</b></p>
+   <div class="cta"><a class="btn o" href="#cf">CF 보기</a><a class="btn l" href="#video">실제 화면</a></div>
+  </div>
+  <div class="stage">
+   <img class="floor sh" src="img/stage.webp" alt="">
+   <img class="gm sh" src="img/gm_phone.webp" alt="챙겨드림 앱이 뜬 휴대폰을 든 할머니">
+   <img class="ph sh" src="img/phone_home.webp" alt="챙겨드림 첫 화면">
+   <span class="pill o tagp">실제 앱 화면</span>
+  </div>
+ </header>
+</div>
+
+<section id="cf" style="padding-top:24px">
+ <div class="w rv">
+  <span class="pill o">챙겨드림 CF · 1분 20초</span>
+  <h2 class="ttl">챙겨드림은<br>어떤 서비스인가요?</h2>
+  <div class="card vid">
+   <video src="cf.mp4" poster="img/cf_poster.jpg" controls playsinline preload="metadata"></video>
+   <div class="meta"><i><svg width="14" height="14" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#fff"/></svg></i><div><b>넌 챙겨드림도 모르니~?</b><span>58년생 김현순 님, 수영 첫 도전 · 소리를 켜고 보세요</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="w rv">
+  <span class="pill o">인터넷 접수만 · 자녀가 대신</span>
+  <h2 class="ttl">수영장은, 자녀 있는<br>할머니들의 특권이었습니다</h2>
+  <div class="two">
+   <div class="navy quote">
+    <div class="who">전주에 계신 어머니 · 수영장에 다녀오셔서</div>
+    <q>여기 다니는 아줌마들도 다 자식들이 해 주는 거더라고.</q>
+    <p>현장 접수는 없어지고, 인터넷 접수만 남았습니다.</p>
+   </div>
+   <div class="side">
+    <div class="card"><div class="lab">어느 복지관 수영장 · 인터넷 20자리</div><b>서울 사는 자녀가 대신 눌러 <span class="o">5분 만에 끝</span></b></div>
+    <div class="card"><div class="lab">온라인 선착순으로 바꾼 국민생활관</div><b>「연세 많은 어머님 대신 <span class="o">꼭두새벽부터 대기</span>」</b></div>
+   </div>
+  </div>
+  <p class="src">출처 · 어머니 말씀(2026.8) · 네이버 블로그(2026.9.30) · 기호일보(2025.2.27)</p>
+ </div>
+</section>
+
+<section style="padding-top:20px">
+ <div class="w rv">
+  <span class="pill o">70대 이상 어르신 · 일반 국민 = 100점</span>
+  <h2 class="ttl">폰은 다 있는데,<br>쓸 수가 없습니다</h2>
+  <div class="two">
+   <div class="card bars">
+    <div class="bar"><div class="lab">스마트폰·컴퓨터 갖고 계신 정도</div><div class="t"><div class="track"><div class="fill" style="width:90.7%;background:var(--g)"></div></div><span class="num">90.7</span></div></div>
+    <div class="bar" style="margin-top:22px"><div class="lab">실제로 다루는 능력</div><div class="t"><div class="track"><div class="fill" style="width:29.4%;background:var(--o)"></div></div><span class="num o">29.4</span></div></div>
+   </div>
+   <div class="card big"><span class="num">13.5<u>%</u></span><div class="lab" style="font-size:15px;line-height:1.55">인터넷 쓰는 70대 이상 중 민원·신청 같은 공공서비스를 쓰는 분 — <b class="o">열 분 중 한 분 남짓</b></div></div>
+  </div>
+  <p class="src">출처 · 과학기술정보통신부·한국지능정보사회진흥원 「2025 디지털정보격차 실태조사」(2026.3.26)</p>
+ </div>
+</section>
+
+<section style="padding-top:20px">
+ <div class="w rv">
+  <span class="pill o">어떻게 일하나요?</span>
+  <h2 class="ttl">말 한마디에서<br>신청 완료까지</h2>
+  <div class="talk">「수영 신청할 수 있어?」</div>
+  <div class="road">
+   <div class="stop"><div class="pic"><span class="no">1</span><img class="sh" src="img/s1.webp" alt=""></div><div class="card"><b>말로 물어보기</b><span>어르신은 말 한마디만</span></div></div>
+   <div class="stop"><div class="pic"><span class="no">2</span><img class="sh" src="img/s2.webp" alt=""></div><div class="card"><b>폰 안 수첩에서 찾기</b><span>지금 신청 되는 반부터</span></div></div>
+   <div class="stop"><div class="pic"><span class="no">3</span><img class="sh" src="img/s3.webp" alt=""></div><div class="card"><b>자리 확인 출동!</b><span>그 순간 공단 사이트에서 직접</span></div></div>
+   <div class="stop"><div class="pic"><span class="no">4</span><img class="sh" src="img/s4.webp" alt=""></div><div class="card"><b>신청서 채우기</b><span>앱이 칸을 채워 드려요</span></div></div>
+   <div class="stop me"><div class="pic"><span class="no">5</span><img class="sh" src="img/s5.webp" alt=""></div><div class="card"><b>결제 단추</b><span>비밀번호·결제는 어르신이 직접</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="video" style="padding-top:20px">
+ <div class="w rv">
+  <span class="pill o">실제 사이트 · 실제 화면</span>
+  <h2 class="ttl">가입부터 다른 공단까지,<br>실제로 해 봤습니다</h2>
+  <div class="steps5"><span><i>01</i>가입</span><span><i>02</i>신청</span><span><i>03</i>결제·취소</span><span><i>04</i>탈퇴</span><span><i>05</i>다른 공단</span></div>
+  <div class="card vid">
+   <video src="demo.mp4" poster="img/poster.jpg" controls playsinline preload="metadata"></video>
+   <div class="meta"><i><svg width="14" height="14" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#fff"/></svg></i><div><b>챙겨드림 실제 구현 시연</b><span>2분 7초 · 실제 공공 강좌 사이트 2곳 · 개인정보는 흐리게 가림</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:20px">
+ <div class="w rv">
+  <span class="pill o">공단·지자체와 함께</span>
+  <h2 class="ttl">어르신은 직접 신청하고,<br>공단은 빈자리를 채웁니다</h2>
+  <div class="two">
+   <div class="card gain"><ul>
+    <li><i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><b>빈자리 채우기</b><span>1분 마감 옆에 폐강 — 남은 자리에 어르신을</span></li>
+    <li><i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><b>디지털포용법 대응</b><span>온라인 신청 화면에 「불러서 물어볼 보조 인력」</span></li>
+    <li><i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><b>창구·전화 부담 덜기</b><span>「어떻게 신청해요?」를 앱이 먼저 안내</span></li>
+    <li><i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><b>새 시스템 없이</b><span>지금 예약 사이트 그대로 · 사용 현황은 관리자 화면으로</span></li>
+   </ul></div>
+   <div>
+    <div class="deal">
+     <div class="card"><h3><span class="pill n" style="font-size:13px;padding:6px 12px">공단</span>도입하고, 알려 주세요</h3><ul><li>공단의 이름으로 어르신께 드리는 서비스</li><li>창구·안내문으로 소개</li></ul></div>
+     <div class="card"><h3><span class="pill o" style="font-size:13px;padding:6px 12px">챙겨드림</span>만들고, 지키고, 책임집니다</h3><ul><li>그 공단 사이트에 맞춘 연결 개발</li><li>서버·AI·유지보수 · 사용 현황 정기 보고</li></ul></div>
+    </div>
+    <div class="navy plain"><img class="sh" src="img/card.webp" alt=""><div><b>어르신 결제 돈은<br>챙겨드림을 거치지 않습니다</b><span>중개 수수료 없음 · 카드번호는 묻지도, 넣지도 않습니다</span></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="ask" style="padding-top:20px">
+ <div class="w rv">
+  <div class="navy ask">
+   <div>
+    <span class="pill o">함께해 주세요</span>
+    <h2 style="margin-top:16px">함께할 공단·지자체를<br>찾습니다</h2>
+    <p>어르신이 우리 시설 강좌를 말 한마디로 신청하실 수 있게.<br>작은 시설 한 곳의 실증부터 함께 시작하고 싶습니다.</p>
+    <a class="btn o" href="mailto:ys_jung86@naver.com?subject=%EC%B1%99%EA%B2%A8%EB%93%9C%EB%A6%BC%20%EB%AC%B8%EC%9D%98">메일로 연락하기</a>
+   </div>
+   <img class="sh" src="img/thumbs.webp" alt="">
+  </div>
+ </div>
+</section>
+
+<div class="end rv">
+ <p class="ttl">AI 시대로 오는 길을 닦아 주신 분들이<br>그 길에서 헤매지 않으시도록,<br><span class="o">챙겨드림이 곁에서<br>끝까지 챙겨드리겠습니다.</span></p>
+ <div class="card namecard"><b>정이서</b><small>기획·운영</small><a href="mailto:ys_jung86@naver.com">ys_jung86@naver.com</a></div>
+</div>
+<footer>특허 출원 2건 · 「모두의 AI 실험실」 본선<br>© 2026 챙겨드림 팀</footer>
+</main>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
