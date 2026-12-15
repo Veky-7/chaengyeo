@@ -148,6 +148,24 @@ footer{text-align:center;color:#9AA1AC;font-size:13px;padding:26px 0 46px;line-h
 .proof b{color:var(--n);font-weight:800}
 .proof i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--o);display:grid;place-items:center;margin-top:1px}
 
+.qa{display:grid;gap:12px;margin-top:26px;max-width:640px}
+.qa .q{justify-self:start;background:rgba(255,253,249,.92);border-radius:24px 24px 24px 6px;padding:14px 20px;font-family:'NSerif';font-weight:700;font-size:19px;box-shadow:0 8px 18px rgba(44,58,79,.08)}
+.qa .a{justify-self:end;background:var(--n);color:#F7F1E8;border-radius:24px 24px 6px 24px;padding:14px 20px;font-weight:700;font-size:17px;line-height:1.5;box-shadow:0 10px 20px rgba(44,58,79,.2)}
+.qa .a b{color:#F4C9A8;font-weight:800}
+.wall{padding:24px;margin-top:22px}
+.wall ol{list-style:none;display:grid;gap:10px;margin-top:12px;counter-reset:w}
+.wall li{counter-increment:w;display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--sub);line-height:1.5}
+.wall li::before{content:counter(w);flex:none;width:26px;height:26px;border-radius:50%;background:#EFE6DA;color:#7A3A1F;font-weight:800;font-size:13px;display:grid;place-items:center}
+.wall li b{color:var(--n);font-weight:800}
+.with{padding:28px 24px;margin-top:14px}
+.with h3{font-family:'NSerif';font-weight:900;font-size:clamp(23px,6vw,32px);line-height:1.35;color:#F7F1E8}
+.with h3 em{font-style:normal;color:#F4C9A8}
+.with ol{list-style:none;display:grid;gap:12px;margin-top:18px;counter-reset:g}
+.with li{counter-increment:g;display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:#C9D0DA;line-height:1.5}
+.with li::before{content:counter(g);flex:none;width:28px;height:28px;border-radius:50%;background:var(--o);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
+.with li b{display:block;color:#F7F1E8;font-weight:800;font-size:16.5px}
+@media (min-width:880px){.gate2{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;align-items:start}.gate2 .wall,.gate2 .with{margin-top:22px}}
+
 [hidden]{display:none!important}
 .qf{margin-top:22px;display:grid;gap:10px;max-width:460px}
 .qf label{font-size:13px;font-weight:800;color:#F4C9A8;margin-top:4px}
@@ -190,6 +208,7 @@ footer{text-align:center;color:#9AA1AC;font-size:13px;padding:26px 0 46px;line-h
    <span class="pill n">공공 체육·문화 강좌 신청 도우미</span>
    <h1 class="ttl">챙겨드림</h1>
    <p class="say">말 한마디로 묻고,<br><b>마지막 단추는 어르신이 직접.</b></p>
+   <p class="lab" style="margin-top:12px;font-size:15px">어르신이 가장 먼저 막히는 <b class="o">공단 회원가입부터</b> 같이 갑니다</p>
    <div class="cta"><a class="btn o" href="#cf">CF 보기</a><a class="btn l" href="#video">실제 화면</a></div>
   </div>
   <div class="stage">
@@ -243,6 +262,40 @@ footer{text-align:center;color:#9AA1AC;font-size:13px;padding:26px 0 46px;line-h
    <div class="card big"><span class="num">13.5<u>%</u></span><div class="lab" style="font-size:15px;line-height:1.55">인터넷 쓰는 70대 이상 중 민원·신청 같은 공공서비스를 쓰는 분 — <b class="o">열 분 중 한 분 남짓</b></div></div>
   </div>
   <p class="src">출처 · 과학기술정보통신부·한국지능정보사회진흥원 「2025 디지털정보격차 실태조사」(2026.3.26)</p>
+ </div>
+</section>
+
+<section style="padding-top:20px">
+ <div class="w rv">
+  <span class="pill o">어르신이 가장 먼저 막히는 곳</span>
+  <h2 class="ttl">강좌 신청,<br>무엇부터 할까요?</h2>
+  <div class="qa">
+   <div class="q">「강좌부터 찾으면 되죠?」</div>
+   <div class="a">아니요. 먼저 <b>로그인</b>입니다.</div>
+   <div class="q">「로그인은 어떻게 해요?」</div>
+   <div class="a"><b>공단마다 따로 회원가입</b>부터 하셔야 해요.</div>
+  </div>
+  <div class="gate2">
+   <div class="card wall">
+    <div class="lab">공단 회원가입에서 어르신이 만나는 것</div>
+    <ol>
+     <li><span><b>약관 동의</b> — 작은 글씨 여러 장, 빠짐없이 체크</span></li>
+     <li><span><b>휴대폰 본인 확인</b> — 통신사 고르고, 문자로 온 숫자 6자리를 3분 안에</span></li>
+     <li><span><b>아이디·비밀번호 만들기</b> — 영문·숫자·특수문자 섞어서</span></li>
+     <li><span><b>공단이 바뀌면 처음부터 다시</b> — 사이트마다 따로</span></li>
+    </ol>
+   </div>
+   <div class="navy with">
+    <h3>챙겨드림은 <em>여기서부터</em><br>차근차근 같이 갑니다</h3>
+    <ol>
+     <li><span><b>몇 가지만 여쭤봐요</b>성함·생년월일·통신사·전화번호, 말로 답하시면 돼요</span></li>
+     <li><span><b>가입 화면은 앱이 열고 채워요</b>어디를 눌러야 할지 헤매지 않으세요</span></li>
+     <li><span><b>문자로 온 숫자만 읽어 주세요</b>본인 확인은 어르신 폰으로, 어르신이 직접</span></li>
+     <li><span><b>다음부터는 「신청해 줘」 한마디</b>만든 아이디는 폰 안 금고에 넣어 둬요</span></li>
+    </ol>
+   </div>
+  </div>
+  <p class="src">국가 AI 비서도 「홈페이지에 회원가입한 뒤 신청하세요」라고 안내하는 데서 멈춥니다(모두의 AI 톡톡박사에 직접 물어봄 · 2026.12.15)</p>
  </div>
 </section>
 
