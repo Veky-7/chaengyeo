@@ -1569,7 +1569,8 @@ input.txt::placeholder{color:var(--mute)}
     return "접수 상태를 확인하지 못했어요."; }
   function 강좌신청확인(x, raw){
     var 말=(x.시설+" "+(달말(x)?달말(x)+" ":"")+(x.과목||"")+" "+(x.요일||"")+" "+(x.시간||"")).replace(/\s+/g," ").trim();   // 코덱스 1004 C2: 확인 말에도 「11월 강좌」
-    if(지금공단!=="수원" && x.공단예약번호){ 들은강좌=null; var 카=(OPEN||[]).filter(function(o){ return o.시설===x.시설; })[0]; if(!공단표[지금공단].도움){ info(말+"은 "+공단표[지금공단].이름+" 강좌예요. "+공단접수말(x)+" 신청은 "+공단표[지금공단].이름+" 예약 사이트에서 하실 수 있어요. 이 공단은 아직 제가 신청 화면까지 도와 드리지는 못해요.", 시설전화(x.시설), "접수 안내"); return; }   // 🆕 12/16 새로 넣은 공단 — 지킬 수 없는 「도와 드릴게요」 약속을 하지 않는다
+    if(지금공단!=="수원" && x.공단예약번호 && 공단길(x, 말)) return;   // 🆕 12/16 앱 — 스포와이즈 공단 15곳: 열린 반이면 공단 강좌 화면으로 모셔 감(가입부터 같이)
+    if(지금공단!=="수원" && x.공단예약번호){ 들은강좌=null; var 카=(OPEN||[]).filter(function(o){ return o.시설===x.시설; })[0]; if(!공단표[지금공단].도움){ info(말+"은 "+공단표[지금공단].이름+" 강좌예요. "+공단접수말(x)+" 신청은 "+공단표[지금공단].이름+" 예약 사이트에서 하실 수 있어요. "+(공단길됨()?"접수 기간이 되면 신청 화면까지 제가 모셔 갈게요.":"이 공단은 아직 제가 신청 화면까지 도와 드리지는 못해요."), 시설전화(x.시설), "접수 안내"); return; }   // 🆕 12/16 새로 넣은 공단 — 지킬 수 없는 「도와 드릴게요」 약속을 하지 않는다
       info(말+"은 "+공단표[지금공단].이름+" 강좌예요. "+(카&&카.구조?카.구조+" ":"")+"접수 기간이 되면 신청 화면까지 제가 도와 드릴게요.", 시설전화(x.시설), "접수 날짜"); return; }   // 🆕 12/1 의왕 신청 길은 접수 기간(재등록 18~23일·신규 26일~)에 붙인다 — 수원 예약번호 길로 보내지 않는다
     if(!x.예약번호){ 숙제올리기(raw||말); 들은강좌=null; info(말+"은 "+인터넷안됨말(x)+".", 시설전화(x.시설), "인터넷 신청이<br>안 돼요"); return; }   // 10/16: 「번호 못 찾았어요」 대신 왜 안 되는지·어떻게 하는지
     if(묵은(x)){ 들은강좌=null; var 전묵2=시설전화(x.시설); info(말+"은 지금 남은 자리를 확인하지 못해서 제가 신청을 도와드릴 수 없어요."+(전묵2?" 전화는 "+전묵2+"이에요.":""), 전묵2||"", "지금은<br>신청이 안 돼요"); return; }   // 🔴 12/2 대표
@@ -1622,6 +1623,15 @@ input.txt::placeholder{color:var(--mute)}
   var MEMBER0={};
   var MEMBER=(function(){try{var a=JSON.parse(localStorage.getItem("cbdr_member")||"[]");return Array.isArray(a)?a:[]}catch(e){return []}})().concat(MEMBER0[NAME]||[]);   // 11/9: 배열 아닌 저장값이면 시작부터 멈췄다
   function orgOf(fac){ return 공단; }   // 한 지자체만 보므로 시설이 무엇이든 그 공단이다
+  function 공단길됨(){ try{ return 지금공단!=="수원" && !!(window.CBDR && CBDR.gongdanHelps && CBDR.gongdanGo && CBDR.gongdanHelps(지금공단)); }catch(e){ return false; } }
+  function 공단길(x, 말){ try{
+    if(!공단길됨() || !x.시설코드 || x.신청상태!==2 || 꽉참(x) || x.딱지==="어린이") return false;
+    들은강좌=null; var 회원=금고회원(), 이름=공단표[지금공단].이름;
+    info(말+"은 지금 신청할 수 있어요. 아래 「공단 사이트에서 신청하기」를 누르시면 "+이름+" 강좌 화면으로 모셔 갈게요. 주황색으로 짚어 드리는 곳을 차례로 누르시고, 마지막 「수강신청」은 직접 눌러 주세요."+(회원?"":" "+이름+" 예약 사이트 아이디가 없으시면 가입부터 같이 해요."), 시설전화(x.시설), "지금 신청<br>할 수 있어요");
+    $("infoapply").textContent="공단 사이트에서 신청하기"; $("infoapply").hidden=false;
+    var 코=String(x.시설코드), 번=String(x.공단예약번호);
+    다시할일=function(){ speak(회원?이름+" 강좌 화면으로 갈게요. 로그인은 제가 해 드릴게요.":이름+" 예약 사이트 회원인지 먼저 여쭤볼게요."); try{ CBDR.gongdanGo(지금공단, 코, 번); }catch(e){} };
+    return true; }catch(e){ return false; } }
   function 금고회원(){ try{ if(!window.CBDR) return false; if(CBDR.isMemberFor) return !!CBDR.isMemberFor(지금공단); return 지금공단==="수원" && !!CBDR.isMember(); }catch(e){ return false; } }   // 🆕 12/2 금고 확인이 수원 칸만 봤다 → 의왕 계정이 있어도 「가입 전」 · 수원 계정만 있어도 의왕 회원으로 봄 → 지금 고른 공단 칸만 본다
   function isMember(fac){ if(금고회원()) return true; return MEMBER.indexOf(orgOf(fac))>=0; }   // 🆕 11/7 금고에 아이디가 있으면 회원 — 공개 파일에서 이름표를 뺀 뒤 cbdr_member 가 비면 신청 앞에서 「이미 회원이세요」로 맴돌 수 있었다
   function addMember(org){ if(MEMBER.indexOf(org)<0){ MEMBER.push(org); try{localStorage.setItem("cbdr_member",JSON.stringify(MEMBER))}catch(e){} } }
