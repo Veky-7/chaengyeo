@@ -453,7 +453,7 @@ input.txt::placeholder{color:var(--mute)}
   function 구조다듬기(){ (OPEN||[]).forEach(function(o){ if(o&&o.구조) o.구조=String(o.구조).replace(/\s*[^.!?]*제가 [^.!?]*?(넣을게요|넣어 드릴게요|해 둘게요|확인해 드릴게요|확인해서 알려 ?드려요)[.!?]?/g,"").replace(/(확정은 아니에요),\s*$/,"$1."); }); }
   구조다듬기();
   // ── 서버가 공지를 읽어 쓴 목록(목록.json · 공지읽기.py 가 갱신)을 열 때마다 받아온다. 못 받으면 위 내장 목록 그대로
-  (function(){ try{ fetch(목록주소()+"?_="+Date.now(),{cache:"no-store"}).then(function(r){ try{ var sd=Date.parse(r.headers.get("Date")||""); if(sd && r.headers.get("Date")) 서버차=sd-Date.now(); }catch(e){} return r.json()}).then(function(j){ if(Array.isArray(j)){ OPEN=j; 구조다듬기(); try{ drawDday(); try{draw내강좌();}catch(e){} }catch(e){} } else if(j&&j.공지){ if(Array.isArray(j.공지)){ OPEN=j.공지; 구조다듬기(); PARKGOLF=Array.isArray(j.파크골프)?j.파크골프:[]; PARKGOLF상태=j.파크골프상태||""; 내지역=j.지역||(OPEN[0]&&OPEN[0].지역)||내지역; REGION=내지역; try{ if(window.CBDR&&CBDR.watchArea&&내지역&&지금공단==="수원") CBDR.watchArea(내지역); }catch(e){}   /* 12/1 코덱스 2차: 탭 감시(Watch)는 수원 수첩만 본다 */   /* 🆕 11/10 대표 「처음 어르신은 찜·지난달 강좌가 없는데 알림을 어떻게 받아?」 → 물어본 적 없어도 동네 새 인터넷 접수 날짜는 기본으로 알림(앱 판) */ if(j.지자체) 공단=j.지자체; if(j.예약사이트) 예약사이트=j.예약사이트; if(j.경로할인&&j.경로할인.시설) 경로할인=j.경로할인; if(j.시설별칭) 시설별칭=j.시설별칭; 접수규칙=j.수강접수규칙||null; } if(j.시설전화) 시설전화표=j.시설전화; try{ drawDday(); try{draw내강좌();}catch(e){} }catch(e){} if(j.강좌&&j.강좌.length){ 수첩넣기(j.강좌, j.강좌월||""); } else { 수첩깨짐=true; } } else { 수첩깨짐=true; } }).catch(function(){ 수첩깨짐=true; PARKGOLF=[]; PARKGOLF상태="못 읽음"; }); }catch(e){ 수첩깨짐=true; PARKGOLF=[]; PARKGOLF상태="못 읽음"; } })();   // 12/1 코덱스 2차: 실패 때 예전 파크골프 자료가 남지 않게
+  (function(){ try{ fetch(목록주소()+"?_="+Date.now(),{cache:"no-store"}).then(function(r){ try{ var sd=Date.parse(r.headers.get("Date")||""); if(sd && r.headers.get("Date")) 서버차=sd-Date.now(); }catch(e){} return r.json()}).then(function(j){ if(Array.isArray(j)){ OPEN=j; 구조다듬기(); try{ drawDday(); try{draw내강좌();}catch(e){} }catch(e){} } else if(j&&j.공지){ if(Array.isArray(j.공지)){ OPEN=j.공지; 구조다듬기(); PARKGOLF=Array.isArray(j.파크골프)?j.파크골프:[]; PARKGOLF상태=j.파크골프상태||""; 내지역=j.지역||(OPEN[0]&&OPEN[0].지역)||내지역; REGION=내지역; try{ if(window.CBDR&&CBDR.watchArea&&내지역&&지금공단==="수원") CBDR.watchArea(내지역); }catch(e){} try{ if(window.CBDR&&CBDR.watchGongdan) CBDR.watchGongdan(지금공단, 공단표[지금공단].이름); }catch(e){}   /* 🆕 12/16 대표 「특강 뜨면 알려줘야」 — 고른 공단의 새로 열린 반을 폰 알림으로(수원이면 끔) */   /* 12/1 코덱스 2차: 탭 감시(Watch)는 수원 수첩만 본다 */   /* 🆕 11/10 대표 「처음 어르신은 찜·지난달 강좌가 없는데 알림을 어떻게 받아?」 → 물어본 적 없어도 동네 새 인터넷 접수 날짜는 기본으로 알림(앱 판) */ if(j.지자체) 공단=j.지자체; if(j.예약사이트) 예약사이트=j.예약사이트; if(j.경로할인&&j.경로할인.시설) 경로할인=j.경로할인; if(j.시설별칭) 시설별칭=j.시설별칭; 접수규칙=j.수강접수규칙||null; } if(j.시설전화) 시설전화표=j.시설전화; try{ drawDday(); try{draw내강좌();}catch(e){} }catch(e){} if(j.강좌&&j.강좌.length){ 수첩넣기(j.강좌, j.강좌월||""); } else { 수첩깨짐=true; } } else { 수첩깨짐=true; } }).catch(function(){ 수첩깨짐=true; PARKGOLF=[]; PARKGOLF상태="못 읽음"; }); }catch(e){ 수첩깨짐=true; PARKGOLF=[]; PARKGOLF상태="못 읽음"; } })();   // 12/1 코덱스 2차: 실패 때 예전 파크골프 자료가 남지 않게
 
   // ── 2층: 강좌 목록(목록.json 의 "강좌") — 가격·정원·딱지가 여기 있다
   var 서버차=null;   // 코덱스 6차: 수첩을 받을 때 서버가 알려 준 지금 시각(HTTP Date) − 폰 시각. 있으면 폰 시계가 빠르든 느리든 서버 시각으로 「오래됨」을 잰다
@@ -501,7 +501,20 @@ input.txt::placeholder{color:var(--mute)}
     }
     if(ok.length >= (a.length-지난)*0.5){ LESSON=ok; 수첩깨짐=false; }
     else { LESSON=[]; 수첩깨짐=true; }
+    try{ 새반단추(); }catch(e){}
   }
+  // 🆕 12/16 대표 「센터에 게릴라 특강·일회성 특강 뜨면 알려줘야 하는 거 아니야」 — 서버가 반마다 「처음 열린 때(열린때)」를 적는다
+  //   48시간 안에 새로 열린 반 = 「새로 열렸어요」 · 첫 화면 큰 단추 아래 줄에 개수 · 골라 드릴 때 맨 앞
+  function 새로열림(x){ try{ var t=String(x&&x.열린때||""); if(!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}/.test(t) || x.신청상태!==2) return false;
+    var d=Date.parse(t.replace(" ","T")+":00+09:00"); return !isNaN(d) && (지금시각()||Date.now())-d < 48*3600000; }catch(e){ return false; } }
+  function 새반단추(){ var b=document.getElementById("nowpick"); if(!b) return; var sp=b.querySelector("span"); if(!sp) return;
+    var n=LESSON.filter(function(x){ return 새로열림(x) && x.딱지!=="어린이" && !꽉참(x); }).length;
+    sp.textContent = n ? "🆕 새로 열린 반이 "+n+"개 있어요" : "뭘 배울지 모르시면 눌러 보세요"; }
+  // 곧 열릴 특강(준비중 · 이름에 특강·방학·원데이 등) — 「지금 접수 기간이 아니에요」만 말하고 끝내지 않는다
+  function 곧특강말(){ try{ var 곧=LESSON.filter(function(x){ return /준비/.test(String(x.접수||"")) && x.딱지!=="어린이" && !/초등|유아|어린이|아동|키즈|초\s?\d/.test(String(x.과목||"")) && /특강|방학|원데이|일일|하루|체험|단기|천원/.test(String(x.과목||"")); });
+    if(!곧.length) return ""; var 예=이름정리(곧[0].과목).replace(/^\[[^\]]*\]\s*/,"");
+    return " 곧 열릴 특강도 "+곧.length+"개 있어요("+짧은곳(곧[0])+" "+예+(곧.length>1?" 등":"")+")."+(공단알림됨()?" 열리면 이 폰으로 알려 드릴게요.":" 열리면 「지금 신청할 수 있는 강좌」를 다시 눌러 보세요."); }catch(e){ return ""; } }
+  function 공단알림됨(){ return 지금공단!=="수원" && !!(window.CBDR && CBDR.watchGongdan); }
   function 돈(x){ var 원=String(x&&x.수강료!=null?x.수강료:"").trim();   // 11/9 깊이검토: 숫자 0 을 빈칸으로 읽던 것
     if(/^무료$/.test(원)) return "무료";
     if(/미정|추후\s*공지|문의/.test(원) && !/\d[\d,]*\s*원/.test(원)) return "금액은 확인해 드릴게요";
@@ -854,7 +867,7 @@ input.txt::placeholder{color:var(--mute)}
   function 골라드림(L, 머리, 앞말){
     var 시각=function(x){ var m=String(x.시간||"").match(/(\d{1,2}):/); return m?+m[1]:-1; };
     var 점수=function(x){ var h=시각(x);
-      return [지금상태(x)===false?1:0, (자리못봄(x)||x.시설==="장안구민회관")?1:0, x.딱지==="어르신맞춤"?0:1,   /* 9/29: 제가 넣어 드릴 수 없는 반(예약 목록에서 못 찾음 · 장안)은 맨 뒤 — 그것뿐이면 그대로 보여 준다 */ x.예약번호?0:1, (x.남은자리===0||x.남은자리==="0")?1:0, (h>=8&&h<=17)?0:1, 원값(x)]; };
+      return [지금상태(x)===false?1:0, 새로열림(x)?0:1, (자리못봄(x)||x.시설==="장안구민회관")?1:0, x.딱지==="어르신맞춤"?0:1,   /* 9/29: 제가 넣어 드릴 수 없는 반(예약 목록에서 못 찾음 · 장안)은 맨 뒤 — 그것뿐이면 그대로 보여 준다 */ x.예약번호?0:1, (x.남은자리===0||x.남은자리==="0")?1:0, (h>=8&&h<=17)?0:1, 원값(x)]; };
     var 순=L.filter(function(x){ return (x.상태||"모집")==="모집" && x.딱지!=="어린이" && (!꽉참(x) || 지난확인(x)) && !확실못함(x); })   /* 🔴 12/2 대표: 못 넣는 반은 골라 드리지 않는다 */.slice().sort(function(a,b){ var p=점수(a),q=점수(b); for(var i=0;i<p.length;i++){ if(p[i]!==q[i]) return p[i]-q[i]; } return 0; });
     var 고름=[], 본갈래=[];
     순.forEach(function(x){ if(고름.length>=3) return; var g=갈래(x); if(본갈래.indexOf(g)>=0) return; 본갈래.push(g); 고름.push(x); });
@@ -862,8 +875,8 @@ input.txt::placeholder{color:var(--mute)}
     if(!고름.length){ 메뉴읽기(L, 머리); return; }
     메뉴=갈래나누기(L); 메뉴머리=머리||"지금 신청할 수 있는 강좌 있어요.";   // 「다른 거」「종류」 하면 갈래 번호표로
     이어듣기=null; 좁히기=null; 지금갈래={이름:"골라 드림", 목록:고름};
-    var 말=(앞말||"")+고름.length+"개 골라 드릴게요. ";
-    고름.forEach(function(x,i){ 말+=(i+1)+"번, "+짧은강좌말(x)+(지금상태(x)===false?", 지금 접수 안 해요":(지금상태(x)===true&&추첨중(x)?", 추첨이에요":""))+". "; });   // 🆕 12/1 가족여성 1분기 추첨 반   // 11/9 깊이검토: 닫힌 반뿐이면 말없이 「신청해 줘」를 권했다
+    var 말=(앞말||"")+(고름.some(새로열림)?"새로 열린 반이 있어요! ":"")+고름.length+"개 골라 드릴게요. ";
+    고름.forEach(function(x,i){ 말+=(i+1)+"번, "+짧은강좌말(x)+(새로열림(x)?", 새로 열렸어요":"")+(지금상태(x)===false?", 지금 접수 안 해요":(지금상태(x)===true&&추첨중(x)?", 추첨이에요":""))+". "; });   // 🆕 12/1 가족여성 1분기 추첨 반   // 11/9 깊이검토: 닫힌 반뿐이면 말없이 「신청해 줘」를 권했다
     말+="「1번 신청해 줘」 하시거나, 다른 게 좋으면 「다른 거」라고 하세요.";   // 9/28: 200자 → 줄임
     info(말, "", "골라<br>드렸어요");
     var box=$("infopick"); box.innerHTML="";
@@ -2274,8 +2287,8 @@ input.txt::placeholder{color:var(--mute)}
       var 명시지금=/(지금|당장|바로|오늘|이번달)/.test(t0) && /(신청|할수있|되는|가능|받는|들을수|다닐수|할수있는)/.test(t0); var 지금만=명시지금 || (/(뭐할|할거|할게|할만|뭐하|신청할수|신청가능|신청되|할수있|다닐수|들을수|배울수)/.test(t0) && !/(다보여|전부|모든|목록|종류|구경|뭐뭐|어떤강좌들|무슨강좌들|강좌들|일정|언제)/.test(t0));   // 🆕 12/1 대표 「월 중순에 광교에 뭐 할 거 있어? 물으면 신청 가능한 것만 추려서」 — 「다 보여 줘·목록·종류」는 그대로 전부
       if(지금만 && L.length && !g.닫힘 && !명시지금 && !L.filter(지금될듯).length && L.every(function(x){ return 지금상태(x)===null; })) 지금만=false;   // 🆕 12/1: 사이트를 아직 못 본 반뿐이면(웹 판·확인 실패) 「없어요」로 단정하지 않고 예전처럼 보여 준다 — 머리말은 「이런 강좌가 있어요」
       if(지금만 && L.length && !g.닫힘){ var 된=L.filter(지금될듯);   // 10/30: 공지 기간 안 「모름」도
-        if(!된.length && 지금공단!=="수원" && L.length && L.every(공단접수닫힘)){ var 다음=공단다음접수말(); info(은는(공단표[지금공단].이름)+" 지금 접수 기간이 아니에요"+(다음||"")+". 그 전에 마음에 드는 반을 찜해 두세요. 「수영 있어?」「요가 있어?」처럼 종류로 물어봐 주세요.", "", "지금은<br>접수 기간이<br>아니에요"); return; }   // 🆕 12/3 대표 「지금 신청 가능한 강좌」 단추 — 의왕은 다음 접수 날까지 말해 준다
-        if(!된.length){ var 곳된=[]; L.forEach(function(x){ if(곳된.indexOf(x.시설)<0 && x.예약번호 && !(자리못봄(x)&&!묵은(x))) 곳된.push(x.시설); }); var 알=알림말(곳된); var 곳말=말한시설(t0); info((곳말?짧은곳({시설:곳말})+"에서 ":"말씀하신 것 중에 ")+"지금 바로 신청할 수 있는 반은 없어요."+(알?" 접수 "+알+".":"")+" 어떤 반이 있는지 보시려면 「"+(곳말?짧은곳({시설:곳말})+" ":"")+"수영 있어?」처럼 종류로 물어봐 주세요.", "", "지금은<br>없어요"); return; }
+        if(!된.length && 지금공단!=="수원" && L.length && L.every(공단접수닫힘)){ var 다음=공단다음접수말(); info(은는(공단표[지금공단].이름)+" 지금 접수 기간이 아니에요"+(다음||"")+"."+곧특강말()+" 그 전에 마음에 드는 반을 찜해 두세요. 「수영 있어?」「요가 있어?」처럼 종류로 물어봐 주세요.", "", "지금은<br>접수 기간이<br>아니에요"); return; }   // 🆕 12/3 대표 「지금 신청 가능한 강좌」 단추 — 의왕은 다음 접수 날까지 말해 준다
+        if(!된.length){ var 곳된=[]; L.forEach(function(x){ if(곳된.indexOf(x.시설)<0 && x.예약번호 && !(자리못봄(x)&&!묵은(x))) 곳된.push(x.시설); }); var 알=알림말(곳된); var 곳말=말한시설(t0); info((곳말?짧은곳({시설:곳말})+"에서 ":"말씀하신 것 중에 ")+"지금 바로 신청할 수 있는 반은 없어요."+(알?" 접수 "+알+".":"")+(지금공단!=="수원"&&!곳말?곧특강말():"")+" 어떤 반이 있는지 보시려면 「"+(곳말?짧은곳({시설:곳말})+" ":"")+"수영 있어?」처럼 종류로 물어봐 주세요.", "", "지금은<br>없어요"); return; }
         g={목록:된, 말머리:g.메뉴?"지금 바로 신청할 수 있는 강좌예요.":g.말머리, 메뉴:g.메뉴, 갈래:g.갈래}; L=된; }
       if(g.닫힘){ 닫힌반말(g.닫힘); return; }
       var 구체적 = !!(g.없음) || (L.length && g.말머리.indexOf("지금 신청") < 0);
