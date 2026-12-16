@@ -888,6 +888,36 @@ input.txt::placeholder{color:var(--mute)}
     d.addEventListener("click",function(){ shutUp(); var 전=[]; 메뉴.forEach(function(g){ 전=전.concat(g.목록); }); 메뉴읽기(전, 메뉴머리); }); box.appendChild(d);
     box.hidden=false;
   }
+  // 🆕 12/16 대표 「어르신들은 심심해서 뭐 배울 거 있는지 구경하려고도 공단에 찾아가곤 할 거 아니야」 — 신청할 반이 없어도 구경은 시켜 드린다
+  //   지금 신청 안 되는 반이라고 먼저 밝히고(12/6 「접수 기간 아닌데 고르라 하고…」 지적) · 마음에 들면 찜 → 접수날 알림
+  var 구경자리=0;
+  function 구경(L){
+    var 후=(L||LESSON||[]).filter(function(x){ return (x.상태||"모집")==="모집" && x.딱지!=="어린이" && !/초등|유아|어린이|아동|키즈|초\s?\d|청소년|중고등/.test(String(x.과목||"")) && !지난반(x); });
+    if(!후.length) return false;
+    var 순=[]; var 본=[];   // 갈래가 겹치지 않게 돌아가며 · 어르신맞춤 먼저
+    후.slice().sort(function(a,b){ return (a.딱지==="어르신맞춤"?0:1)-(b.딱지==="어르신맞춤"?0:1); }).forEach(function(x){ var g=갈래(x); if(본.indexOf(g)<0){ 본.push(g); 순.push(x); } });
+    후.forEach(function(x){ if(순.indexOf(x)<0) 순.push(x); });
+    if(구경자리>=순.length) 구경자리=0;
+    var 고름=순.slice(구경자리, 구경자리+3); 구경자리+=3;
+    이어듣기=null; 좁히기=null; 지금갈래={이름:"구경", 목록:고름}; 들은강좌=null;
+    var 말=(구경자리<=3?"구경만 하셔도 좋아요! ":"")+"다음 접수 때 신청할 수 있는 반이에요. 지금은 신청이 안 되니, 마음에 드시면 찜해 두세요. ";
+    고름.forEach(function(x,i){ 말+=(i+1)+"번, "+짧은강좌말(x)+". "; });
+    info(말, "", "구경해<br>보세요");
+    var box=$("infopick"); box.innerHTML="";
+    고름.forEach(function(x,i){ var b=document.createElement("button"); b.type="button"; b.className="pick";
+      b.innerHTML="<b>"+(i+1)+"</b>"; b.appendChild(document.createTextNode(짧은강좌말(x)));
+      b.addEventListener("click",function(){ shutUp(); 강좌하나(x, i+1); }); box.appendChild(b); });
+    if(순.length>3){ var d=document.createElement("button"); d.type="button"; d.className="pick";
+      d.innerHTML="<b>＋</b>"; d.appendChild(document.createTextNode("다른 반 더 구경하기"));
+      d.addEventListener("click",function(){ shutUp(); 구경(L); }); box.appendChild(d); }
+    box.hidden=false; return true;
+  }
+  function 지난반(x){ try{   /* 이름에 「9월5일」「(11월)」처럼 지난 달·날이 적힌 원데이·특강은 구경에서 뺀다 */
+    var m=String(x.과목||"").match(/(\d{1,2})\s*월\s*(?:(\d{1,2})\s*일)?/); if(!m) return false;
+    var 지금=new Date((지금시각()||Date.now())+9*3600000), 달=지금.getUTCMonth()+1, 날=지금.getUTCDate(), mm=+m[1];
+    if(mm<1||mm>12) return false; var 차=(mm-달+12)%12;
+    if(차>2) return true; if(차===0 && m[2] && +m[2]<날) return true; return false; }catch(e){ return false; } }
+  function 구경단추(L){ if(!(L||LESSON||[]).length) return; $("infoapply").textContent="어떤 반이 있나 구경하기"; $("infoapply").hidden=false; 다시할일=function(){ 구경자리=0; 구경(L); }; }
   function 메뉴읽기(L, 머리){
     var 남m=L.filter(function(x){ return !확실못함(x); }); if(L.length && !남m.length){ 목록끝(L, 머리||"", false, "", false); return; } L=남m;   // 🔴 12/2 대표: 갈래 개수도 넣을 수 있는 반만 센다
     메뉴=갈래나누기(L); 이어듣기=null; 지금갈래=null; 메뉴머리=머리;
@@ -1130,7 +1160,7 @@ input.txt::placeholder{color:var(--mute)}
     if(!접수확인가능) p.splice(1,0,"지금은 접수 기간이 아니에요"+(공단접수닫힘(x)?공단다음접수말():다음접수말(x)));
     else if(지금상태(x)==="이미") p.splice(1,0,"이미 신청해 두신 반이에요");
     else if(지금상태(x)===true && !꽉참(x)) p.splice(1,0,(x.이번달신청==="이미"?"이번 달 반은 이미 신청해 두셨어요. "+(달말(x)||"다음 달 반")+"은 ":"")+"지금 신청할 수 있어요");   // 코덱스 1004 2차 ③: 12월 신청해 둔 반의 1월 접수
-    var 말=p.join(". ")+"."+다툼말(x)+(x.예약번호&&!꽉참(x)&&!자리못봄(x)&&접수확인가능&&지금상태(x)!=="이미"?" 신청하시려면 아래 「이 강좌 신청하기」를 누르시거나, 「이걸로 신청해 줘」라고 말씀해 주세요.":"")+" 다른 번호를 말씀하셔도 돼요.";
+    var 말=p.join(". ")+"."+다툼말(x)+(x.예약번호&&!꽉참(x)&&!자리못봄(x)&&접수확인가능&&지금상태(x)!=="이미"?" 신청하시려면 아래 「이 강좌 신청하기」를 누르시거나, 「이걸로 신청해 줘」라고 말씀해 주세요.":"")+(공단접수닫힘(x)&&!찜했나(x)?" 마음에 드시면 「찜해 줘」라고 말씀해 주세요.":"")+" 다른 번호를 말씀하셔도 돼요.";   // 🆕 12/16 구경하다 마음에 들면 찜
     if(찜할참 && Date.now()-찜할참<5*60000 && 찜낱말맞나(x)){ 찜할참=0; 찜할낱말=""; try{ 말=(찜했나(x)?이름정리(x.과목)+"은 이미 찜해 두셨어요.":찜토글(x))+" "+말; }catch(e){} }   // 🆕 11/11 팀AI: 「탁구 찜해 줘」 뒤 5분 안에 요가를 열면 요가가 찜되던 것 → 찜해 달라던 낱말이 이 강좌 이름에 있을 때만   // 🆕 11/10 「○○ 찜해 줘」로 들어와 반을 고르면 바로 찜
     info(말, "", "이 강좌예요");
     $("infomore").hidden = !(이어듣기 && 이어듣기.다음<이어듣기.목록.length);
@@ -2298,7 +2328,7 @@ input.txt::placeholder{color:var(--mute)}
       var 명시지금=/(지금|당장|바로|오늘|이번달)/.test(t0) && /(신청|할수있|되는|가능|받는|들을수|다닐수|할수있는)/.test(t0); var 지금만=명시지금 || (/(뭐할|할거|할게|할만|뭐하|신청할수|신청가능|신청되|할수있|다닐수|들을수|배울수)/.test(t0) && !/(다보여|전부|모든|목록|종류|구경|뭐뭐|어떤강좌들|무슨강좌들|강좌들|일정|언제)/.test(t0));   // 🆕 12/1 대표 「월 중순에 광교에 뭐 할 거 있어? 물으면 신청 가능한 것만 추려서」 — 「다 보여 줘·목록·종류」는 그대로 전부
       if(지금만 && L.length && !g.닫힘 && !명시지금 && !L.filter(지금될듯).length && L.every(function(x){ return 지금상태(x)===null; })) 지금만=false;   // 🆕 12/1: 사이트를 아직 못 본 반뿐이면(웹 판·확인 실패) 「없어요」로 단정하지 않고 예전처럼 보여 준다 — 머리말은 「이런 강좌가 있어요」
       if(지금만 && L.length && !g.닫힘){ var 된=L.filter(지금될듯);   // 10/30: 공지 기간 안 「모름」도
-        if(!된.length && 지금공단!=="수원" && L.length && L.every(공단접수닫힘)){ var 다음=공단다음접수말(); info(은는(공단표[지금공단].이름)+" 지금 접수 기간이 아니에요"+(다음||"")+"."+곧특강말()+" 그 전에 마음에 드는 반을 찜해 두세요. 「수영 있어?」「요가 있어?」처럼 종류로 물어봐 주세요.", "", "지금은<br>접수 기간이<br>아니에요"); return; }   // 🆕 12/3 대표 「지금 신청 가능한 강좌」 단추 — 의왕은 다음 접수 날까지 말해 준다
+        if(!된.length && 지금공단!=="수원" && L.length && L.every(공단접수닫힘)){ var 다음=공단다음접수말(); info(은는(공단표[지금공단].이름)+" 지금 접수 기간이 아니에요"+(다음||"")+"."+곧특강말()+" 그래도 구경은 하실 수 있어요. 아래 「어떤 반이 있나 구경하기」를 누르시거나 「수영 있어?」처럼 물어봐 주세요. 마음에 드는 반은 찜해 두시면 돼요.", "", "지금은<br>접수 기간이<br>아니에요"); 구경단추(LESSON); return; }   // 🆕 12/3 대표 「지금 신청 가능한 강좌」 단추 — 의왕은 다음 접수 날까지 말해 준다
         if(!된.length){ var 곳된=[]; L.forEach(function(x){ if(곳된.indexOf(x.시설)<0 && x.예약번호 && !(자리못봄(x)&&!묵은(x))) 곳된.push(x.시설); }); var 알=알림말(곳된); var 곳말=말한시설(t0); info((곳말?짧은곳({시설:곳말})+"에서 ":"말씀하신 것 중에 ")+"지금 바로 신청할 수 있는 반은 없어요."+(알?" 접수 "+알+".":"")+(지금공단!=="수원"&&!곳말?곧특강말():"")+" 어떤 반이 있는지 보시려면 「"+(곳말?짧은곳({시설:곳말})+" ":"")+"수영 있어?」처럼 종류로 물어봐 주세요.", "", "지금은<br>없어요"); return; }
         g={목록:된, 말머리:g.메뉴?"지금 바로 신청할 수 있는 강좌예요.":g.말머리, 메뉴:g.메뉴, 갈래:g.갈래}; L=된; }
       if(g.닫힘){ 닫힌반말(g.닫힘); return; }
