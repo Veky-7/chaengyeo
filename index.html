@@ -1452,7 +1452,13 @@ input.txt::placeholder{color:var(--mute)}
   function shutUp(){ 말차례++; try{speechSynthesis.cancel()}catch(e){} clearTimeout(말타이머); stopBtn.hidden=true;}   // 🆕 11/11 팀AI: 「그만」을 눌러도 0.08초 뒤 예약된 말이 나오던 것
   stopBtn.addEventListener("click",shutUp);
   var LAST_SAID="", 말타이머=0, 말차례=0;
-  function speak(t){ var 내말=++말차례; t=String(t==null?"":t).replace(/(^|[\s,(「])(\d{1,2})\s?\.\s?(\d{1,2})\.(?=\s|[가-힣])/g,function(_,a,m,d){ return a+(+m)+"월 "+(+d)+"일"; }); LAST_SAID=t; try{ var u=new SpeechSynthesisUtterance(t); u.lang="ko-KR"; u.rate=.92; u.onend=u.onerror=function(){if(내말===말차례) stopBtn.hidden=true;}; speechSynthesis.cancel(); var 말하기=function(){ if(내말!==말차례) return; clearTimeout(말타이머); 말타이머=setTimeout(function(){ try{ speechSynthesis.speak(u); }catch(e){} },80); }; if(마이크주인 && !window.CBDR) 마이크놓기(말하기); else 말하기(); stopBtn.hidden=false; }catch(e){} }   // 🔴 10/29 대표 폰(웹): 「마이크는 듣는데 소리가 안 나와」 — 마이크가 열린 채 말하면 폰이 통화 모드라 소리가 안 난다 → 마이크를 먼저 놓고 말한다
+  /* 🆕 12/16 대표 「기본 목소리가 어색하다」 — 0원: 그 기기에 이미 깔린 한국어 목소리 중 가장 자연스러운 것을 고른다(엣지 「자연스러운」·아이폰 「향상됨」·구글 등). 고른 목소리가 실패하면 기본 목소리로 한 번 더 */
+  var 목소리막힘=false, 목소리캐시=null;
+  function 좋은목소리(){ try{ if(목소리막힘||!window.speechSynthesis) return null; if(목소리캐시) return 목소리캐시; var vs=speechSynthesis.getVoices().filter(function(v){ return /^ko/i.test(v.lang||""); }); if(!vs.length) return null;
+    var 점=function(v){ var n=(v.name||"")+" "+(v.voiceURI||""); return (/Natural|Neural|Online|Premium|Enhanced|향상|프리미엄/i.test(n)?4:0)+(/Google/i.test(n)?2:0)+(/SunHi|선히|Yuna|유나|InJoon|Sora/i.test(n)?1:0)+(v.default?0.5:0); };
+    vs.sort(function(a,b){ return 점(b)-점(a); }); 목소리캐시=vs[0]; return 목소리캐시; }catch(e){ return null; } }
+  try{ if(window.speechSynthesis) speechSynthesis.addEventListener("voiceschanged",function(){ 목소리캐시=null; }); }catch(e){}
+  function speak(t){ var 내말=++말차례; t=String(t==null?"":t).replace(/(^|[\s,(「])(\d{1,2})\s?\.\s?(\d{1,2})\.(?=\s|[가-힣])/g,function(_,a,m,d){ return a+(+m)+"월 "+(+d)+"일"; }); LAST_SAID=t; try{ var u=new SpeechSynthesisUtterance(t); u.lang="ko-KR"; u.rate=.92; var 고른=좋은목소리(); if(고른) u.voice=고른; u.onend=function(){if(내말===말차례) stopBtn.hidden=true;}; u.onerror=function(ev){ if(고른 && !u._다시 && 내말===말차례 && !(ev&&/interrupt|cancel/.test(ev.error||""))){ 목소리막힘=true; var u2=new SpeechSynthesisUtterance(t); u2.lang="ko-KR"; u2.rate=.92; u2._다시=1; u2.onend=u2.onerror=u.onend; try{ speechSynthesis.speak(u2); }catch(e){} return; } if(내말===말차례) stopBtn.hidden=true; }; speechSynthesis.cancel(); var 말하기=function(){ if(내말!==말차례) return; clearTimeout(말타이머); 말타이머=setTimeout(function(){ try{ speechSynthesis.speak(u); }catch(e){} },80); }; if(마이크주인 && !window.CBDR) 마이크놓기(말하기); else 말하기(); stopBtn.hidden=false; }catch(e){} }   // 🔴 10/29 대표 폰(웹): 「마이크는 듣는데 소리가 안 나와」 — 마이크가 열린 채 말하면 폰이 통화 모드라 소리가 안 난다 → 마이크를 먼저 놓고 말한다
   // 아이폰: 손가락 동작 안에서 한 번 말해 둬야 그 뒤 화면이 알아서 말할 수 있다 — 마이크·버튼 누를 때마다 연다
   function unlockVoice(){ try{ if(speechSynthesis.speaking) return; var u=new SpeechSynthesisUtterance(" "); u.volume=0; speechSynthesis.speak(u); }catch(e){} }
   document.addEventListener("click",function(ev){ if(ev.target.closest("button")) unlockVoice(); },true);   /* 12/6 되돌림: 마이크 단추에서 빼니 아이폰이 대답을 소리 내어 읽지 못함(대표) */
@@ -2644,7 +2650,7 @@ input.txt::placeholder{color:var(--mute)}
   $("myopen").addEventListener("click",function(){ shutUp(); 내것보기(); });
   // 🔴 「또 말할게요」 — 전에는 「알겠어요」로 나가서 마이크를 다시 찾아야 했다. 한 번 누르면 바로 듣는다.
   $("infosay").addEventListener("click",function(){ shutUp(); resetIdle(); show("s-idle"); setTimeout(start, 250); });
-  $("infoagain").addEventListener("click",function(){ var t=$("infotext").textContent||LAST_SAID; try{ speechSynthesis.cancel(); }catch(e){} if(!window.speechSynthesis || !window.SpeechSynthesisUtterance){ $("infoagain").textContent="이 기기에서는 소리로 읽을 수 없어요"; return; } var u=new SpeechSynthesisUtterance(t); u.lang="ko-KR"; u.rate=.92; LAST_SAID=t; u.onend=function(){stopBtn.hidden=true}; speechSynthesis.speak(u); stopBtn.hidden=false; });
+  $("infoagain").addEventListener("click",function(){ var t=$("infotext").textContent||LAST_SAID; try{ speechSynthesis.cancel(); }catch(e){} if(!window.speechSynthesis || !window.SpeechSynthesisUtterance){ $("infoagain").textContent="이 기기에서는 소리로 읽을 수 없어요"; return; } speak(t); });   // 🆕 12/16 다시 듣기도 같은 목소리·같은 길로
   $("infocall").addEventListener("click",function(){ if(this.dataset.tel) location.href="tel:"+this.dataset.tel; });
   $("reset").addEventListener("click",function(){ shutUp(); resetIdle(); show("s-idle"); });
   $("listback").addEventListener("click",function(){ shutUp(); resetIdle(); show("s-idle"); });
