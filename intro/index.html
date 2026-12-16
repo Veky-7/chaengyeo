@@ -119,7 +119,7 @@ section{padding:64px 0}
 .zero{display:flex;align-items:center;gap:18px;padding:22px 24px;margin-top:28px}
 .zero .num{font-size:64px;color:#F4C9A8;flex:none}
 .zero b{display:block;font-size:19px}.zero span{font-size:14.5px;color:#C9D0DA;line-height:1.5}
-@media (min-width:880px){.trial{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:880px){.trial{grid-template-columns:repeat(3,1fr)}.trial.t2{grid-template-columns:repeat(2,1fr);margin-top:12px}}
 .plain img{width:84px;flex:none}
 .plain b{font-family:'NSerif';font-weight:900;font-size:20px;line-height:1.45;display:block;color:#F7F1E8}
 .plain span{font-size:14px;color:#C9D0DA}
@@ -408,15 +408,19 @@ footer{text-align:center;color:#9AA1AC;font-size:13px;padding:26px 0 46px;line-h
 <section id="trial" style="padding-top:20px">
  <div class="w rv">
   <span class="pill o">공단 담당자께</span>
-  <h2 class="ttl">공단 부담 0원,<br>석 달 시범 운영</h2>
-  <div class="navy zero"><div class="num">0<u style="font-size:24px">원</u></div><div><b>공단은 참여 의향서 한 장이면 됩니다</b><span>계약이 아니며 언제든 거두실 수 있습니다. 시범 기간의 개발·서버·어르신 안내 비용은 챙겨드림 팀이 맡습니다.</span></div></div>
+  <h2 class="ttl">작게 시작해서,<br>숫자로 증명합니다</h2>
+  <div class="navy zero"><div class="num">3<u style="font-size:24px">달</u></div><div><b>시설 한 곳, 석 달 유료 시범</b><span>소액 계약으로 가볍게 시작합니다. 결과를 보시고 공단 전체 1년 이용으로 넓히시면 됩니다.</span></div></div>
   <div class="trial">
    <div class="card"><span class="m">첫 달</span><h3>공단에 맞춰 연결합니다</h3><p>같은 예약 프로그램을 쓰는 공단은 설정만 바꿔 강좌표를 받아 옵니다.</p></div>
    <div class="card"><span class="m">둘째 달</span><h3>어르신 20~30분이 직접 써 봅니다</h3><p>회원가입부터 강좌 찾기, 신청 화면까지 함께 갑니다.</p></div>
-   <div class="card"><span class="m">셋째 달</span><h3>숫자로 보고드립니다</h3><p>신청 성공 수 · 걸린 시간 · 직원 도움 요청 수. 계속할지는 결과를 보시고 공단이 정하시면 됩니다.</p></div>
+   <div class="card"><span class="m">셋째 달</span><h3>숫자로 보고드립니다</h3><p>가입 도운 어르신 수 · 신청 성공 수 · 채워진 빈자리 · 직원 도움 요청 수. 넓힐지는 결과를 보시고 공단이 정하시면 됩니다.</p></div>
   </div>
   <div class="trial">
-   <div class="card"><div class="q">「예산이 없는데요」</div><h3>공단 부담 <span class="a">0원</span></h3><p>시범 기간 비용은 챙겨드림 팀이 맡습니다.</p></div>
+   <div class="card"><div class="q">「이 돈을 왜 써야 하나요?」</div><h3>경영평가에 쓸 <span class="a">실적</span>이 남습니다</h3><p>디지털 약자 지원·고객 만족 실적을 매달 숫자 보고서로 드립니다. 업무보고·경영평가 자료에 그대로 쓰실 수 있게.</p></div>
+   <div class="card"><div class="q">「쓴 만큼 돌아오나요?」</div><h3>수강료는 <span class="a">공단으로</span> 들어옵니다</h3><p>가입을 포기하던 어르신이 회원이 되고 빈자리가 채워지면, 그 수강료는 모두 공단 수입입니다.</p></div>
+   <div class="card"><div class="q">「예산 항목이 없는데요」</div><h3>구·시 사업과 <span class="a">같이</span> 짭니다</h3><p>디지털 포용·어르신 복지 사업과 묶는 방법을 공단과 함께 찾아 드립니다.</p></div>
+  </div>
+  <div class="trial t2">
    <div class="card"><div class="q">「우리 시스템에 손대나요?」</div><h3>공단 시스템은 <span class="a">그대로</span></h3><p>어르신 폰에서 공단 예약 사이트를 열어 안내합니다. 마지막 단추는 어르신이 직접 누릅니다.</p></div>
    <div class="card"><div class="q">「개인정보는요?」</div><h3>아이디·비밀번호는 <span class="a">어르신 폰 안</span>에만</h3><p>본인 확인도 어르신 폰으로, 어르신이 직접 합니다.</p></div>
   </div>
@@ -429,7 +433,7 @@ footer{text-align:center;color:#9AA1AC;font-size:13px;padding:26px 0 46px;line-h
    <div>
     <span class="pill o">함께해 주세요</span>
     <h2 style="margin-top:16px">함께할 공단·지자체를<br>찾습니다</h2>
-    <p>어르신이 우리 시설 강좌를 말 한마디로 신청하실 수 있게.<br>시설 한 곳, 석 달 시범 운영부터 공단 부담 없이 시작합니다.</p>
+    <p>어르신이 우리 시설 강좌를 말 한마디로 신청하실 수 있게.<br>시설 한 곳, 석 달 시범 운영부터 작게 시작합니다.</p>
     <form class="qf" id="qf" autocomplete="on">
      <label for="q-org">어느 공단·지자체이신가요?</label>
      <input id="q-org" name="organization" maxlength="40" required placeholder="예) ○○시설관리공단">
