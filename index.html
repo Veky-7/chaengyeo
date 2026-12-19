@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="챙겨드림">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="cbdr-version" content="20261214194735">
+<meta name="cbdr-version" content="20261219103641">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&display=swap">
 <style>
 :root{--paper:#EDE8DD;--ink:#2A2B28;--sub:#6E675E;--mute:#9A8E80;--terra:#CF5F2A;--terra2:#A94A1D;--sheet:#F6F3EA;--line:rgba(90,70,50,.14);--green:#3F7A5C;--hl:rgba(255,196,80,.55)}
@@ -977,13 +977,13 @@ input.txt::placeholder{color:var(--mute)}
     {물음:"언제가 좋으세요?", 값:function(x){ var m=String(x.시간||"").match(/(\d{1,2})\s*:/)||String(x.과목||"").match(/(\d{1,2}):\d{2}/); if(!m) return "시간 자유";   /* 10/3: 「헬스 P.T(06:00~10:00)」처럼 시간이 이름에만 */ var h=+m[1]; return h<12?"오전":(h<18?"오후":"저녁"); }, 짧:function(v){ return v; }, 순서:["오전","오후","저녁","시간 자유"]},
     {물음:"무슨 요일이 좋으세요?", 값:function(x){ var d=(String(x.요일||"").replace(/요일/g,"").replace(/평일/g,"월화수목금").replace(/매일/g,"월화수목금토일").match(/[월화수목금토일]/g)||[]); d=d.filter(function(c,i){return d.indexOf(c)===i;}).join(""); return d||"요일 자유"; }, 짧:function(v){ return v; }}
   ];
-  function 좁히기시작(L, 머리, 신청, 안바로){ 이어듣기=null; 지금갈래=null;
+  function 좁히기시작(L, 머리, 신청, 안바로, 묻기){ 이어듣기=null; 지금갈래=null;
     if(!안바로 && L.length){ var 남0=L.filter(function(x){ return !확실못함(x); }); if(!남0.length){ 좁히기=null; 목록끝(L, 머리, 신청, "", 안바로); return; } L=남0; }   // 🔴 12/2 대표: 못 넣는 반으로 「어느 요일이 좋으세요?」부터 묻지 않는다
     if(신청){ var 빈=L.filter(function(x){return (!꽉참(x) || 지난확인(x)) && 지금상태(x)!==false;});
       // 🔴 10/3 전수검사: 꽉 찬 반을 빼고 하나만 남으면 말없이 그 반(다른 요일)으로 확인 화면이 떴다 → 뺀 게 있으면 하나여도 목록으로 고르게
       if(빈.length===1 && L.length>1){ 이어듣기=null; 지금갈래=null; 좁히기=null; 목록끝(L, 머리, true, "말씀하신 반 중에 자리와 접수 여부를 더 확인해 볼 반이 있어요. ", 안바로); return; }
       if(빈.length) L=빈; }   // 코덱스 V-C3: 신청하려는데 꽉 찬 반 묶음으로 들어가지 않게
-    좁히기={목록:L, 머리:머리||"", 신청:!!신청, 단계:0, 보기:null, 안바로:!!안바로}; 좁히기다음(); }   // 코덱스 1005 2차 P0: 뜻 사전 길은 좁히기 끝에도 한 번 묻는다
+    좁히기={목록:L, 머리:머리||"", 신청:!!신청, 단계:0, 보기:null, 안바로:!!안바로, 묻기:!!묻기}; 좁히기다음(); }   // 코덱스 1005 2차 P0: 뜻 사전 길은 좁히기 끝에도 한 번 묻는다
   function 좁히기다음(){
     var z=좁히기;
     while(z.단계<좁힘단계.length && z.목록.length>5){
@@ -1007,7 +1007,7 @@ input.txt::placeholder{color:var(--mute)}
       }
       z.단계++;
     }
-    좁히기=null; 목록끝(z.목록, z.머리, z.신청, "", z.안바로);
+    좁히기=null; 목록끝(z.목록, z.머리, z.신청, (z.묻기 && z.목록.length===1 ? "말씀하신 게 이 반 같아요. 맞는지 봐 주세요. " : ""), z.안바로 || z.묻기);   // 12/19 묻기 = 갈래로만 찾은 반
   }
   // 🔴 9/28 코덱스 R: 「요가 뭐 있어」→「오전」, 「탁구」→「장안」, 「컴퓨터」→「기초」 가 전부 못 알아들음이었다
   //    말에 든 조건(곳 · 오전/오후/저녁 · 요일 · 초급/중급…)으로 지금 목록을 거른다. 단계 번호 = 좁힘단계 자리
@@ -1362,7 +1362,7 @@ input.txt::placeholder{color:var(--mute)}
         var 좁힘=그갈래.filter(function(x){ return 밀(x.과목).indexOf(낱말[w])>=0; });
         if(좁힘.length && 좁힘.length<그갈래.length) return {목록:어르신먼저(좁힘), 말머리:낱말[w], 갈래:낱말[w]};
       }
-      if(그갈래.length) return {목록:어르신먼저(그갈래), 말머리:표[i].이름, 갈래:표[i].이름};
+      if(그갈래.length) return {목록:어르신먼저(그갈래), 말머리:표[i].이름, 갈래:표[i].이름, 넓음:true};   // 🔴 12/19 말투 시험: 갈래(「춤」)로만 모은 반 — 이름을 말한 게 아니다(넓음 → 신청 길에서 바로 확인 화면 ✗)
     }
     // 🔴 「어르신 거」 = 어린이 것만 뺀 전부. 어르신맞춤 11건만 말하면 97%를 숨긴다(9/25 대표 지적).
     if(/어르신|노인|실버|육십|칠십|65|나이|시니어/.test(t)){
@@ -2285,7 +2285,7 @@ input.txt::placeholder{color:var(--mute)}
         var 흐린말=/^(아까|이번달|이번|다음달|그거|그걸|그것|이거|이걸|이것|저거|저걸|요거|무료|공짜|싼|오늘|마감|오전|오후|저녁|아무)/.test(앞말s) || 번호(앞말s)>0 || 앞말s.length<2;
         if(앞말s.length>=2 && !흐린말){ var gs=강좌찾기(앞말s), 뜻길=!!(gs && gs.뜻);   // 🔴 코덱스 1005 P0: 뜻 사전으로 찾은 반은 이름을 말한 게 아니다 — 언제나 한 번 묻는다
           if(gs && gs.닫힘){ 닫힌반말(gs.닫힘); return; }
-          if(gs && !gs.없음 && !gs.메뉴 && gs.목록 && gs.목록.length){
+          if(gs && !gs.없음 && !gs.메뉴 && gs.목록 && gs.목록.length){ var 넓은길=!!gs.넓음;
             var 급=["초급","중급","고급","상급","기초","입문","심화","왕초보"].filter(function(w){ return 앞말s.indexOf(w)>=0; }); if(급.length>1) 급=[급.sort(function(a,b){ return (앞말s.lastIndexOf(b)-앞말s.lastIndexOf(a))||(b.length-a.length); })[0]];   // 후보가 여럿이면 말에 든 수준으로 한 번 더 · 🔴 정규식 한 번은 「배우기초급반」에서 「기초」를 먼저 잡았다
             if(급.length){ var 거른=gs.목록.filter(function(x){ return 급.some(function(w){ return 급글(x).indexOf(w)>=0; }); });   // 🔴 10/3 전수검사: 광교는 수준을 요일 칸에 적는다 「화목(중급)」
               if(!거른.length){ info(String(gs.말머리||"").replace(/(은|는)$/,"")+" 중에 「"+급[0]+"」 반은 없어요. 있는 반을 들으시려면 「"+String(gs.말머리||"").replace(/(은|는)$/,"")+" 뭐 있어」라고 말씀해 주세요.", "", "그런 반은<br>없어요"); return; }   // 9/29 코덱스 Z: 조건을 조용히 버리지 않는다
@@ -2302,6 +2302,7 @@ input.txt::placeholder{color:var(--mute)}
             if(cs) gs={목록:cs.목록, 말머리:gs.말머리};
             if(뒤번>=1 && 뒤번<=gs.목록.length){ var 남b=남는말(text, gs.목록[뒤번-1]); if(남b){ 목록끝(gs.목록, gs.말머리||"", true, "「"+은는(남b).replace(/(은|는)$/,"」$1")+" 제가 잘 못 알아들었어요. 몇 번인지 다시 봐 주세요. ", true); return; } 강좌신청확인(gs.목록[뒤번-1], text); return; }   // 코덱스 1004말투 P0: 「덴쑤 … 1번 신청」이 안전장치를 건너뛰었다
             if(gs.목록.length===1 && 반번호어긋남(text, gs.목록[0])){ 목록끝(gs.목록, gs.말머리||"", true, "말씀하신 "+반번호(text)+"반은 지금 신청할 수 있는 반 중에 없어요. 이 반이 맞는지 봐 주세요. ", true); return; }   // 🔴 11/9 말투 시험: 칠보 필라테스2가 꽉 차자 「두 번째 반」을 무시하고 장안 오전 필라테스 신청서로 바로 갔다
+            if(넓은길){ if(gs.목록.length===1){ 목록끝(gs.목록, gs.말머리||"", true, "말씀하신 게 이 반 같아요. 맞는지 봐 주세요. ", true); return; } 좁히기시작(gs.목록, gs.말머리||"", true, false, true); return; }   // 🔴 12/19 말투 시험: 「또래끼리 … 정해진 걸음 이어가는 춤 그걸로 접수」 → 「춤」 갈래에 열린 반이 「몸살림 재즈」 하나라 그 신청서로 바로 갔다 → 갈래로만 찾았으면 접수 여부는 똑같이 보되 마지막에 한 번 묻는다
             if(gs.목록.length===1){ var 남z=남는말(text, gs.목록[0]); if(남z){ 목록끝(gs.목록, gs.말머리||"", true, "「"+은는(남z).replace(/(은|는)$/,"」$1")+" 제가 잘 못 알아들었어요. 이 반이 맞는지 봐 주세요. ", true); return; } 강좌신청확인(gs.목록[0], text); return; }   // 🔴 10/4 말투 시험: 「시니어 덴스 중급」→ 「시니어」만 보고 시니어 컴퓨터(중급) 신청서
             좁히기시작(gs.목록, gs.말머리||"", true); return; } }
       }
