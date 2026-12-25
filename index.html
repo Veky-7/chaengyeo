@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="챙겨드림">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="cbdr-version" content="20261225181053">
+<meta name="cbdr-version" content="20261225184806">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&display=swap">
 <style>
 :root{--paper:#EDE8DD;--ink:#2A2B28;--sub:#6E675E;--mute:#9A8E80;--terra:#CF5F2A;--terra2:#A94A1D;--sheet:#F6F3EA;--line:rgba(90,70,50,.14);--green:#3F7A5C;--hl:rgba(255,196,80,.55)}
@@ -397,7 +397,7 @@ input.txt::placeholder{color:var(--mute)}
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)};
-  (function(){ try{ var q=new URLSearchParams(location.search), k=q.get("k"); if(k){ localStorage.setItem("cbdr_key",k); q.delete("k"); history.replaceState(history.state,"",location.pathname+(q.toString()?"?"+q:"")+location.hash); } }catch(e){} })();   // 🆕 12/25 대신 신청 열쇠 — 주소로 한 번 받고 주소에서 지운다
+  (function(){ try{ var q=new URLSearchParams(location.search), k=q.get("k"); if(k){ localStorage.setItem("cbdr_key",k); q.delete("k"); history.replaceState(history.state,"",location.pathname+(q.toString()?"?"+q:"")+location.hash); setTimeout(function(){ alert("대신 신청 열쇠를 이 폰에 저장했어요 ✅"); },600); } }catch(e){} })();   // 🆕 12/25 대신 신청 열쇠 — 주소로 한 번 받고 주소에서 지운다
   var NAME=(function(){try{var q=new URLSearchParams(location.search).get("n");if(q){try{localStorage.setItem("cbdr_name",q)}catch(e){}return q}return localStorage.getItem("cbdr_name")||"어르신"}catch(e){return "어르신"}})();
   // 🆕 12/1 대표 「협약한 공단을 첫 화면에 고르게 · 앱은 하나 · 그 공단만 설정 · 오른쪽 위에 공단명·어르신 이름」
   //   공단마다 수첩 파일 하나(서버가 하루 4번 만든다) — 고른 공단의 파일만 받아서 다른 공단 강좌가 섞이지 않는다
@@ -2673,6 +2673,8 @@ input.txt::placeholder{color:var(--mute)}
     /* 🆕 12/6 홈 화면 앱 안에서도 진단을 켜고 끄게 — 적는 칸에 「진단」(끄기는 「진단끝」) */
     if(/^진단(켜기?|켜줘)?$/.test(v.replace(/\s+/g,""))){ try{ localStorage.setItem("cbdr_진단","1"); }catch(e){} location.reload(); return; }
     if(/^진단(끝|끄기|꺼줘)$/.test(v.replace(/\s+/g,""))){ try{ localStorage.removeItem("cbdr_진단"); }catch(e){} location.reload(); return; }
+    /* 🆕 12/25 홈 화면 앱은 사파리와 저장소가 따로라 주소(?k=)로 받은 열쇠가 안 보인다 → 적는 칸에 「열쇠 ○○○」 */
+    var _k=/^열쇠\s*([A-Za-z0-9_\-]{16,})$/.exec(v); if(_k){ try{ localStorage.setItem("cbdr_key",_k[1]); }catch(e){} $("typed").value=""; alert("대신 신청 열쇠를 이 폰에 저장했어요 ✅"); return; }
     if(v){ $("ex1").hidden=false; $("ex1").textContent="“"+v+"”"; heard(v); } });
   $("typed").addEventListener("keydown",function(e){ if(e.key==="Enter") $("typedok").click(); });
   $("no").addEventListener("click",function(){ shutUp(); if(cur&&cur.type==="회원가입"){ PROFILE={}; saveProfile(); joinConfirm(cur.raw); return; } resetIdle(); show("s-idle"); speak("네, 다시 말씀해 주세요."); });
