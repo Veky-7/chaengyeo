@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="챙겨드림">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="cbdr-version" content="20261225134233">
+<meta name="cbdr-version" content="20261225173219">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&display=swap">
 <style>
 :root{--paper:#EDE8DD;--ink:#2A2B28;--sub:#6E675E;--mute:#9A8E80;--terra:#CF5F2A;--terra2:#A94A1D;--sheet:#F6F3EA;--line:rgba(90,70,50,.14);--green:#3F7A5C;--hl:rgba(255,196,80,.55)}
@@ -550,7 +550,7 @@ input.txt::placeholder{color:var(--mute)}
   function 이름표(){ var h=2166136261; for(var i=0;i<NAME.length;i++){ h^=NAME.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } return "p"+h.toString(16); }
   function 나에게(d){ return !d.받는사람 || d.받는사람===NAME || d.받는사람===이름표(); }
   // 🆕 12/25 ntfy.sh 가 브라우저에서 보내는 글을 막는다(403 blocked · Sec-Fetch-Site: cross-site) → 막히면 같은 토픽을 공개 ntfy(envs)로. PC 신청받기가 두 곳을 다 읽는다
-  function 요청fetch(o){ return fetch(NT+REQ,o).then(function(r){ if(r.ok) return r; throw 0; }).catch(function(){ return fetch(NT2+REQ,o); }); }
+  function 요청fetch(o){ function 다음(u){ return function(){ return fetch(u+REQ,o).then(function(r){ if(r.ok) return r; throw 0; }); }; } return 다음(NT0)().catch(다음(NT)).catch(function(){ return fetch(NT2+REQ,o); }); }
   function 숙제올리기(물음, 완료){
     try{
       요청fetch({method:"POST",body:JSON.stringify({
@@ -2745,7 +2745,7 @@ input.txt::placeholder{color:var(--mute)}
   $("codeok").addEventListener("click",function(){ sendCode($("codetyped").value); });
   $("codetyped").addEventListener("keydown",function(e){ if(e.key==="Enter") $("codeok").click(); });
   // ── 사무실 연결 (ntfy 공개 중계 · 주소는 무작위 · 개인정보 최소)
-  var REQ="cbdr-req-0e0b6b7df99c5db4", RES="cbdr-res-db09565ac6f83574", NT="https://ntfy.sh/", NT2="https://ntfy.envs.net/";
+  var REQ="cbdr-req-0e0b6b7df99c5db4", RES="cbdr-res-db09565ac6f83574", NT="https://ntfy.sh/", NT2="https://ntfy.envs.net/", NT0="https://chaengyeo-relay.ys-jung86.workers.dev/";   // 12/25 NT0 = 우리 중계소(클라우드플레어 · 무료) — 보내기는 여기부터
   // 🔒 10/19 개인정보: ntfy 는 공개 중계라 잠그지 않은 글은 누구나 볼 수 있다 → 가입 정보·인증번호·묻고 답한 값은 아예 안 보내고, 이름도 안 붙인다(아이디·비밀번호는 위 공개키로 잠근 것만)
   function post(o){ if(/^(회원가입|인증번호|답)$/.test(o&&o.type)) return Promise.resolve({ok:false,막음:true}); delete o.이름; delete o.생년월일; delete o.성별; delete o.통신사; delete o.전화번호; o.시각=new Date().toISOString(); o.이름표=이름표(); return 요청fetch({method:"POST",body:JSON.stringify(o),headers:{"Content-Type":"text/plain"}}); }
   // 서버가 묻는 것: 인증번호는 숫자 화면, 그 밖은 말하기 화면. 답은 {type:"답",항목,값}
