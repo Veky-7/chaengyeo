@@ -476,7 +476,8 @@ footer{text-align:center;color:#9AA1AC;font-size:13px;padding:26px 0 46px;line-h
   var btn=document.getElementById('q-go'); btn.disabled=true; btn.textContent='보내는 중…';
   try{
    var body=await lock({org:document.getElementById('q-org').value.trim(),contact:document.getElementById('q-ct').value.trim(),msg:document.getElementById('q-msg').value.trim()});
-   var r=await fetch('https://ntfy.sh/'+T,{method:'POST',body:body});
+   var r=null; try{ r=await fetch('https://ntfy.sh/'+T,{method:'POST',body:body}); }catch(x){}
+   if(!r||!r.ok) r=await fetch('https://ntfy.envs.net/'+T,{method:'POST',body:body});   // 12/25 ntfy.sh 가 브라우저 보내기를 막음(403) → 공개 ntfy 로
    if(!r.ok) throw 0;
    f.hidden=true; document.getElementById('qdone').hidden=false;
   }catch(err){ btn.disabled=false; btn.textContent='다시 눌러 주세요'; }
