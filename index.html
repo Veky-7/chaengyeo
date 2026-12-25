@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="챙겨드림">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="cbdr-version" content="20261225092207">
+<meta name="cbdr-version" content="20261225134233">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&display=swap">
 <style>
 :root{--paper:#EDE8DD;--ink:#2A2B28;--sub:#6E675E;--mute:#9A8E80;--terra:#CF5F2A;--terra2:#A94A1D;--sheet:#F6F3EA;--line:rgba(90,70,50,.14);--green:#3F7A5C;--hl:rgba(255,196,80,.55)}
@@ -419,10 +419,13 @@ input.txt::placeholder{color:var(--mute)}
     fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; }).then(function(a){ if(Array.isArray(a)&&a.length){ OPEN=(OPEN||[]).concat(a.filter(function(o){ return o&&o.시설; })); try{구조다듬기();}catch(e){} } }).catch(function(){}); }catch(e){} }
   function 목록주소(){ var f=공단표[지금공단].파일; if(/github\.io$/.test(location.hostname)) return f; return "https://veky-7.github.io/chaengyeo/"+encodeURIComponent(f); }   // 🆕 12/9 대표 「왜 매번 물어봐야 최신판이야」 → 탭 앱도 수원까지 열 때마다 공개 주소에서 오늘 강좌표를 받는다(못 받으면 몸에 지닌 목록 그대로)
   function 공단고르기화면(처음, 고른지역){
-    var 판=document.getElementById("gongdanpick"); if(판) 판.remove();
+    var 판=document.getElementById("gongdanpick"); var 새로=!판; if(판) 판.remove();
+    window.__공단판={처음:처음, 고른지역:고른지역||""};   // 🆕 12/25 대표 「공단 고르기 들어갔다가 다시 못 돌아가서」 — 폰 뒤로 가기가 판만 닫게
+    if(새로){ try{ history.pushState({cbdr공단판:1},""); }catch(x){} }
     판=document.createElement("div"); 판.id="gongdanpick";
     판.style.cssText="position:fixed;inset:0;z-index:9999;background:var(--paper);overflow-y:auto;display:flex;justify-content:center;padding:28px 18px";
     var 안="<div style='width:100%;max-width:460px'><div class='note' style='letter-spacing:.12em;margin-bottom:22px'>"+(처음?"처음 준비":"공단 바꾸기")+"</div>"
+      +(고른지역||!처음?"<button type='button' class='btn' data-gd-back='1' style='display:block;width:100%;margin:0 0 22px;font-size:24px'>← "+(고른지역?"지역 다시 고르기":"돌아가기")+"</button>":"")
       +"<h1 class='pen'>어느 공단을<br>쓰세요?</h1>"
       +"<svg class='under' width='150' height='14' viewBox='0 0 150 14' fill='none'><path d='M2 9 C 30 3, 67.5 12, 105 6 S 144 9, 148 5' stroke='#CF5F2A' stroke-width='3.5' stroke-linecap='round'/></svg>"
       +"<div class='lead' style='margin:10px 0 18px'>"+(고른지역?고른지역+"에서 사시는 동네 공단을 눌러 주세요.":"먼저 사시는 지역을 눌러 주세요.")+"<br>나중에 위쪽 이름을 누르면 바꿀 수 있어요.</div>";
@@ -431,7 +434,6 @@ input.txt::placeholder{color:var(--mute)}
         안+="<button type='button' class='sheet' data-region='"+g+"' style='display:flex;align-items:center;gap:16px;width:100%;border:0;text-align:left;margin:0 0 16px;padding:16px 18px;cursor:pointer;font-family:inherit;color:var(--ink);transform:rotate("+(i%2?".4":"-.4")+"deg)'>"
           +"<span style='flex:none;width:50px;height:50px;border-radius:50%;background:var(--terra);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700'>"+(i+1)+"</span>"
           +"<span><span class='say pen' style='display:block;font-size:36px;padding:0'>"+g+"</span><span class='note' style='font-size:18px'>"+n+"곳"+(공단표[지금공단].지역===g && !처음?" · 지금 쓰는 곳 있음":"")+"</span></span></button>"; }); }
-    else 안+="<button type='button' class='link' data-region-back='1' style='display:block;margin:0 0 14px'>← 지역 다시 고르기</button>";
     if(고른지역) Object.keys(공단표).filter(function(k){ return 공단표[k].지역===고른지역; }).forEach(function(k,i){ var 고름=(k===지금공단 && !처음);
       안+="<button type='button' class='sheet' data-gd='"+k+"' style='display:flex;align-items:center;gap:16px;width:100%;border:0;text-align:left;margin:0 0 16px;padding:16px 18px;cursor:pointer;font-family:inherit;color:var(--ink);transform:rotate("+(i%2?".5":"-.5")+"deg);"+(고름?"outline:3px solid var(--terra);outline-offset:-3px;":"")+"'>"
         +"<span style='flex:none;width:50px;height:50px;border-radius:50%;background:var(--terra);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700'>"+(i+1)+"</span>"
@@ -441,10 +443,16 @@ input.txt::placeholder{color:var(--mute)}
     판.addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return;
       if(b.getAttribute("data-region")){ 공단고르기화면(처음, b.getAttribute("data-region")); return; }
       if(b.getAttribute("data-region-back")){ 공단고르기화면(처음); return; }
+      if(b.getAttribute("data-gd-back")){ if(고른지역) 공단고르기화면(처음); else 공단판닫기(); return; }
       if(b.getAttribute("data-gd")){ try{localStorage.setItem("cbdr_gongdan",b.getAttribute("data-gd"))}catch(x){} location.reload(); }
-      else if(b.getAttribute("data-gd-close")) 판.remove();
+      else if(b.getAttribute("data-gd-close")) 공단판닫기();
       else if(b.getAttribute("data-gd-name")){ var v=window.prompt("누구 이름으로 쓸까요?",NAME); if(v&&v.trim()){ try{localStorage.setItem("cbdr_name",v.trim())}catch(x){} location.href=location.pathname+"?n="+encodeURIComponent(v.trim()); } } });
     document.body.appendChild(판); }
+  function 공단판닫기(){ var 판=document.getElementById("gongdanpick"); if(!판) return; 판.remove(); try{ if(history.state&&history.state.cbdr공단판) history.back(); }catch(x){} }
+  window.addEventListener("popstate",function(){ var 판=document.getElementById("gongdanpick"); if(!판) return; var g=window.__공단판||{};   // 폰 뒤로 가기: 공단 목록 → 지역 목록 → 닫기(처음 준비는 고를 때까지 판 유지)
+    if(g.고른지역){ 공단고르기화면(g.처음); try{ history.pushState({cbdr공단판:1},""); }catch(x){} }
+    else if(!g.처음) 판.remove();
+    else { try{ history.pushState({cbdr공단판:1},""); }catch(x){} } });
   $("who").textContent=공단표[지금공단].이름+" · "+NAME+" 님";
   if(!고른공단) setTimeout(function(){ 공단고르기화면(true); }, 0);
   // 이름 바꾸기: 위쪽 이름을 누르면 (홈 화면 앱은 사파리와 저장공간이 달라 ?n= 링크가 안 먹는다)
@@ -541,9 +549,11 @@ input.txt::placeholder{color:var(--mute)}
   // 「확인해서 알려드릴게요」는 약속이다 — 못 답한 물음을 서버에 올려 둔다
   function 이름표(){ var h=2166136261; for(var i=0;i<NAME.length;i++){ h^=NAME.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } return "p"+h.toString(16); }
   function 나에게(d){ return !d.받는사람 || d.받는사람===NAME || d.받는사람===이름표(); }
+  // 🆕 12/25 ntfy.sh 가 브라우저에서 보내는 글을 막는다(403 blocked · Sec-Fetch-Site: cross-site) → 막히면 같은 토픽을 공개 ntfy(envs)로. PC 신청받기가 두 곳을 다 읽는다
+  function 요청fetch(o){ return fetch(NT+REQ,o).then(function(r){ if(r.ok) return r; throw 0; }).catch(function(){ return fetch(NT2+REQ,o); }); }
   function 숙제올리기(물음, 완료){
     try{
-      fetch(NT+REQ,{method:"POST",body:JSON.stringify({
+      요청fetch({method:"POST",body:JSON.stringify({
         type:"숙제", 받는사람:이름표(), 물음:String(물음||"").replace(/\d[\d\s-]{5,}\d/g,"(숫자 지움)").slice(0,60),   /* 🆕 11/7 공개 중계에 전화번호 같은 숫자가 나가지 않게 */   // 🔒 10/19 공개 중계에 이름 대신 알아볼 수 없는 표식(서버는 그대로 돌려줄 뿐)
         때:new Date().toISOString().slice(0,16)
       })}).then(function(r){ if(r.ok && 완료) 완료(); }).catch(function(){});
@@ -1092,7 +1102,7 @@ input.txt::placeholder{color:var(--mute)}
   function 반번호어긋남(t, x){ var n=반번호(t); if(!n || !x) return false; var 이름=String(x.과목||"");
     return !(new RegExp("[가-힣A-Za-z)]\\s?"+n+"(?![\\d급기])").test(이름) || new RegExp("(^|\\D)"+n+"\\s*반").test(이름)); }
   function 남는말(t, x){
-    t=String(t||"").replace(/[.,?!~]/g," ").replace(/(을|를)?\s*(신청|넣어|접수|등록)[\s\S]*$/,"");
+    t=String(t||"").replace(/[.,?!~]/g," ").replace(/(을|를)?\s*(신청|넣어|접수|등록)[\s\S]*$/,"").replace(/[&＆\/·()\[\]（）]/g,"");   // 🆕 12/25 전수검사 「방송&로빅1」 — 강좌 이름 쪽은 &·괄호를 지우는데 말한 쪽은 남겨 「&」 한 글자 때문에 「못 알아들었어요」
     var 원천=[String(x.과목||""), String(x.시설||"")].map(function(w){ return w.replace(/[()\[\]\s&\/,·~\-]/g,""); });
     if(시설별칭) for(var f in 시설별칭){ if(시설별칭.hasOwnProperty(f)){ 원천.push(f); (시설별칭[f]||[]).forEach(function(a){ 원천.push(a); }); } }
     var 군말=([String(x.요일||""), String(x.장소||""), String(x.대상||"")].map(function(w){ return w.replace(/[()\[\]\s&\/,·~\-]/g,""); }).filter(function(w){ return w.length>=2; })).concat(["수영장","헬스장","체육관","체육센터","센터","센타","회관","구민","광교","장안","칠보","서수원","웰빙","호수","강좌","강습","수업","교실","배우는","배우기","배우고","하는","하던","다니는","거시기","머냐","뭐냐","뭐더라","있잖아","있제","그뭐","아니","아니고","그게","그거","그것","그걸","이거","이걸","저거","요거","우리","한번","한달","개월","끊어","주이소","주세요","주시오","해줘","해주","해라","혀","좀","저기","거기","오전","오후","아침","저녁","새벽","점심","시반","요일","매주","주에","번씩","정도","부터","까지","에서","으로","하고","이랑","그","시간","타임","반으로","반에","걸로","거로","것으로","짜리"]);   // 🔴 코덱스 1004말투 2차 P0: 군말은 통째로만 덮는다 — 「수영장」 조각 「수영」이 다른 종목 「수영」을 덮어 시니어 컴퓨터 신청서로 갔다
@@ -1419,7 +1429,7 @@ input.txt::placeholder{color:var(--mute)}
   // 비밀이 든 것은 이걸로만 보낸다
   function 비밀보내기(종류, 값){
     return 잠그기(값).then(function(c){
-      return fetch(NT+REQ,{method:"POST",
+      return 요청fetch({method:"POST",
         body:JSON.stringify({type:종류, 사람:NAME, 잠김:c, 시각:new Date().toISOString()}),
         headers:{"Content-Type":"text/plain"}});
     });
@@ -2735,9 +2745,9 @@ input.txt::placeholder{color:var(--mute)}
   $("codeok").addEventListener("click",function(){ sendCode($("codetyped").value); });
   $("codetyped").addEventListener("keydown",function(e){ if(e.key==="Enter") $("codeok").click(); });
   // ── 사무실 연결 (ntfy 공개 중계 · 주소는 무작위 · 개인정보 최소)
-  var REQ="cbdr-req-0e0b6b7df99c5db4", RES="cbdr-res-db09565ac6f83574", NT="https://ntfy.sh/";
+  var REQ="cbdr-req-0e0b6b7df99c5db4", RES="cbdr-res-db09565ac6f83574", NT="https://ntfy.sh/", NT2="https://ntfy.envs.net/";
   // 🔒 10/19 개인정보: ntfy 는 공개 중계라 잠그지 않은 글은 누구나 볼 수 있다 → 가입 정보·인증번호·묻고 답한 값은 아예 안 보내고, 이름도 안 붙인다(아이디·비밀번호는 위 공개키로 잠근 것만)
-  function post(o){ if(/^(회원가입|인증번호|답)$/.test(o&&o.type)) return Promise.resolve({ok:false,막음:true}); delete o.이름; delete o.생년월일; delete o.성별; delete o.통신사; delete o.전화번호; o.시각=new Date().toISOString(); return fetch(NT+REQ,{method:"POST",body:JSON.stringify(o),headers:{"Content-Type":"text/plain"}}); }
+  function post(o){ if(/^(회원가입|인증번호|답)$/.test(o&&o.type)) return Promise.resolve({ok:false,막음:true}); delete o.이름; delete o.생년월일; delete o.성별; delete o.통신사; delete o.전화번호; o.시각=new Date().toISOString(); o.이름표=이름표(); return 요청fetch({method:"POST",body:JSON.stringify(o),headers:{"Content-Type":"text/plain"}}); }
   // 서버가 묻는 것: 인증번호는 숫자 화면, 그 밖은 말하기 화면. 답은 {type:"답",항목,값}
   function handleAsk(d){
     if(!cur) cur={type:"회원가입",시설:d.시설||"",반:"회원가입"};
@@ -2747,7 +2757,7 @@ input.txt::placeholder{color:var(--mute)}
   // 앱을 닫았다 열면: 최근 2시간 마지막 메시지로 화면 복구
   function restore(){ if(cur) return;
     fetch(NT+RES+"/json?poll=1&since=2h").then(function(r){return r.text()}).then(function(t){ if(cur) return;
-      var last=null, lastT=0; t.split("\n").forEach(function(l){ try{ var m=JSON.parse(l); if(m.event==="message"){ var d=JSON.parse(m.message); if(d.type==="결과") keepResult(d); if(d.상태&&!(d.받는사람&&d.받는사람!==NAME)){ last=d; lastT=m.time; } } }catch(e){} });
+      var last=null, lastT=0; t.split("\n").forEach(function(l){ try{ var m=JSON.parse(l); if(m.event==="message"){ var d=JSON.parse(m.message); if(d.type==="결과") keepResult(d); if(d.상태&&나에게(d)){ last=d; lastT=m.time; } } }catch(e){} });
       if(!last||!last.상태) return;
       if(["진행중","진행중2","제출","인증번호","질문"].indexOf(last.상태)<0) return;
       if(Date.now()/1000-lastT>20*60) return;
