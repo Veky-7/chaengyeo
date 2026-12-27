@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="챙겨드림">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="cbdr-version" content="20261227150224">
+<meta name="cbdr-version" content="20261227162019">
 <style>
 :root{--paper:#EDE8DD;--ink:#2A2B28;--sub:#6E675E;--mute:#9A8E80;--terra:#CF5F2A;--terra2:#A94A1D;--sheet:#F6F3EA;--line:rgba(90,70,50,.14);--green:#3F7A5C;--hl:rgba(255,196,80,.55)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -284,17 +284,20 @@ input.txt{font-weight:600;font-size:26px;line-height:1.4;background:#fff;border:
 #mic4{width:200px;height:200px}#mic4 span{font-size:21px;white-space:nowrap}
 #mic #miclabel{white-space:nowrap}
 #mic.long #miclabel{font-size:23px}
+html,body{overflow-x:clip}
+#who{min-height:46px}
+@media(max-width:345px){#gongdanpick .sheet .pen{font-size:22px!important;overflow-wrap:anywhere;min-width:0}}
 </style></head><body>
 <div class="intro" id="intro" hidden>
   <img class="introimg" src="assets/새옷/center.webp" alt="">
   <div class="introname">챙겨드림</div>
   <div class="intropen">말씀만 하세요, 제가 챙겨 드릴게요</div>
-  <small>수원 강좌 신청 도우미</small>
+  <small>우리 동네 강좌 신청 도우미</small>
 </div>
 
 <div class="bg"><img src="assets/paper_bg.jpg" alt=""></div>
 <div class="app">
-  <div class="top"><div id="crumb">말하기</div><div><span class="dot" id="dot"></span><span id="who">챙겨드림</span></div></div>
+  <div class="top"><div id="crumb">말하기</div><div><span class="dot" id="dot"></span><span id="who" role="button" tabindex="0" aria-label="공단 바꾸기">챙겨드림</span></div></div>
   <div class="rule"></div>
   <button id="gback" type="button" hidden>앞 목록으로 돌아가기</button>
 
@@ -533,7 +536,7 @@ input.txt{font-weight:600;font-size:26px;line-height:1.4;background:#fff;border:
       안+="<button type='button' class='sheet' data-gd='"+k+"' style='display:flex;align-items:center;gap:16px;width:100%;border:0;text-align:left;margin:0 0 16px;padding:16px 18px;cursor:pointer;font-family:inherit;color:var(--ink);transform:rotate("+(i%2?".5":"-.5")+"deg);"+(고름?"outline:3px solid var(--terra);outline-offset:-3px;":"")+"'>"
         +"<span style='flex:none;width:50px;height:50px;border-radius:50%;background:var(--terra);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700'>"+(i+1)+"</span>"
         +"<span><span class='say pen' style='display:block;font-size:"+(공단표[k].이름.length>7?28:36)+"px;padding:0'>"+공단표[k].이름+"</span><span class='note' style='font-size:18px'>"+공단표[k].곳+(고름?" · 지금 쓰는 곳":"")+"</span></span></button>"; });
-    if(!처음) 안+="<button type='button' class='link' data-gd-name='1' style='display:block;margin:6px auto'>이름 바꾸기</button><button type='button' class='btn' data-gd-close='1' style='margin-top:14px'>닫기</button>";
+    if(!처음) 안+=(window.CBDR?"":"<button type='button' class='link' data-gd-name='1' style='display:block;margin:6px auto'>이름 바꾸기</button>")+"<button type='button' class='btn' data-gd-close='1' style='margin-top:14px'>닫기</button>";
     판.innerHTML=안+"</div>";
     판.addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return;
       if(b.getAttribute("data-region")){ 공단고르기화면(처음, b.getAttribute("data-region")); return; }
@@ -552,7 +555,7 @@ input.txt{font-weight:600;font-size:26px;line-height:1.4;background:#fff;border:
   if(!고른공단) setTimeout(function(){ 공단고르기화면(true); }, 0);
   // 이름 바꾸기: 위쪽 이름을 누르면 (홈 화면 앱은 사파리와 저장공간이 달라 ?n= 링크가 안 먹는다)
   $("who").style.cursor="pointer";
-  $("who").addEventListener("click",function(){ 공단고르기화면(false); });   // 12/1: 위쪽 이름 = 공단 바꾸기(+ 이름 바꾸기)
+  $("who").addEventListener("click",function(){ 공단고르기화면(false); }); $("who").addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); 공단고르기화면(false); } });   // 12/1: 위쪽 이름 = 공단 바꾸기(+ 이름 바꾸기)
   // ── 지금 열려 있는 것 (아이디어팀이 공단 공지를 읽어 넣음 · 2026-09-14 밤)
   var OPEN=[{"대상": "성인/청소년", "마감": "2026-09-30", "반": "10월 수영 강좌 (신규)", "방식": "둘다", "비고": "성인 종합반은 6개월 진도반입니다. 기초반 모집은 매월 변동되며 모집 요강 확인 후 신청 바랍니다.", "시간": "입문반 오전 6시, 오후 7시; 초급 오후 8시", "시설": "광교웰빙국민체육센터", "시작": "2026-09-30", "전화": "031-228-3201", "종목": "수영 강습", "지역": "수원", "구조": "원래 다니던 분은 9월 17일부터 23일까지예요. 처음 오는 분은 수원 사시면 9월 28일과 29일에 먼저 받아요. 그날은 직접 가야 해요. 9월 30일은 방문이나 인터넷 돼요. 먼저 온 순서로 받아요. 수원 시민은 신분증과 등본을 챙겨요. 수영장은 10월 1일부터 11일까지 쉬어요. 인터넷 접수는 그날 제가 넣을게요.", "출처": "2026년 10월 생활체육강좌 회원모집 안내 (2026-09-14)", "url": "https://www.suwonudc.co.kr/main/cop/bbs/selectBoardArticle.do?nttId=64324&bbsId=Notice_suwonsc3", "별칭": ["광교", "광교웰빙", "웰빙", "광교호수"]}, {"시설": "장안구민회관", "종목": "수영 강습", "반": "기초L1·초급L1", "방식": "둘다", "시작": "2026-09-22", "마감": "2026-09-30", "시간": "월수금 16:00~16:50 초급L1, 화목 16:00~16:50 기초L1, 월수금·화목 20:00~20:50 초급L1", "대상": "성인, 처음 배우면 기초L1 권장", "비고": "운영기간 2026-10-01~2026-10-31. 강습 정원 20명(상급 30명). 둘째·넷째 일요일 휴관. 70세 이상 수강동의서 작성(1층 안내데스크). 온라인·현장결제 가능.", "전화": "031-228-3028", "구조": "장안구민회관 수영이에요. 원래 회원은 9월 15일부터 19일까지예요. 현장에서만 결제돼요. 처음 오는 분은 9월 22일부터 30일까지예요. 인터넷이나 방문으로 신청해요. 수영은 10월 1일부터 31일까지예요. 둘째와 넷째 일요일은 쉬어요. 인터넷 접수는 그날 제가 넣을게요.", "지역": "수원", "출처": "2026년 10월 스포츠시설 운영(회원모집) 안내 (2026-09-14)", "url": "https://www.suwonudc.co.kr/main/cop/bbs/selectBoardArticle.do?nttId=64325&bbsId=Notice_jacc", "별칭": ["장안", "장안구민", "구민회관"]}, {"시설": "장안구민회관", "종목": "아쿠아로빅", "반": "아쿠아로빅", "방식": "둘다", "시작": "2026-09-22", "마감": "2026-09-30", "시간": "월수금 13:00~13:50 아쿠아로빅3, 화목 13:00~13:50 아쿠아로빅4, 월수금 14:00~14:50 아쿠아로빅5, 화목 14:00~14:50 아쿠아로빅6, 월수금 18:00~18:50 아쿠아로빅7", "대상": "성인", "비고": "운영기간 2026-10-01~2026-12-31. 아쿠아로빅 정원 45명. 둘째·넷째 일요일 휴관. 70세 이상 수강동의서 작성(1층 안내데스크). 온라인·현장결제 가능.", "전화": "031-228-3028", "구조": "장안구민회관 아쿠아로빅이에요. 원래 회원은 9월 15일부터 19일까지예요. 현장에서만 결제돼요. 처음 오는 분은 9월 22일부터 30일까지예요. 인터넷이나 방문으로 신청해요. 아쿠아로빅은 10월부터 12월까지예요. 칠십세 이상은 동의서가 있어요. 인터넷 접수는 그날 제가 넣을게요.", "지역": "수원", "출처": "2026년 10월 스포츠시설 운영(회원모집) 안내 (2026-09-14)", "url": "https://www.suwonudc.co.kr/main/cop/bbs/selectBoardArticle.do?nttId=64325&bbsId=Notice_jacc", "별칭": ["장안", "장안구민", "구민회관"]}, {"시설": "광교웰빙국민체육센터", "종목": "아쿠아로빅", "반": "", "방식": "둘다", "시작": "2026-09-30", "마감": "2026-09-30", "시간": "오전 11시, 오후 1시", "대상": "성인/청소년", "비고": "신청 기간 내 먼저 온 순서. 온라인: 광교웰빙국민체육센터 인터넷 수강 신청 https://rsv.suwonudc.co.kr/suwonudc/uat/uia/LoginUsr.do. 수영장 휴장 10월 1일~10월 11일.", "전화": "031-228-3201", "구조": "원래 다니던 분은 9월 17일부터 23일까지예요. 처음 오는 분은 수원 사시면 9월 28일과 29일에 먼저 받아요. 그날은 직접 가야 해요. 9월 30일은 방문이나 인터넷 돼요. 먼저 온 순서로 받아요. 수원 시민은 신분증과 등본을 챙겨요. 수영장은 10월 1일부터 11일까지 쉬어요. 인터넷 접수는 그날 제가 넣을게요.", "지역": "수원", "출처": "2026년 10월 생활체육강좌 회원모집 안내 (2026-09-14)", "url": "https://www.suwonudc.co.kr/main/cop/bbs/selectBoardArticle.do?nttId=64324&bbsId=Notice_suwonsc3", "별칭": ["광교", "광교웰빙", "웰빙", "광교호수"]}];
   if(지금공단!=="수원") OPEN=[];   // 🆕 12/1 몸에 지닌 기본 공지는 수원 것 — 다른 공단이면 비우고 그 공단 수첩만 쓴다
@@ -987,7 +990,7 @@ input.txt{font-weight:600;font-size:26px;line-height:1.4;background:#fff;border:
   }
   function 짧은곳(x){ var 곳=String(x.시설||"").trim(); if(시설별칭&&시설별칭[곳]&&시설별칭[곳][0]) return 시설별칭[곳][0]; return 곳.replace(/국민체육센터|웰빙|체육관|구민회관|가족여성회관|수원|서수원/g,"")||곳; }
   function 여러곳(L){ var a=[]; L.forEach(function(x){ if(a.indexOf(x.시설)<0) a.push(x.시설); }); return a.length>1; }
-  function 원값(x){ var v=String(x&&x.수강료!=null?x.수강료:"").replace(/[^\d]/g,""); return v?+v:(x&&x.무료===true?0:999999); }
+  function 원값(x){ var 말=돈(x); if(말==="무료") return 0; var m=말.match(/\d[\d,]*/); return m?+m[0].replace(/,/g,""):999999; }   /* 🆕 12/27 「45,100~165,000원」을 451억으로 읽었다 → 앞 금액으로 */
   function 짧은강좌말(x){
     var 글=function(v){ return String(v==null?"":v).trim(); };
     var p=[짧은곳(x)+" "+이름정리(x.과목)]; if(달말(x)) p.push(달말(x)); var 때=(글(x.요일)+" "+(글(x.시간).match(/\d{1,2}:\d{2}/)||[""])[0]).trim(); if(때) p.push(때);
@@ -999,6 +1002,7 @@ input.txt{font-weight:600;font-size:26px;line-height:1.4;background:#fff;border:
     var 점수=function(x){ var h=시각(x);
       return [지금상태(x)===false?1:0, 새로열림(x)?0:1, (자리못봄(x)||x.시설==="장안구민회관")?1:0, x.딱지==="어르신맞춤"?0:1,   /* 9/29: 제가 넣어 드릴 수 없는 반(예약 목록에서 못 찾음 · 장안)은 맨 뒤 — 그것뿐이면 그대로 보여 준다 */ x.예약번호?0:1, (x.남은자리===0||x.남은자리==="0")?1:0, (h>=8&&h<=17)?0:1, 원값(x)]; };
     var 순=L.filter(function(x){ return (x.상태||"모집")==="모집" && x.딱지!=="어린이" && (!꽉참(x) || 지난확인(x)) && !확실못함(x); })   /* 🔴 12/2 대표: 못 넣는 반은 골라 드리지 않는다 */.slice().sort(function(a,b){ var p=점수(a),q=점수(b); for(var i=0;i<p.length;i++){ if(p[i]!==q[i]) return p[i]-q[i]; } return 0; });
+    if(/새벽/.test(원말)){ var 새벽순=순.filter(function(x){ var h=시각(x); return h>=0 && h<8; }); if(새벽순.length) 순=새벽순; else 앞말="지금 신청할 수 있는 새벽 반은 없어요. "+String(앞말||"").replace("대신 말씀하신 때에 하는 강좌를 골라 드려요. ","")+"대신 다른 때 반이에요. "; }   // 🆕 12/27 「새벽」을 물었는데 9시·10시 반을 말없이 권했다
     var 고름=[], 본갈래=[];
     순.forEach(function(x){ if(고름.length>=3) return; var g=갈래(x); if(본갈래.indexOf(g)>=0) return; 본갈래.push(g); 고름.push(x); });
     if(고름.length<3) 순.forEach(function(x){ if(고름.length<3 && 고름.indexOf(x)<0) 고름.push(x); });
@@ -1183,7 +1187,7 @@ input.txt{font-weight:600;font-size:26px;line-height:1.4;background:#fff;border:
     // 반 번호 「필라테스2」「웃음요가1번」 — 뒤에 시·분·급·세·명·월·일이 오면 번호가 아니다 · 한글 숫자는 「번」이 붙을 때만(「요가일」= 일요일)
     var 끝m=t.match(/[가-힣A-Za-z](\d{1,2})(?![\d시분급세명개월일층주순:~회기])/) || t.match(/[가-힣A-Za-z]([일이삼사오육칠팔구])번/);
     if(끝m){ var 끝수=한숫[끝m[1]]||+끝m[1]; if(끝수) 반거름(new RegExp("[가-힣A-Za-z)]\\s?"+끝수+"(?![\\d급기]|\\s*(?:시|분|:))")); }   // 「필라테스 2」(띄어 씀)도 · 「영어2급」은 2반이 아니다 · 급은 두 자리(15급)까지(팀AI 검토 10/29)
-    if(/무료|공짜|돈안드|돈안들/.test(t)){ 쓴.push(8); R=R.filter(function(x){ return 돈(x)==="무료"; }); }
+    if(/무료|공짜|돈안드|돈안들/.test(t)){ 쓴.push(8); R=R.filter(function(x){ return /^(무료|0원)$/.test(돈(x)); }); }
     return 쓴.length ? {목록:R, 쓴:쓴, 모호:모호, 정확수:정확수, 없는말:없는말} : null;
   }
   // 🔴 10/3 코덱스 2차: 같은 이름의 열린 반과 닫힌 반이 같이 있으면, 닫힌 반의 시간·요일을 말해도 「확인 중」을 말하지 않고 다른 시간으로 샜다
@@ -1303,7 +1307,8 @@ input.txt{font-weight:600;font-size:26px;line-height:1.4;background:#fff;border:
   function 시설전화(f){ if(시설전화표&&시설전화표[f]) return 시설전화표[f]; for(var i=0;i<OPEN.length;i++) if(OPEN[i].시설===f&&OPEN[i].전화) return OPEN[i].전화; return ""; }
   // 🆕 10/16 밤 대표 「올라오면 알려 드릴게요 — 어떻게 알려줘?」 → 앱 판은 그 시설만 폰에 적어 두고 매일 아침 공개 수첩을 봐서 폰 알림(Watch.java)
   //    웹 판엔 알릴 길이 없다 → 약속하지 않는다(빈 말)
-  function 알림걸기(시설들, 종목){ try{ if(!(window.CBDR && CBDR.watch)) return false; if(지금공단!=="수원") return false;   // 🆕 12/1 탭 아침 감시(Watch)는 수원 수첩만 본다 → 다른 공단엔 「알려 드릴게요」 약속을 하지 않는다(찜 알림은 공지 카드 날짜로 따로 걸림) var 걸=0;
+  function 알림걸기(시설들, 종목){ try{ if(!(window.CBDR && CBDR.watch)) return false; if(지금공단!=="수원") return false;   // 🆕 12/1 탭 아침 감시(Watch)는 수원 수첩만 본다 → 다른 공단엔 「알려 드릴게요」 약속을 하지 않는다(찜 알림은 공지 카드 날짜로 따로 걸림)
+      var 걸=0;   // 🆕 12/27 이 줄이 위 설명 뒤에 붙어 안 돌았다 → 알림이 첫 곳에서 멈췄다
       (시설들||[]).forEach(function(f){ if(!f) return; var x=LESSON.filter(function(y){ return y.시설===f; })[0]; CBDR.watch(f, x?짧은곳(x):f, 종목||""); 걸++; }); return 걸>0; }catch(e){ return false; } }
   function 알림말(시설들, 종목){ return 알림걸기(시설들, 종목) ? "날짜가 나오면 이 폰으로 알려 드릴게요. 접수날 아침에도 한 번 더 알려 드려요" : ""; }
   function 인터넷반(x){ return !!(x && (x.예약번호 || x.공단예약번호)); }   // 🆕 12/1 의왕(스포와이즈)은 공단예약번호 — 수원 신청 길(예약번호)과 섞지 않으면서 「인터넷 신청 돼요」로 본다
@@ -1796,7 +1801,7 @@ input.txt{font-weight:600;font-size:26px;line-height:1.4;background:#fff;border:
     if(!공단길됨() || !x.시설코드 || x.신청상태!==2 || 꽉참(x) || x.딱지==="어린이") return false;
     들은강좌=null; var 회원=금고회원(), 이름=공단표[지금공단].이름;
     var 확실=(지금상태(x)===true);   /* 12/16 패블: 서버 자료가 묵었으면 단정하지 않는다 */
-    info(말+(확실?"은 지금 신청할 수 있어요.":"은 마지막 확인 때 신청할 수 있었어요(그새 찼을 수도 있어요).")+" 아래 「공단 사이트에서 신청하기」를 누르시면 "+이름+" 강좌 화면으로 모셔 갈게요. 주황색으로 짚어 드리는 곳을 차례로 누르시고, 마지막 「수강신청」은 직접 눌러 주세요."+(회원?"":" "+이름+" 예약 사이트 아이디가 없으시면 가입부터 같이 해요."), 시설전화(x.시설), "지금 신청<br>할 수 있어요");
+    info(말+(확실?"은 지금 신청할 수 있어요.":"은 마지막 확인 때 신청할 수 있었어요(그새 찼을 수도 있어요).")+" 아래 「공단 사이트에서 신청하기」를 누르시면 "+이름+" 강좌 화면으로 모셔 갈게요. 주황색으로 짚어 드리는 곳을 차례로 누르시고, 마지막 「수강신청」은 직접 눌러 주세요."+(회원?"":" "+이름+" 예약 사이트 아이디가 없으시면 가입부터 같이 해요."), 시설전화(x.시설), 확실?"지금 신청<br>할 수 있어요":"열려 있는지<br>확인해 볼게요");
     $("infoapply").textContent="공단 사이트에서 신청하기"; $("infoapply").hidden=false;
     var 코=String(x.시설코드), 번=String(x.공단예약번호);
     다시할일=function(){ speak(회원?이름+" 강좌 화면으로 갈게요. 로그인은 제가 해 드릴게요.":이름+" 예약 사이트 회원인지 먼저 여쭤볼게요."); try{ CBDR.gongdanGo(지금공단, 코, 번); }catch(e){} };
@@ -2259,6 +2264,7 @@ input.txt{font-weight:600;font-size:26px;line-height:1.4;background:#fff;border:
     text=String(text||"").replace(/쥼바|쭘바/g,"줌바").replace(/베드민턴|뱃민턴|배드민톤/g,"배드민턴").replace(/아꾸아/g,"아쿠아").replace(/채형/g,"체형").replace(/피라테스|필나테스/g,"필라테스").replace(/스탭\s?박스/g,"스텝박스").replace(/펑서널/g,"펑셔널").replace(/디에스엘알|디에스알/g,"DSLR").replace(/사진\s?찰영/g,"사진촬영").replace(/(오전|저녁|새벽)\s?마스타/g,"$1 마스터");   // 🆕 11/10 팀AI 말투 시험 오인식(쥼바·베드민턴·아꾸아·채형교정·피라테스·스탭 박스 펑서널·디에스엘알 찰영·마스타) — 수첩에 이 글자 든 강좌 0개라 바꿔도 다른 반을 해치지 않는다
     text=String(text||"").replace(/땐스/g,"댄스").replace(/초금|초굽/g,"초급").replace(/스마튼폰|스마투폰/g,"스마트폰").replace(/이써|있서/g,"있어").replace(/읎/g,"없").replace(/공짜루/g,"공짜로").replace(/차자/g,"찾아").replace(/덴스|땐쓰|댄쓰/g,"댄스").replace(/헬스장/g,"헬스").replace(/끊어\s*(줘|주시오|주이소|주세요|주라|도|달라)/g,"신청해 줘").replace(/필라테쓰|필라테즈|필라테스으/g,"필라테스").replace(/(^|\s)줌마(댄스)?(?=\s|$)/g,"$1줌바$2").replace(/(^|\s)타구(?=\s|$)/g,"$1탁구").replace(/켈리|캘리그래피/g,function(m){ return m==="켈리"?"캘리":"캘리그라피"; }).replace(/(중국|일본|태국|베트남)말(?!고|구|아)/g,"$1어").replace(/아쿠아\s+로빅/g,"아쿠아로빅").replace(/(^|\s)(뎐산|전산)(?=\s|$)/g,"$1컴퓨터").replace(/엘\s?(원|일)(?![가-힣])/g,"L1").replace(/엘\s?(투|이)(?=\s|$)/g,"L2").replace(/엘\s?(쓰리|삼)(?=\s|$)/g,"L3").replace(/엘\s?(포|사)(?=\s|$)/g,"L4").replace(/엘\s?(파이브|오)(?=\s|$)/g,"L5").replace(/엘\s?([1-5])/g,"L$1").replace(/(^|\s)l([1-5])(?=\s|$)/g,"$1L$2").replace(/(^|\s)안교(?=\s|$|에|웰빙|호수)/g,"$1광교").replace(/안경\s?호수/g,"광교호수").replace(/(^|\s|수원)(지보|제보|시보|치보|칠포|실보|칠뽀)(?=\s|$|체육|에|는|도|로|파크|꺼|거|강좌|센터)/g,function(m,a){ return (a==="수원"?"수원 ":a)+"칠보"; }).replace(/웰링크|웰빙크/g,"웰빙").replace(/장난\s?치니어/g,"장안 시니어").replace(/치니어/g,"시니어").replace(/수감료/g,"수강료").replace(/한국\s?(짓는|만들기)/g,"한복 $1").replace(/(^|\s|[초침정트락음형])유가(?=\s|$|\d|&|[는도를랑좀반])/g,"$1요가").replace(/핼스|헬쓰|핼쓰|해루스|해르스/g,"헬스").replace(/타바따/g,"타바타").replace(/체형\s?계선/g,"체형개선").replace(/씨니어/g,"시니어").replace(/슈영|쑤영/g,"수영").replace(/스쿼쉬|스쿼씨/g,"스쿼시").replace(/우쿠렐레|우크렐레/g,"우쿨렐레").replace(/오까리나/g,"오카리나").replace(/바이올링/g,"바이올린").replace(/아크와\s?워킹|아쿠아\s+워킹/g,"아쿠아워킹").replace(/쓰케치/g,"스케치");   // 🆕 10/29~30 팀AI 말투 시험 오인식(해루스·핼스=헬스 · 바이올링 · 아크와 워킹 · 씨니어 · 타바따 · 체형계선 · 슈영 · 스쿼쉬 · 우쿠렐레 · 오까리나 · 쓰케치)   // 🔴 10/9 밤 탭 실기: 「수원칠보」를 「수원 시보」로 들어 「시보는 못 알아들었어요」+광교 반 추천 → 시보·치보·칠포·실보도 칠보(수원 붙은 꼴 포함 · 뒤가 띄어쓰기·조사·체육관일 때만)   // 🔴 10/9 탭 실기: 「기초요가 1」을 「기초유가」로 들어 「유가는 없어요」 — 수첩에 「유가」 든 강좌 0개 · 우유가·석유가는 안 바꿈   // 🔴 10/4 말투 시험: 음성 인식이 비슷한 소리로 적는 말 · 10/6 목소리 시험(탭 실측)에서 나온 지명·낱말(안교→광교 · 지보/제보→칠보 · 웰링크→웰빙 · 치니어→시니어 · l3→L3)
     text=String(text||"").replace(/^\s*(?:(?:그|저|거|저기|어|음|아)\s*[,.…]*\s*)*(?:뭐더라|뭐였더라|뭐라더라|머더라|뭐냐|머냐|뭐시냐|머시냐|뭐시기|머시기|뭐지|뭐였지)\s*[,.…·~]*\s*(?=\S[\s\S])/,"");   // 🆕 10/30 팀AI 말투 시험: 「그 뭐더라, 요가 일번 반 넣어 줘요」 — 맨 앞 군말의 「뭐」 때문에 신청 말(1646줄 !/뭐/)로 안 보고 무반응 · 맨 앞에 올 때만 지운다
+    if(/^\s*(맨\s*)?(처음|첫|홈)\s*(화면)?\s*(으로|로)?\s*(가|가줘|가\s*줘|돌아가|돌아가\s*줘|갈래|가자)?\s*(요)?\s*[.!~]*\s*$/.test(text) && /화면|으로|로|가|홈/.test(text) && 지금화면()!=="s-progress"){ 이어듣기=null; 메뉴=null; 지금갈래=null; resetIdle(); show("s-idle"); speak("처음 화면이에요. 말하기를 누르고 말씀해 주세요."); return; }   // 🆕 12/27 「처음으로」를 말로 하면 못 알아들었다
     text=영어읽기(text); 원말=String(text||"");   // 🆕 10/19 팀AI 말투 시험(307문장): 「필라테쓰 쓰리요」「점핑 원」「어반스케치 씨반」「에스엔피이」를 못 알아들음
     var t0=(text||"").replace(/\s+/g,"");
     if(/넣어주지마/.test(t0)){ 살핌.대기=null; speak("네, 신청하지 않을게요."); return; }
@@ -2347,11 +2353,11 @@ input.txt{font-weight:600;font-size:26px;line-height:1.4;background:#fff;border:
       var 알언=알림걸기(걸곳, 머리언?String(g언.말머리).replace(/(은|는)$/,""):"");
       var 줄언=묶언.map(function(m){ var 앞=m.곳.join(", "); return (m.따로?앞:은는(앞))+m.꼬리+(m.꼬리===" 다음 접수 날짜가 아직 안 올라왔어요"&&알언?". 올라오면 이 폰으로 알려 드릴게요":""); });
       if(알언 && 묶언.some(function(m){ return m.따로 && m.꼬리.indexOf("부터")>=0; })) 줄언.push("접수날 아침에 이 폰으로 한 번 더 알려 드릴게요");
-      if(가능묻기){ var 머리말=머리언?머리언.replace(/ 접수 날짜예요\. $/,"").replace(/(은|는)$/,""):"", 곳이름=곳언.map(function(f){ return 짧은곳(L언.filter(function(x){ return x.시설===f; })[0]); });
+      if(가능묻기){ var 찬수=L언.filter(function(x){ return 꽉참(x) && 지금상태(x)!==false && !공단접수닫힘(x); }).length, 찬까닭=!찬수?"":(찬수===L언.length?"자리가 다 찼어요":"자리가 다 찼거나 접수 기간이 아니에요");   /* 🆕 12/27 꽉 찬 반을 「접수 기간 아님」이라고 했다 */ var 머리말=머리언?머리언.replace(/ 접수 날짜예요\. $/,"").replace(/(은|는)$/,""):"", 곳이름=곳언.map(function(f){ return 짧은곳(L언.filter(function(x){ return x.시설===f; })[0]); });
         // 🔴 11/01 대표 「수영 신청할 수 있는 거 있어? → 수영은 장안 광교 두 곳에서 신청 가능해요 이렇게 해야지」 — 어디에 있는지를 맨 앞에
-        if(머리말 && 곳이름.length){ 머리언=은는(머리말)+" "+곳이름.join(", ")+(곳이름.length>1?" "+(["","","두","세","네","다섯","여섯","일곱","여덟","아홉","열"][곳이름.length]||곳이름.length)+" 곳에":"에")+" 있어요. 지금은 "+(곳이름.length>1?"다 ":"")+"접수 기간이 아니에요. ";
+        if(머리말 && 곳이름.length){ 머리언=은는(머리말)+" "+곳이름.join(", ")+(곳이름.length>1?" "+(["","","두","세","네","다섯","여섯","일곱","여덟","아홉","열"][곳이름.length]||곳이름.length)+" 곳에":"에")+" 있어요. 지금은 "+(찬까닭||((곳이름.length>1?"다 ":"")+"접수 기간이 아니에요"))+". ";
           if(묶언.length===1 && !묶언[0].따로) 줄언=[(알언?"다음 접수 날짜가 올라오면 이 폰으로 알려 드릴게요":"다음 접수 날짜는 아직 안 올라왔어요")]; }
-        else 머리언=(머리말?은는(머리말)+" ":"")+"지금 신청할 수 있는 반이 없어요. 접수 기간이 아니에요. "; }   // 11/01 「요가은」 → 받침 따라 은/는
+        else 머리언=(머리말?은는(머리말)+" ":"")+"지금 신청할 수 있는 반이 없어요. "+(찬까닭||"접수 기간이 아니에요")+". "; }   // 11/01 「요가은」 → 받침 따라 은/는
       info(머리언+(줄언.length?줄언.join(". ")+".":"접수 날짜를 아직 못 찾았어요."), "", 가능묻기?"지금은<br>접수 안 해요":"접수 날짜");
       if(L언.length && 알맹이.length>=2){ var 찜물음=L언.map(function(x){ return x.과목; }).join(" "); var 찜b=$("infoapply");   // 🆕 11/10 대표 「찜하기 버튼 눌리지도 않는데」 — 접수 기간이 아니면 반 목록도 찜 단추도 없이 끝났다
         if(찜물음.replace(/\s+/g,"").length>=2 && 찜b){ 찜b.hidden=false; 찜b.textContent="♡ 반 보고 찜해 두기"; 다시할일=function(){ 찜할참=Date.now(); 찜할낱말=찜물음; 목록끝(L언,"",false,"찜할 반을 골라 주세요. ",true); }; } }
@@ -2426,7 +2432,7 @@ input.txt{font-weight:600;font-size:26px;line-height:1.4;background:#fff;border:
       if(딴곳안내(t0, text)) return;   // 🆕 11/7 「장안 바리스타 신청해 줘」→ 장안 아무 강좌나 3개 권하던 것
       var 모2=모르는말(text); if(모2 && 모2.length>=2 && !/^(그거|이거|저거|그걸|이걸)/.test(모2) && !/무료|공짜|돈안드|마감|요일|오전|오후|저녁|아침|주말|평일|시반|\d시|[한두세네]시|[월화수목금토일]요/.test(t0) && !번호(모2)){ info("「"+은는(모2).replace(/(은|는)$/,"」$1")+" 제가 못 찾았어요. 어떤 강좌를 넣을지 「수영」「노래」처럼 말씀해 주세요.","","다시<br>말씀해 주세요"); return; }   // 🆕 11/7 모르는 말인데 아무 강좌나 3개 권하지 않는다
       if(LESSON.length){ var 후L=LESSON.filter(function(x){ return (x.지역||"")===내지역; });
-        if(/무료|공짜|돈안드/.test(t0)){ var 무=후L.filter(function(x){ return 돈(x)==="무료"; }); if(무.length) 후L=무; else { info("지금 신청할 수 있는 무료 반은 없어요. 돈 내는 반도 보시려면 「무료」 빼고 다시 말씀해 주세요.","","무료 반은<br>없어요"); return; } }   // 🆕 11/11 팀AI: 무료 반이 없으면 유료 반을 「무료」 요청에 권하던 것
+        if(/무료|공짜|돈안드/.test(t0)){ var 무=후L.filter(function(x){ return /^(무료|0원)$/.test(돈(x)); }); if(무.length) 후L=무; else { info("지금 신청할 수 있는 무료 반은 없어요. 돈 내는 반도 보시려면 「무료」 빼고 다시 말씀해 주세요.","","무료 반은<br>없어요"); return; } }   // 🆕 11/11 팀AI: 무료 반이 없으면 유료 반을 「무료」 요청에 권하던 것
         if(/마감/.test(t0)){ info("마감 날짜로는 아직 강좌를 못 골라 드려요. 「수영 뭐 있어」처럼 하고 싶은 걸 먼저 말씀해 주세요.", "", "무엇을<br>넣을까요?"); return; }   // 9/29 코덱스 Z
         var ch=조건거르기(후L, t0.replace(/(무료|공짜)/g,""));
         if(ch && !ch.목록.length){ info("말씀하신 조건에 맞는 반은 없어요. 다른 시간이나 요일을 말씀해 주세요.", "", "그런 반은<br>없어요"); return; }   // 9/29 코덱스 Z2
@@ -2601,7 +2607,7 @@ input.txt{font-weight:600;font-size:26px;line-height:1.4;background:#fff;border:
   }
   function stop(){ listening=false; if(마이크주인===rec) 마이크주인=null; $("micwrap").classList.remove("listening"); $("miclabel").textContent="말하기"; $("title1").innerHTML="무엇을<br><em>챙겨 드릴까요?</em>"; try{rec&&rec.stop()}catch(e){} }
   var 가입안내="";
-  function resetIdle(){ 앞목록들=[]; try{ $("gback").hidden=true; }catch(e){} $("ex1").hidden=false; $("ex1").textContent="“수영 신청할 수 있는 거 있어?”"; $("ex2").hidden=false; $("typewrap").hidden=true; $("typebtns").hidden=true; $("sheet1").hidden=true; $("lead1").textContent=(가입안내 && MEMBER.indexOf(공단)<0) ? 가입안내 : "누르고 “수영 있어?” 해 보세요"; drawDday(); try{draw내강좌();}catch(e){} }
+  function resetIdle(){ 찜할참=0; 찜할낱말=""; 앞목록들=[]; try{ $("gback").hidden=true; }catch(e){} $("ex1").hidden=false; $("ex1").textContent="“수영 신청할 수 있는 거 있어?”"; $("ex2").hidden=false; $("typewrap").hidden=true; $("typebtns").hidden=true; $("sheet1").hidden=true; $("lead1").textContent=(가입안내 && MEMBER.indexOf(공단)<0) ? 가입안내 : "누르고 “수영 있어?” 해 보세요"; drawDday(); try{draw내강좌();}catch(e){} }
   function toType(){ $("sheet1").hidden=false; $("ex1").hidden=true; $("ex2").hidden=true; $("typewrap").hidden=false; $("typebtns").hidden=false; $("typed").focus(); try{ $("sheet1").scrollIntoView({block:"center"}); }catch(e){} }
   /* 시설 짧은 이름 */
   function shortName(name){
@@ -2627,7 +2633,7 @@ input.txt{font-weight:600;font-size:26px;line-height:1.4;background:#fff;border:
   function 다음접수날(x){ try{ var t=new Date(); var 오늘=t.getFullYear()+"-"+("0"+(t.getMonth()+1)).slice(-2)+"-"+("0"+t.getDate()).slice(-2);
     var c=OPEN.filter(function(o){ return o.시설===x.시설 && 종목같나(o,x) && /^\d{4}-\d{2}-\d{2}$/.test(o.시작||"") && o.시작>오늘 && !(/스포츠/.test(o.출처||"") && x.쌍 && String(x.쌍[2])==="1"); })   /* 🆕 11/10 팀AI 깊이검토: 장안 문화강좌 찜에 스포츠 공지 날짜로 알림을 걸던 것(728줄과 같은 거르기) */.sort(function(a,b){ return a.시작<b.시작?-1:1; })[0]; return c?c.시작:""; }catch(e){ return ""; } }
   function 종목같나(o,x){ var oj=String(o.종목||""), xj=String(x.종목||"");
-    if(x && x.공단예약번호){ if(!oj) return true; var 반말=String(x.종목||"")+String(x.분류||"")+String(x.과목||""), 수o=/수영|아쿠아/.test(oj), 수x=/수영|아쿠아/.test(반말); if(수o!==수x) return false; if(수o) return /아쿠아/.test(oj)===/아쿠아/.test(반말); return true; }   /* 🆕 12/18 부천 「수영」에 아쿠아로빅 잔여 접수 날짜가 나왔다 → 아쿠아 공지는 아쿠아 반에만 */   // 🆕 12/18 공단 공지 카드: 수영·아쿠아 공지는 수영 반에만, 나머지 공지는 수영 아닌 반에   // 🆕 11/11 팀AI: 시설만 보고 다른 종목(수영) 접수날로 요가 찜 알림을 걸던 것 · 공지 종목(수영 강습·아쿠아로빅·GX·요가·탁구·문화강좌)과 강좌 종목(생활체육 등)을 짝지음 · 모르면 안 걺(그때는 「날짜 나오면 알림」으로)
+    if(x && x.공단예약번호){ if(!oj) return true; var 반말=String(x.종목||"")+String(x.분류||"")+String(x.과목||""), 수o=/수영|아쿠아/.test(oj), 수x=/수영|아쿠아/.test(반말); if(수o!==수x) return false; if(수o) return /아쿠아/.test(oj)===/아쿠아/.test(반말); var 콕=/필라테스|헬스|골프|테니스|배드민턴|탁구|요가|댄스|스쿼시|클라이밍|빙상|스케이트|검도|발레|농구|축구/g, 콕o=oj.match(콕), 콕x=반말.match(콕); if(콕o && 콕x && !/GX|생활체육|강좌|프로그램|전체|일반/.test(oj) && !콕x.some(function(w){ return 콕o.indexOf(w)>=0; })) return false;   /* 🆕 12/27 기구필라테스 공지 날짜가 헬스 반에 붙을 수 있었다 */ return true; }   /* 🆕 12/18 부천 「수영」에 아쿠아로빅 잔여 접수 날짜가 나왔다 → 아쿠아 공지는 아쿠아 반에만 */   // 🆕 12/18 공단 공지 카드: 수영·아쿠아 공지는 수영 반에만, 나머지 공지는 수영 아닌 반에   // 🆕 11/11 팀AI: 시설만 보고 다른 종목(수영) 접수날로 요가 찜 알림을 걸던 것 · 공지 종목(수영 강습·아쿠아로빅·GX·요가·탁구·문화강좌)과 강좌 종목(생활체육 등)을 짝지음 · 모르면 안 걺(그때는 「날짜 나오면 알림」으로)
     if(!oj) return true; if(/수영|아쿠아/.test(xj)) return /수영|아쿠아/.test(oj); if(/문화/.test(xj)) return /문화/.test(oj); if(/생활체육/.test(xj)) return /GX|요가|탁구|생활체육|헬스|필라/.test(oj); return !!xj && oj.indexOf(xj)>=0; }
   function 찜알림(x){ var d=다음접수날(x); if(!d) return false; var p=d.split("-"), m=+p[1], dd=+p[2], 이름=이름정리(x.과목);
     return 알림("찜:"+찜키(x), "찜한 강좌 접수", [{at:new Date(+p[0],m-1,dd-1,20,0).getTime(), text:"내일 "+m+"월 "+dd+"일 "+(x.시설||"")+" 접수가 시작돼요. 찜한 "+이름+" 신청하시려면 챙겨드림에 말씀하세요."},{at:new Date(+p[0],m-1,dd,7,0).getTime(), text:"오늘 "+(x.시설||"")+" 접수가 시작돼요. 찜한 "+이름+", 「신청해 줘」라고 말씀하세요."}]); }
@@ -2701,7 +2707,7 @@ input.txt{font-weight:600;font-size:26px;line-height:1.4;background:#fff;border:
     box.appendChild(묶음제목("찜한 강좌 "+찜L.length+"개"));
     if(!찜L.length) box.appendChild(카드("#c9bba6","","아직 없어요","여기를 누르고 「칠보 탁구 찜해 줘」처럼 말씀하세요. 반을 고르시면 찜해 드려요",function(){ show("s-idle"); speak("「칠보 탁구 찜해 줘」처럼 강좌 이름을 넣어 말씀하세요. 반을 고르시면 바로 찜해 드려요. 찜한 반은 접수 전날과 접수날 아침에 알려 드려요."); }));   // 🆕 11/10 대표 「버튼 눌리지도 않는데」 — 빈 칸이 단추 모양인데 누를 일이 없었다
     찜L.forEach(function(z){ var x=찜원본(z), 상=x?(지금상태(x)===true?(꽉참(x)?"자리 다 참":"지금 신청 가능"):(지금상태(x)===false?"접수 기간 아님":"확인 필요")):"지금 목록엔 없어요";
-      box.appendChild(카드(x&&지금상태(x)===true&&!꽉참(x)?"#d1622b":"#b39a7c","찜 · "+(z.시설||"")+" · "+상,이름정리(z.과목),((z.요일||"")+" "+(z.시간||"")).trim()+(z.수강료?" · "+z.수강료:""),function(){
+      box.appendChild(카드(x&&지금상태(x)===true&&!꽉참(x)?"#d1622b":"#b39a7c","찜 · "+(z.시설||"")+" · "+상,이름정리(z.과목),((z.요일||"")+" "+(z.시간||"")).trim()+(x?" · "+돈(x):(z.수강료&&z.수강료!=="무료"?" · 찜할 때 "+z.수강료:"")),function(){
         if(x){ 강좌하나(x, 1); } else { info(이름정리(z.과목)+"은 지금 강좌 목록에 없어요. 끝났거나 마감됐을 수 있어요. 다음 달 같은 반이 올라왔는지 찾아 드릴까요? 「다시 찾기」를 누르세요.","","찜한 강좌"); 찜화면단추(z); } })); });
     if(지난.length){ box.appendChild(묶음제목("지난 내역 "+지난.length+"개"));
       지난.forEach(function(y){ var 취=y.상태==="취소"; box.appendChild(카드("#9a9a9a",(취?"취소함 · "+(y.취소시각?new Date(y.취소시각).getMonth()+1+"월 "+new Date(y.취소시각).getDate()+"일 취소":""):"수업 끝남")+" · "+(y.곳||""),핵이름(y.이름),(y.언제||"")+(y.돈?" · "+y.돈+"원":""),function(){
@@ -2710,7 +2716,7 @@ input.txt{font-weight:600;font-size:26px;line-height:1.4;background:#fff;border:
       다지움.onclick=function(){ if(다지움.dataset.한번!=="1"){ 다지움.dataset.한번="1"; 다지움.textContent="한 번 더 누르면 지난 내역 "+지난.length+"개가 지워져요"; speak("한 번 더 누르시면 지난 내역이 모두 지워져요. 지운 내역은 다시 볼 수 없어요."); return; }
         var 남=내역전체().filter(function(y){ return !(y.상태==="취소" || 지난수업(y)); }); try{ localStorage.setItem(내것키("내강좌"),JSON.stringify(남)); }catch(e){ speak("지난 내역을 지우지 못했어요. 다시 시도해 주세요."); return; } speak("지난 내역을 지웠어요."); 내것보기(); };
       box.appendChild(다지움); }
-    $("my-note").textContent=window.CBDR?"이 폰으로 신청·찜한 것이에요. 진짜 상태는 수원도시공사 「나의 수강내역」과 맞춰 봐요.":"이 폰에 적어 둔 것이에요";
+    $("my-note").textContent=window.CBDR?"이 폰으로 신청·찜한 것이에요. 진짜 상태는 "+공단표[지금공단].이름+" 누리집에서 맞춰 봐요.":"이 폰에 적어 둔 것이에요";
     show("s-my"); speak("내 강좌예요. 신청한 강좌 "+지금.length+"개, 찜한 강좌 "+찜L.length+"개"+(지난.length?", 지난 내역 "+지난.length+"개":"")+" 있어요.");
   }
   var 다시할일=null, 내것에서=false, 찜할참=0, 찜할낱말="";
