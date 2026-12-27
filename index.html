@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="챙겨드림">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="cbdr-version" content="20261228025554">
+<meta name="cbdr-version" content="20261228042510">
 <style>
 :root{--paper:#EDE8DD;--ink:#2A2B28;--sub:#6E675E;--mute:#9A8E80;--terra:#CF5F2A;--terra2:#A94A1D;--sheet:#F6F3EA;--line:rgba(90,70,50,.14);--green:#3F7A5C;--hl:rgba(255,196,80,.55)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1436,6 +1436,7 @@ html,body{overflow-x:clip}
             return m.indexOf(x)<0 && at>0 && 원.charAt(at-1)!==" " && 밀(원).indexOf(이름들[i]+"(")===0 && !/청소년|어린이|유아|초등|아동|임산|임신|재활|여성|남성|장애/.test(원.slice(at)); });
           if(괄.length) m=m.concat(괄); }
         if(꼭.length){ var 번반=r.filter(function(x){ var 밀x=밀(x.과목); return !/\d$/.test(이름들[i]) && 꼭.some(function(y){ return y.시설===x.시설; }) && m.indexOf(x)<0 && 밀x.indexOf(이름들[i])===0 && /^\d+$/.test(밀x.slice(이름들[i].length)); }); if(번반.length) m=m.concat(번반); }   // 🔴 10/4 말투 시험: 「오전 필라테스」에 「오전 필라테스1」(9시)이 빠져 「9시 반은 없어요」라고 했다
+        if(!곳 && m.length && /^(요가|필라테스|탁구|수영|헬스|줌바|에어로빅|댄스|라인댄스|배드민턴|통기타|서예|스쿼시|아쿠아로빅|파크골프|게이트볼)$/.test(이름들[i])){ var 딴시설=r.filter(function(x){ return m.indexOf(x)<0 && !꼭.some(function(y){ return y.시설===x.시설; }) && 밀(x.과목).indexOf(이름들[i])>=0 && x.딱지!=="어린이" && !/초등|유아|어린이|아동|키즈/.test(String(x.과목||"")); }); if(딴시설.length) m=m.concat(딴시설); }   // 🆕 12/28 탭 실물: 광교 반 이름이 딱 「요가」라서 「요가 있어?」에 광교만 보고 끝났다 — 종목 이름이면 다른 시설의 그 종목도 함께
         if(m.length) return {목록:m, 말머리:은는(이름정리((꼭[0]||m[0]).과목))};
       }
     }
@@ -2383,7 +2384,8 @@ html,body{overflow-x:clip}
     if(/(무릎|허리|관절|어깨|다리|발목|고관절|목디스크)/.test(t0) && /(아프|아파|아픈|아퍼|불편|시큰|쑤시|안좋|수술|결려|저려)/.test(t0) && !/신청해|넣어줘/.test(t0)){ 몸불편(); return; }   // 🆕 12/28
     if(/^(그)?(아이디|비밀번호|비번)(가|이|는|란)?(뭐|뭔|무슨|머)/.test(t0)){ info("아이디는 공단 예약 사이트에서 쓰는 내 이름표예요. 전에 인터넷으로 가입하신 적이 있으면 있으실 거예요. 없으시면 새로 만들면 돼요."+(앱가입됨()&&!금고회원()?" 아래 「가입하기」를 누르시면 제가 옆에서 같이 해 드려요.":""), "", "아이디는<br>내 이름표예요");
       if(앱가입됨()&&!금고회원()){ $("infoapply").textContent="가입하기"; $("infoapply").hidden=false; 다시할일=function(){ try{ CBDR.gongdanJoin(지금공단); }catch(e){} }; } return; }
-    if(window.__cbdr결제참 && /결제/.test(t0) && !/취소|환불|방법|언제|얼마/.test(t0) && t0.length<20){ var 결b=document.getElementById("cbdr-pay"); if(결b){ 결b.click(); return; } }   // 🆕 12/28 결제 화면을 떠난 뒤 「결제하러 갈래」를 못 알아들었다
+    if(window.__cbdr결제참 && /결제/.test(t0) && !/취소|환불|방법|언제|얼마/.test(t0) && t0.length<20){ var 결b=document.getElementById("cbdr-pay"); if(결b){ 결b.click(); return; } }
+    if(!window.__cbdr결제참 && /^(그럼|이제|지금)?(결제)(좀)?(하러갈래|하러가자|하러가기|하러갈게|하러가|할래|할게|할게요|하러갈래요|하고싶어|해줘|이어하기|이어하자|하자)(요)?$/.test(t0.replace(/[.!?~]/g,""))){ info("지금은 결제할 강좌가 안 보여요. 이미 신청하신 강좌는 「내 강좌」에서 보실 수 있어요. 새로 신청하시려면 강좌 이름을 말씀해 주세요.", "", "결제할 게<br>안 보여요"); return; }   // 🆕 12/28 탭 실물: 결제할 게 없는데 강좌 128칸을 뒤졌다   // 🆕 12/28 결제 화면을 떠난 뒤 「결제하러 갈래」를 못 알아들었다
     if(/넣어주지마/.test(t0)){ 살핌.대기=null; speak("네, 신청하지 않을게요."); return; }
     if(/(신청|접수|등록)(은|는)?(하지마|안할|안해)/.test(t0) || /(^|\s)안\s*(신청|접수|등록)/.test(text)){ 살핌.대기=null; speak("네, 신청하지 않을게요."); return; }
     내것에서=false; try{ window.__cbdr세 && __cbdr세("찾기"); }catch(e){}   // 🆕 12/28 횟수만(말씀 내용 ✗)
@@ -2420,6 +2422,8 @@ html,body{overflow-x:clip}
     if(OFFER&&/^(넣어|응|네|그래|해줘|좋아|알았|오케이|넣자)/.test(t0)&&t0.length<12 && !/아니|싫|됐어|안해|나중/.test(t0)){ 제안수락(); return; }
     if(시설고르기길(text, t0)) return;   // 🆕 12/1 대표 「4곳을 한꺼번에 말고 어느 곳부터 볼지 먼저 고르게」
     if(살피고듣기(text)) return;   // 🔴 10/31 신청 이야기 전에 사이트에 먼저 묻는다(탭 앱 · 20분에 한 번)
+    // 🆕 12/28 칠보 목록을 들은 뒤 「광교 요가 있어?」 → 있는 반인데 「말씀하신 반은 없어요」라고 했다 — 목록에 없는 시설의 강좌를 새로 물으면 앞 목록은 놓는다
+    { var 곳새=말한시설(t0), 문맥새=(좁히기&&좁히기.목록)||(지금갈래&&지금갈래.목록); if(곳새 && 문맥새 && 문맥새.length && !문맥새.some(function(x){ return x.시설===곳새; })){ var g새=강좌찾기(t0); if(g새 && !g새.메뉴 && !g새.없음 && (g새.닫힘 || (g새.목록 && g새.목록.length))){ 좁히기=null; 지금갈래=null; 이어듣기=null; 들은강좌=null; } } }
     // 🔴 9/28 좁히는 중의 대답 — 번호 · 「광교」「저녁」「월수금」처럼 말로 · 「상관없어」
     if(좁히기 && 좁히기.보기){
       var 신청z=/신청|넣어|접수|등록/.test(t0), nz=번호(t0.replace(/(으로|로)?(신청|넣어|접수|등록).*$/,"")), bz=null;
