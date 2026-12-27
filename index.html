@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="챙겨드림">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="cbdr-version" content="20261227195058">
+<meta name="cbdr-version" content="20261227203259">
 <style>
 :root{--paper:#EDE8DD;--ink:#2A2B28;--sub:#6E675E;--mute:#9A8E80;--terra:#CF5F2A;--terra2:#A94A1D;--sheet:#F6F3EA;--line:rgba(90,70,50,.14);--green:#3F7A5C;--hl:rgba(255,196,80,.55)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -288,6 +288,10 @@ html,body{overflow-x:clip}
 #who{min-height:46px}
 .only1 #who:after{display:none}
 @media(max-width:345px){#gongdanpick .sheet .pen{font-size:22px!important;overflow-wrap:anywhere;min-width:0}}
+/* 🆕 12/27 묻는 화면: 고를 단추·적는 칸이 작은 폰에서 아래 띠에 가려졌다 → 고르기는 맨 위, 말하기는 작게 */
+#s-ask:not([hidden]){display:flex;flex-direction:column}
+#s-ask .micwrap{zoom:.62;margin-top:6px;margin-bottom:6px}
+#s-ask.yn #askyn{order:1} #s-ask.yn .micwrap{order:2} #s-ask.yn .sheet{order:3} #s-ask.yn .btns:not(#askyn){order:4} #s-ask.yn #asktotype{order:5}
 </style></head><body>
 <div class="intro" id="intro" hidden>
   <img class="introimg" src="assets/새옷/center.webp" alt="">
@@ -312,7 +316,7 @@ html,body{overflow-x:clip}
     <div class="sheet" style="transform:rotate(-.5deg)"><div class="dog"></div>
       <div class="say pen" id="startwhere" style="font-size:30px">수원도시공사</div>
       <div class="say" id="startwhat" style="font-size:22px;line-height:1.7">
-        먼저 두 가지만 여쭤볼게요.<br>성함하고, 회원가입이 돼 있는지요.<br>
+        먼저 한 가지만 여쭤볼게요.<br>회원가입이 돼 있으세요?<br>
         <b>회원이 아니면 신청을 못 해요.</b>
       </div>
       <img class="cap" src="assets/envelope_open.jpg" alt="">
@@ -404,7 +408,7 @@ html,body{overflow-x:clip}
     </div>
     <div class="sheet" style="transform:rotate(.4deg)"><div class="dog"></div>
       <div class="say pen" id="askheard" style="font-size:34px;text-align:center">…</div>
-      <div id="asktypewrap" hidden><input class="txt" id="asktyped" placeholder="여기에 적어도 돼요"></div>
+      <div id="asktypewrap" hidden><input class="txt" id="asktyped" placeholder="여기에 적어도 돼요"><button class="btn small" id="asktypedok" type="button" style="margin-top:10px">적은 대로 할게요</button></div>
     </div>
     <div class="btns" id="askyn" hidden><button class="btn" id="askyes" type="button">네</button><button class="btn ghost" id="askno" type="button">아니요</button><button class="btn ghost" id="askdunno" type="button">모르겠어요</button></div>
     <div class="btns"><button class="btn" id="askok" type="button" hidden>네, 맞아요</button><button class="btn ghost" id="askagain" type="button" hidden>아니요, 다시</button></div>
@@ -1832,13 +1836,14 @@ html,body{overflow-x:clip}
   ];
   var askQ=null, askVal=null, askDone=null;
   function ask(q,done){ askQ=q; askVal=null; askDone=done; $("asktitle").innerHTML=q.title; $("asklead").textContent=q.lead||"";
-    $("askheard").textContent="…"; $("askok").hidden=true; $("askagain").hidden=true; $("asktypewrap").hidden=true; $("asktyped").value="";
+    묻기빈칸(); $("askok").hidden=true; $("askagain").hidden=true; $("asktyped").value=""; $("asktypewrap").hidden=!!q.예아니오; $("asktotype").hidden=!q.예아니오 || !!q.버튼만;   // 🆕 12/27
     // 🔴 예/아니오는 어르신께 버튼이 훨씬 쉽다. 말로도 되지만 버튼을 같이 둔다.
-    $("askyn").hidden = !q.예아니오;
+    $("askyn").hidden = !q.예아니오; $("s-ask").classList.toggle("yn",!!q.예아니오);
     $("askdunno").hidden = !(q.예아니오 && q.모름);
     $("micwrap3").hidden = !!q.버튼만;
     show("s-ask"); speak(q.say||q.title.replace(/<br>/g," ")); }
-  function askGot(text){
+  function 묻기빈칸(){ var h=$("askheard"); h.textContent=askQ&&askQ.예아니오?"위에서 골라 주세요":"주황 단추를 누르고 말씀하세요"; h.style.fontSize="22px"; }   // 🆕 12/27 대표: 「…」만 있어 멈춘 것처럼 보였다
+  function askGot(text){ $("askheard").style.fontSize="";
     if(!askQ) return;   // 11/9: 예/아니오 뒤 늦게 온 말에 멈췄다
     var v=askQ.parse?askQ.parse(text):text.trim();
     if(!v){ $("askheard").textContent="“"+text+"”"; $("askok").hidden=true; $("askagain").hidden=true; speak("잘 못 알아들었어요. 다시 말씀해 주세요."); return; }
@@ -1849,7 +1854,7 @@ html,body{overflow-x:clip}
   $("askyes").addEventListener("click",function(){ 예아니오답("예"); });
   $("askno").addEventListener("click",function(){ 예아니오답("아니요"); });
   $("askdunno").addEventListener("click",function(){ 예아니오답("모름"); });
-  $("askagain").addEventListener("click",function(){ shutUp(); $("askheard").textContent="…"; $("askok").hidden=true; $("askagain").hidden=true; speak((askQ&&askQ.say)||""); });
+  $("askagain").addEventListener("click",function(){ shutUp(); 묻기빈칸(); $("asktyped").value=""; $("askok").hidden=true; $("askagain").hidden=true; speak((askQ&&askQ.say)||""); });
   function askAll(qs,i,done){ if(i>=qs.length){ done(); return; } var q=qs[i]; if(PROFILE[q.k]){ askAll(qs,i+1,done); return; } ask(q,function(v){ PROFILE[q.k]=v; saveProfile(); askAll(qs,i+1,done); }); }
   var rec3=null, listening3=false;
   function initRec3(){ var S=window.SpeechRecognition||window.webkitSpeechRecognition; if(!S||rec3) return; rec3=new S(); rec3.lang="ko-KR"; rec3.interimResults=true; rec3.continuous=false;
@@ -1870,7 +1875,9 @@ html,body{overflow-x:clip}
   function stop3(){ listening3=false; if(마이크주인===rec3) 마이크주인=null; $("micwrap3").classList.remove("listening"); $("miclabel3").textContent="말하기"; try{rec3&&rec3.stop()}catch(e){} }
   $("mic3").addEventListener("click",function(){ if(listening3) stop3(); else start3(); });
   $("asktotype").addEventListener("click",function(){ $("asktypewrap").hidden=false; $("asktyped").focus(); });
-  $("asktyped").addEventListener("keydown",function(e){ if(e.key==="Enter"){ var v=$("asktyped").value.trim(); if(v) askGot(v); } });
+  function 묻기적음(){ var v=$("asktyped").value.trim(); if(!v){ speak("먼저 칸에 적어 주세요."); return; } $("asktyped").value=""; try{ $("asktyped").blur(); }catch(e){} askGot(v); }
+  $("asktyped").addEventListener("keydown",function(e){ if(e.key==="Enter") 묻기적음(); });
+  $("asktypedok").addEventListener("click",묻기적음);
   // ── 🔴 첫 관문 ───────────────────────────────────────────────────
   //    앱을 처음 켠 어르신은 **공단 회원이 아니면 아무것도 신청 못 한다.**
   //    전에는 접수 화면까지 가서야 「회원이어야 해요」가 나왔다 —
@@ -1907,9 +1914,11 @@ html,body{overflow-x:clip}
     show("s-start");
     speak("안녕하세요. 저는 " + 공단 + " 강좌를 대신 찾아보고 신청해 드려요. 시작할까요?");
   }
+  function 님말(){ return NAME && NAME!=="어르신" ? NAME+"님, " : ""; }
   function 관문진행(){
-    ask(이름질문, function(이름){
-      NAME = 이름; try{ localStorage.setItem("cbdr_name", 이름); }catch(e){}
+    var 이름받고=(!window.CBDR && 금고회원()) ? function(다음){ ask(이름질문, 다음); } : function(다음){ 다음(NAME); };   // 🆕 12/27 이름은 열쇠 있는 웹 판에서만(사무실 답을 가릴 때 씀)
+    이름받고(function(이름){
+      if(이름 && 이름!=="어르신"){ NAME = 이름; try{ localStorage.setItem("cbdr_name", 이름); }catch(e){} }
       // 🆕 12/25 대표 「회원가입 직접 하셔야 해요 하면서 로그인 화면은 어디에도 없어」 — 웹 판은 폰에 금고가 없다.
       //    대신 신청 열쇠가 있으면 PC 금고의 수원 계정을 쓰니 회원인지 묻지 않는다
       if(!window.CBDR && 금고회원()){ addMember(공단); 준비끝(); info(NAME + "님, 준비 다 됐어요. 수원 회원 계정은 챙겨드림 사무실에 있어요. 이제 「무슨 강좌 있어?」 하고 물어보시면 돼요.", "", "다 됐어요"); return; }
@@ -1919,9 +1928,9 @@ html,body{overflow-x:clip}
           if(window.CBDR){
             var 금고회원_=금고회원();
             if(!금고회원_ && 공단가입안내()) return;
-            if(!금고회원_){ info(NAME+"님, 사이트에서 지금 상태를 확인하려면 이 폰 금고에 아이디가 있어야 해요. 금고의 아이디를 확인해 주세요. 넣으신 뒤에 「무슨 강좌 있어?」 하고 물어보세요.", "", "금고 아이디를<br>확인해 주세요"); return; }
+            if(!금고회원_){ info(님말()+"사이트에서 지금 상태를 확인하려면 이 폰 금고에 아이디가 있어야 해요. 금고의 아이디를 확인해 주세요. 넣으신 뒤에 「무슨 강좌 있어?」 하고 물어보세요.", "", "금고 아이디를<br>확인해 주세요"); return; }
           }
-          info(NAME + "님, 준비 다 됐어요. 이제 「무슨 강좌 있어?」 하고 물어보시면 돼요.", "", "다 됐어요");
+          info(님말() + "준비 다 됐어요. 이제 「무슨 강좌 있어?」 하고 물어보시면 돼요.", "", "다 됐어요");
           return;
         }
         // 아니요 · 모름 → 가입부터. 모르면 해 보고 이미 있으면 서버가 알려준다.
@@ -2659,7 +2668,7 @@ html,body{overflow-x:clip}
   function stop(){ listening=false; if(마이크주인===rec) 마이크주인=null; $("micwrap").classList.remove("listening"); $("miclabel").textContent="말하기"; $("title1").innerHTML="무엇을<br><em>챙겨 드릴까요?</em>"; try{rec&&rec.stop()}catch(e){} }
   var 가입안내="";
   function resetIdle(){ 찜할참=0; 찜할낱말=""; 앞목록들=[]; try{ $("gback").hidden=true; }catch(e){} $("ex1").hidden=false; $("ex1").textContent="“수영 신청할 수 있는 거 있어?”"; $("ex2").hidden=false; $("typewrap").hidden=true; $("typebtns").hidden=true; $("sheet1").hidden=true; $("lead1").textContent=(가입안내 && MEMBER.indexOf(공단)<0) ? 가입안내 : "누르고 “수영 있어?” 해 보세요"; drawDday(); try{draw내강좌();}catch(e){} }
-  function toType(){ $("sheet1").hidden=false; $("ex1").hidden=true; $("ex2").hidden=true; $("typewrap").hidden=false; $("typebtns").hidden=false; $("typed").focus(); try{ $("sheet1").scrollIntoView({block:"center"}); }catch(e){} }
+  function toType(){ $("typed").value=""; $("sheet1").hidden=false; $("ex1").hidden=true; $("ex2").hidden=true; $("typewrap").hidden=false; $("typebtns").hidden=false; $("typed").focus(); try{ $("sheet1").scrollIntoView({block:"center"}); }catch(e){} }
   /* 시설 짧은 이름 */
   function shortName(name){
     var n=(name||"").replace(/^(서수원|수원)/,"");
@@ -2837,7 +2846,7 @@ html,body{overflow-x:clip}
     if(/^진단(끝|끄기|꺼줘)$/.test(v.replace(/\s+/g,""))){ try{ localStorage.removeItem("cbdr_진단"); }catch(e){} location.reload(); return; }
     /* 🆕 12/25 홈 화면 앱은 사파리와 저장소가 따로라 주소(?k=)로 받은 열쇠가 안 보인다 → 적는 칸에 「열쇠 ○○○」 */
     var _k=/^열쇠\s*([A-Za-z0-9_\-]{16,})$/.exec(v); if(_k){ try{ localStorage.setItem("cbdr_key",_k[1]); }catch(e){} $("typed").value=""; alert("대신 신청 열쇠를 이 폰에 저장했어요 ✅"); return; }
-    if(v){ $("ex1").hidden=false; $("ex1").textContent="“"+v+"”"; heard(v); } });
+    if(v){ $("typed").value=""; try{ $("typed").blur(); }catch(e){} $("ex1").hidden=false; $("ex1").textContent="“"+v+"”"; heard(v); } });   // 🆕 12/27 대표: 보낸 글이 칸에 계속 남아 있었다
   $("typed").addEventListener("keydown",function(e){ if(e.key==="Enter") $("typedok").click(); });
   $("no").addEventListener("click",function(){ shutUp(); if(cur&&cur.type==="회원가입"){ PROFILE={}; saveProfile(); joinConfirm(cur.raw); return; } resetIdle(); show("s-idle"); speak("네, 다시 말씀해 주세요."); });
   $("infook").addEventListener("click",function(){ shutUp(); 이어듣기=null; 메뉴=null; 지금갈래=null; resetIdle(); show("s-idle"); });
@@ -3098,7 +3107,8 @@ html,body{overflow-x:clip}
   // 시험용 창구 — 자동 점검에서만 쓴다(사용자 동작에 영향 없음)
   // 🔴 앱을 켤 때 — 처음이면 관문으로, 이미 준비됐는데 접수가 코앞인데 회원이 아니면 미리 알린다
   function 켤때(){
-    if(!준비됨){ setTimeout(첫관문, 400); return; }
+    if(!준비됨 && window.CBDR && 금고회원()) 준비끝();   // 🆕 12/27 아이디를 넣어 둔 폰은 이미 회원 — 다시 묻지 않는다
+    if(!준비됨){ setTimeout(function(){ if(준비됨 || 지금화면()!=="s-idle") return; 첫관문(); }, 400); return; }
     if(MEMBER.indexOf(공단) >= 0 || 금고회원()) return;
     var 임박 = OPEN.filter(function(o){ return soon(o.시작) || (fromText(o.시작) && dueText(o.마감)!=="접수 끝남"); });
     if(!임박.length) return;
