@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="챙겨드림">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="cbdr-version" content="20261228092559">
+<meta name="cbdr-version" content="20261228104402">
 <style>
 :root{--paper:#EDE8DD;--ink:#2A2B28;--sub:#6E675E;--mute:#9A8E80;--terra:#CF5F2A;--terra2:#A94A1D;--sheet:#F6F3EA;--line:rgba(90,70,50,.14);--green:#3F7A5C;--hl:rgba(255,196,80,.55)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1481,6 +1481,7 @@ html,body{overflow-x:clip}
     });
     if(후보.length){
       var m2=r.filter(function(x){ return 후보.indexOf(밀(x.과목))>=0; });
+      ["오전","오후","저녁","아침","새벽"].forEach(function(때){ r.forEach(function(x){ if(m2.indexOf(x)<0 && 밀(x.과목).indexOf(때+조각말)===0) m2.push(x); }); });   // 🆕 12/28 「저녁라인댄스 초급」 — 때가 이름에 붙은 반이 빠져 있는 반을 「없어요」라고 했다
       // 10/3: 「바이올린 목요반 A」 — 반 글자(A·B·C) 하나를 따로 말했으면 그 반만
       var 반글=(t.match(/(?:^|[^A-Za-z0-9])([A-Z])(?![A-Za-z0-9])/)||[])[1];
       if(반글){ var 글반=m2.filter(function(x){ return new RegExp("(^|[^A-Za-z0-9])"+반글+"(반|[^A-Za-z0-9]|$)").test(String(x.과목||"")); }); if(글반.length) m2=글반; }
@@ -1497,6 +1498,11 @@ html,body{overflow-x:clip}
       var 두어른=두m.filter(function(x){ return x.딱지!=="어린이" && !/초등|유아|어린이|아동|키즈|\(청소년\)/.test(String(x.과목||"")); });
       if(두어른.length) return {목록:어르신먼저(두어른), 말머리:은는(두낱[wi])};   /* 11/01 어린이 반만 있으면 내밀지 않는다(「바둑 두는 반」→초등 바둑) */
     }
+    // 🆕 12/28 「사교댄스 있어?」 — 반 이름은 「시니어사교댄스」로 붙어 있어 춤 34개가 나왔다 → 네 글자 넘는 말이 반 이름 낱말의 끝과 같으면 그 반
+    var 긴낱=원t.split(/[\s,.?!~·]+/).map(function(w){ return w.replace(/(이랑|에서|으로|하는|하고|이나|은|는|이|가|을|를|도|만|랑|로|요|좀)$/,""); }).filter(function(w){ return /^[가-힣]{4,8}$/.test(w) && !/(교실|강좌|회관|센터|수업|과정|체육관|초급|중급|고급|상급)$/.test(w) && !때말.test(w); });
+    for(var li=0; li<긴낱.length; li++){
+      var 긴m=r.filter(function(x){ return x.딱지!=="어린이" && !/초등|유아|어린이|아동|키즈|\(청소년\)/.test(String(x.과목||"")) && String(x.과목||"").split(/[\s()\[\]&＆\/,·~\-!]+/).some(function(tk){ return tk.length>긴낱[li].length && tk.slice(-긴낱[li].length)===긴낱[li]; }); });
+      if(긴m.length) return {목록:어르신먼저(긴m), 말머리:은는(긴낱[li])}; }
     if(비킨뜻) return 비킨뜻;   // 10/23 위 「비킨뜻」 참고 — 이름 찾기가 못 찾았을 때만
     // 이름으로 못 찾으면 큰 분류(종목·대상)로 넓힌다
     // 수첩에 없는 종목을 물으면 「없다」고 말해야 한다 — 엉뚱한 걸 쏟아내면 안 된다
