@@ -7,20 +7,18 @@
 <meta name="description" content="공공 체육·문화 강좌 신청 도우미 챙겨드림. 누구나 쓸 수 있지만, 어르신께 맞춘 앱입니다. 말하면 강좌를 찾아 신청 화면까지 모셔다 드립니다.">
 <meta property="og:title" content="챙겨드림 — 공공 체육·문화 강좌 신청 도우미">
 <meta property="og:description" content="부총리 겸 과기정통부 장관상 수상. 말 한마디로 묻고, 마지막 단추는 어르신이 직접.">
-<meta property="og:image" content="https://veky-7.github.io/chaengyeo/intro/img/cf_poster.jpg">
+<meta property="og:image" content="https://veky-7.github.io/chaengyeo/intro/img/cf_poster.jpg?v=1228">
 <link rel="icon" href="../icons/icon-192.png">
 <style>
-@font-face{font-family:'NSerif';src:url(font/nserif.woff2) format('woff2');font-weight:400 900;font-display:swap}
-@font-face{font-family:'Pre';src:url(font/pre-500.woff2) format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:'Pre';src:url(font/pre-700.woff2) format('woff2');font-weight:700;font-display:swap}
-@font-face{font-family:'Pre';src:url(font/pre-800.woff2) format('woff2');font-weight:800;font-display:swap}
-@font-face{font-family:'Paper';src:url(font/paper.woff2) format('woff2');font-weight:900;font-display:swap}
-:root{--n:#2C3A4F;--o:#C0603C;--sub:#5B6677;--mute:#8A93A1;--g:#6F8F6A}
+@font-face{font-family:'Pre';src:url(font/pre-500.woff2?v=1228) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Pre';src:url(font/pre-700.woff2?v=1228) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Pre';src:url(font/pre-800.woff2?v=1228) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:'Paper';src:url(font/paper.woff2?v=1228) format('woff2');font-weight:900;font-display:swap}
+:root{--n:#22304A;--o:#C8522A;--sub:#4C5A70;--mute:#7A8698;--g:#1A6E73;--ice:#EFF4F8}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:'Pre',system-ui,sans-serif;font-weight:500;color:var(--n);word-break:keep-all;-webkit-font-smoothing:antialiased;
- background:radial-gradient(900px 600px at 75% 20%,#FFFDF9 0%,rgba(255,253,249,0) 70%),linear-gradient(170deg,#F6F1E8 0%,#EEEAE3 50%,#E6E9EE 100%);position:relative;min-height:100vh}
-body::before{content:"";position:absolute;inset:0;background:url(img/hanji.jpg) center top/1400px auto repeat;opacity:.2;mix-blend-mode:multiply;pointer-events:none;z-index:0}
+ background:#fff;position:relative;min-height:100vh}
 main{position:relative;z-index:1}
 .w{max-width:1080px;margin:0 auto;padding:0 22px}
 img{display:block;max-width:100%}
@@ -31,14 +29,13 @@ img{display:block;max-width:100%}
 .pill{display:inline-block;padding:8px 16px;border-radius:999px;font-weight:700;font-size:14px;letter-spacing:.03em}
 .award{display:inline-block;margin-top:18px;padding:13px 0;border-top:1px solid rgba(44,58,79,.22);border-bottom:1px solid rgba(44,58,79,.22);color:var(--n);text-decoration:none}.award b{display:block;font-weight:800;font-size:19px}.award span{display:block;margin-top:4px;font-size:14px;line-height:1.5;color:var(--sub)}
 .prize{margin:18px 0 12px;padding:24px 22px}.prize h3{margin:4px 0 0;font-size:22px;line-height:1.4;word-break:keep-all}.prize p{margin:6px 0 0;color:var(--sub);font-size:15px;line-height:1.55;word-break:keep-all}.prize div+div{margin-top:18px;padding-top:16px;border-top:1px solid rgba(44,58,79,.14)}.prize .o{font-size:17px;font-weight:800}.prize .news{margin-top:18px;font-size:14px}.prize .news a{display:inline-block;margin-left:12px;padding:8px 0;color:var(--n);font-weight:700}
-.pill.n{background:var(--n);color:#F7F1E8;box-shadow:0 6px 14px rgba(44,58,79,.22)}
-.pill.o{background:#F4C9A8;color:#7A3A1F}
-.ttl{font-family:'NSerif';font-weight:900;color:var(--n);letter-spacing:-.03em;line-height:1.28;
- text-shadow:0 1px 0 #E6D8CB,0 2px 0 #DCCBBB,0 3px 0 #D2BEAC,0 4px 0 #C7B19E,0 10px 18px rgba(44,58,79,.16)}
+.pill.n{background:var(--n);color:#fff;box-shadow:0 6px 14px rgba(44,58,79,.22)}
+.pill.o{background:#DDF0F0;color:#14585C}
+.ttl{font-family:'Pre';font-weight:800;color:var(--n);letter-spacing:-.03em;line-height:1.28}
 h2.ttl{font-size:clamp(29px,7.4vw,48px);margin-top:16px}
-.card{background:rgba(255,253,249,.88);border-radius:24px;box-shadow:0 24px 48px rgba(44,58,79,.13),0 5px 12px rgba(44,58,79,.06),inset 0 1px 0 #fff}
-.navy{background:var(--n);color:#F7F1E8;border-radius:24px;box-shadow:0 24px 48px rgba(44,58,79,.25)}
-.src{font-size:12px;color:#9AA1AC;margin-top:18px;line-height:1.5}
+.card{background:var(--ice);border-radius:24px}
+.navy{background:var(--n);color:#fff;border-radius:24px}
+.src{font-size:13px;color:#66738A;margin-top:18px;line-height:1.5}
 .lab{font-weight:700;font-size:14px;color:var(--sub)}
 .num{font-family:'Paper';font-weight:900;line-height:1;color:var(--n)}
 .num u{text-decoration:none;font-family:'Pre';font-weight:800;color:var(--o);font-size:.42em;margin-left:3px}
@@ -47,39 +44,39 @@ section{padding:64px 0}
 
 .hero{padding-top:30px;display:grid;gap:10px}
 .hero h1{font-size:clamp(66px,19vw,150px);line-height:1;margin-top:16px}
-.hero .say{font-family:'NSerif';font-weight:500;font-size:clamp(21px,5.6vw,32px);line-height:1.55;margin-top:18px}
-.hero .say b{font-weight:900;color:var(--o)}
+.hero .say{font-family:'Pre';font-weight:500;font-size:clamp(21px,5.6vw,32px);line-height:1.55;margin-top:18px}
+.hero .say b{font-weight:800;color:var(--o)}
 .stage{position:relative;height:min(118vw,560px);margin-top:4px}
 .stage .floor{position:absolute;left:50%;bottom:0;width:min(116vw,640px);transform:translateX(-50%)}
-.stage .gm{position:absolute;left:50%;bottom:9%;height:84%;transform:translateX(-78%)}
+.stage .gm{position:absolute;left:50%;bottom:9%;height:84%;transform:translateX(-86%)}
 .stage .ph{position:absolute;left:50%;bottom:30%;height:50%;transform:translateX(18%) rotate(6deg)}
 .stage .tagp{position:absolute;left:62%;top:0}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .btn{display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;padding:16px 24px;border-radius:24px;text-decoration:none;transition:transform .15s}
 .btn:active{transform:scale(.97)}
 .btn.o{background:var(--o);color:#fff;box-shadow:0 10px 20px rgba(192,96,60,.3),inset 0 -3px 0 rgba(0,0,0,.14)}
-.btn.l{background:rgba(255,253,249,.92);color:var(--n);box-shadow:0 8px 18px rgba(44,58,79,.1)}
+.btn.l{background:#fff;color:var(--n);box-shadow:inset 0 0 0 2.5px var(--n)}
 
 .quote{padding:34px 28px;margin-top:28px;position:relative;overflow:hidden}
 .quote .who{font-weight:700;font-size:14px;color:#AEB7C4}
-.quote q{display:block;font-family:'NSerif';font-weight:900;font-size:clamp(25px,6.6vw,38px);line-height:1.45;margin-top:14px;quotes:"「" "」"}
+.quote q{display:block;font-family:'Pre';font-weight:800;font-size:clamp(25px,6.6vw,38px);line-height:1.45;margin-top:14px;quotes:"「" "」"}
 .quote p{font-size:15px;color:#C9D0DA;margin-top:16px}
 .side{display:grid;gap:14px;margin-top:14px}
 .side .card{padding:22px 24px}
-.side b{display:block;font-family:'NSerif';font-weight:900;font-size:21px;line-height:1.45;margin-top:8px}
+.side b{display:block;font-family:'Pre';font-weight:800;font-size:21px;line-height:1.45;margin-top:8px}
 
 .bars{padding:28px 24px;margin-top:28px}
 .bar{margin-top:18px}
 .bar .t{display:flex;align-items:flex-end;gap:12px}
-.bar .track{flex:1;height:22px;border-radius:999px;background:#E9E2D8;overflow:hidden}
+.bar .track{flex:1;height:22px;border-radius:999px;background:#DCE4EC;overflow:hidden}
 .bar .fill{height:100%;border-radius:999px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
 .bar .num{font-size:44px}
 .big{padding:26px 24px;margin-top:14px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .big .num{font-size:72px}
 
 .road{position:relative;margin-top:30px;padding-left:8px}
-.road::before{content:"";position:absolute;left:44px;top:30px;bottom:30px;width:14px;border-radius:999px;background:#E7DCCB;box-shadow:inset 0 2px 0 rgba(0,0,0,.06)}
-.road::after{content:"";position:absolute;left:50px;top:40px;bottom:40px;width:2px;background:repeating-linear-gradient(#FFFDF9 0 8px,transparent 8px 16px)}
+.road::before{content:"";position:absolute;left:44px;top:30px;bottom:30px;width:14px;border-radius:999px;background:#DCE4EC;box-shadow:inset 0 2px 0 rgba(0,0,0,.06)}
+.road::after{content:"";position:absolute;left:50px;top:40px;bottom:40px;width:2px;background:repeating-linear-gradient(#fff 0 8px,transparent 8px 16px)}
 .stop{position:relative;display:flex;gap:16px;align-items:center;margin-bottom:16px}
 .stop .pic{flex:none;width:86px;height:86px;position:relative;z-index:1;display:grid;place-items:center}
 .stop .pic img{max-height:86px;max-width:86px}
@@ -89,7 +86,7 @@ section{padding:64px 0}
 .stop span{font-size:14.5px;color:var(--sub);line-height:1.5}
 .stop.me .card{background:#FBE9DE}
 .stop.me b{color:#9A4626}
-.talk{display:inline-block;background:#fff;border-radius:20px 20px 20px 6px;padding:10px 16px;font-family:'NSerif';font-weight:900;font-size:17px;box-shadow:0 10px 20px rgba(44,58,79,.12);margin:18px 0 0}
+.talk{display:inline-block;background:var(--ice);border-radius:20px 20px 20px 6px;padding:10px 16px;font-family:'Pre';font-weight:800;font-size:17px;box-shadow:0 10px 20px rgba(44,58,79,.12);margin:18px 0 0}
 
 .vid{padding:14px;margin-top:22px}
 .vid video{width:100%;border-radius:24px;display:block;background:#1B1714}
@@ -97,11 +94,11 @@ section{padding:64px 0}
 .vid .meta i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--o);display:grid;place-items:center}
 .vid .meta b{font-size:16px;display:block}.vid .meta span{font-size:13px;color:var(--sub)}
 .steps5{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.steps5 span{background:rgba(255,253,249,.9);border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;box-shadow:0 4px 10px rgba(44,58,79,.08)}
+.steps5 span{background:#EFF4F8;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;box-shadow:0 4px 10px rgba(44,58,79,.08)}
 .steps5 span i{font-style:normal;font-family:'Paper';color:var(--o);margin-right:6px}
 
 .gain{padding:26px 24px;margin-top:28px}
-.gain li{list-style:none;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:16px 0;border-top:1px solid #ECE4D8}
+.gain li{list-style:none;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:16px 0;border-top:1px solid #D9E2EA}
 .gain li:first-child{border-top:0;padding-top:4px}
 .gain li i{grid-row:span 2;width:30px;height:30px;border-radius:50%;background:var(--g);display:grid;place-items:center;margin-top:2px}
 .gain b{font-size:17px;font-weight:800}.gain span{font-size:14.5px;color:var(--sub);line-height:1.5}
@@ -123,11 +120,11 @@ section{padding:64px 0}
 .zero b{display:block;font-size:19px}.zero span{font-size:14.5px;color:#C9D0DA;line-height:1.5}
 @media (min-width:880px){.trial{grid-template-columns:repeat(3,1fr)}.trial.t2{grid-template-columns:repeat(2,1fr);margin-top:12px}}
 .plain img{width:84px;flex:none}
-.plain b{font-family:'NSerif';font-weight:900;font-size:20px;line-height:1.45;display:block;color:#F7F1E8}
+.plain b{font-family:'Pre';font-weight:800;font-size:20px;line-height:1.45;display:block;color:#fff}
 .plain span{font-size:14px;color:#C9D0DA}
 
 .ask{padding:36px 26px 0;overflow:hidden;display:grid}
-.ask h2{color:#F7F1E8;font-family:'NSerif';font-weight:900;font-size:clamp(28px,7vw,44px);line-height:1.3}
+.ask h2{color:#fff;font-family:'Pre';font-weight:800;font-size:clamp(28px,7vw,44px);line-height:1.3}
 .ask p{color:#C9D0DA;font-size:16px;line-height:1.65;margin-top:14px}
 .ask .btn{margin-top:22px;justify-self:start}
 .ask img{justify-self:end;height:200px;margin-top:-10px}
@@ -136,7 +133,7 @@ section{padding:64px 0}
 .namecard{display:inline-block;text-align:left;padding:22px 30px;margin-top:34px;border-radius:24px}
 .namecard b{font-size:26px;font-weight:800}.namecard small{font-size:15px;color:var(--mute);font-weight:700;margin-left:10px}
 .namecard a{display:block;margin-top:6px;font-weight:800;font-size:18px;color:var(--n);text-decoration:none}
-footer{text-align:center;color:#9AA1AC;font-size:13px;padding:26px 0 46px;line-height:1.7}
+footer{text-align:center;color:#66738A;font-size:13px;padding:26px 0 46px;line-height:1.7}
 
 
 .kpi{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
@@ -149,51 +146,53 @@ footer{text-align:center;color:#9AA1AC;font-size:13px;padding:26px 0 46px;line-h
 .kpi .lab{margin-top:8px;font-size:14px;line-height:1.45}
 .ip{padding:26px 24px;margin-top:14px;position:relative;overflow:hidden}
 .ip img{position:absolute;right:14px;top:14px;width:70px;opacity:.95}
-.ip h3{font-size:18px;font-weight:800;color:#F7F1E8}
+.ip h3{font-size:18px;font-weight:800;color:#fff}
 .ip ul{margin-top:8px}.ip ul{margin-top:14px}.ip li{list-style:none;font-size:14px;color:#C9D0DA;padding:12px 0;line-height:1.5;border-top:1px solid rgba(255,255,255,.12)}
-.ip li b{display:block;color:#F7F1E8;font-family:'Paper';font-weight:900;font-size:19px;letter-spacing:.02em;margin:2px 0}
+.ip li b{display:block;color:#fff;font-family:'Paper';font-weight:900;font-size:19px;letter-spacing:.02em;margin:2px 0}
 .ip li em{font-style:normal;color:#F4C9A8;font-weight:800;font-size:13px}
 @media (min-width:880px){.kpi{grid-template-columns:repeat(4,1fr)}}
 
 .fit{padding:28px 24px;margin-top:18px}
-.fit h3{font-family:'NSerif';font-weight:900;font-size:clamp(22px,5.8vw,30px);line-height:1.35}
+.fit h3{font-family:'Pre';font-weight:800;font-size:clamp(22px,5.8vw,30px);line-height:1.35}
 .fit p{font-size:15px;color:var(--sub);margin-top:10px;line-height:1.6}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.chips span{background:#F3ECE2;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px}
+.chips span{background:#fff;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px}
 .proof{display:grid;gap:10px;margin-top:18px}
 .proof div{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--sub);line-height:1.5}
 .proof b{color:var(--n);font-weight:800}
 .proof i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--o);display:grid;place-items:center;margin-top:1px}
 
 .qa{display:grid;gap:12px;margin-top:26px;max-width:640px}
-.qa .q{justify-self:start;background:rgba(255,253,249,.92);border-radius:24px 24px 24px 6px;padding:14px 20px;font-family:'NSerif';font-weight:700;font-size:19px;box-shadow:0 8px 18px rgba(44,58,79,.08)}
-.qa .a{justify-self:end;background:var(--n);color:#F7F1E8;border-radius:24px 24px 6px 24px;padding:14px 20px;font-weight:700;font-size:17px;line-height:1.5;box-shadow:0 10px 20px rgba(44,58,79,.2)}
+.qa .q{justify-self:start;background:#EFF4F8;border-radius:24px 24px 24px 6px;padding:14px 20px;font-family:'Pre';font-weight:700;font-size:19px;box-shadow:0 8px 18px rgba(44,58,79,.08)}
+.qa .a{justify-self:end;background:var(--n);color:#fff;border-radius:24px 24px 6px 24px;padding:14px 20px;font-weight:700;font-size:17px;line-height:1.5;box-shadow:0 10px 20px rgba(44,58,79,.2)}
 .qa .a b{color:#F4C9A8;font-weight:800}
 .wall{padding:24px;margin-top:22px}
 .wall ol{list-style:none;display:grid;gap:10px;margin-top:12px;counter-reset:w}
 .wall li{counter-increment:w;display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--sub);line-height:1.5}
-.wall li::before{content:counter(w);flex:none;width:26px;height:26px;border-radius:50%;background:#EFE6DA;color:#7A3A1F;font-weight:800;font-size:13px;display:grid;place-items:center}
+.wall li::before{content:counter(w);flex:none;width:26px;height:26px;border-radius:50%;background:#DDF0F0;color:#14585C;font-weight:800;font-size:13px;display:grid;place-items:center}
 .wall li b{color:var(--n);font-weight:800}
 .with{padding:28px 24px;margin-top:14px}
-.with h3{font-family:'NSerif';font-weight:900;font-size:clamp(23px,6vw,32px);line-height:1.35;color:#F7F1E8}
+.with h3{font-family:'Pre';font-weight:800;font-size:clamp(23px,6vw,32px);line-height:1.35;color:#fff}
 .with h3 em{font-style:normal;color:#F4C9A8}
 .with ol{list-style:none;display:grid;gap:12px;margin-top:18px;counter-reset:g}
 .with li{counter-increment:g;display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:#C9D0DA;line-height:1.5}
 .with li::before{content:counter(g);flex:none;width:28px;height:28px;border-radius:50%;background:var(--o);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
-.with li b{display:block;color:#F7F1E8;font-weight:800;font-size:16.5px}
+.with li b{display:block;color:#fff;font-weight:800;font-size:16.5px}
 @media (min-width:880px){.gate2{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;align-items:start}.gate2 .wall,.gate2 .with{margin-top:22px}}
 
 [hidden]{display:none!important}
+.new3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px;max-width:760px;align-items:end}.new3 figure{text-align:center}.new3 img{width:100%}.new3 figcaption{font-weight:800;font-size:15px;margin-top:10px;line-height:1.4}
+.next{padding:24px;margin-top:18px}.next b{display:block;font-size:19px;font-weight:800;line-height:1.45}.next p{margin-top:8px;font-size:15.5px;line-height:1.65;color:var(--sub)}
 .qf{margin-top:22px;display:grid;gap:10px;max-width:460px}
 .qf label{font-size:13px;font-weight:800;color:#F4C9A8;margin-top:4px}
-.qf input,.qf textarea{font:500 16px 'Pre',sans-serif;color:var(--n);background:#FBF7F1;border:0;border-radius:24px;padding:15px 20px;width:100%;outline:none;box-shadow:inset 0 2px 4px rgba(0,0,0,.08)}
+.qf input,.qf textarea{font:500 16px 'Pre',sans-serif;color:var(--n);background:#fff;border:0;border-radius:24px;padding:15px 20px;width:100%;outline:none;box-shadow:inset 0 2px 4px rgba(0,0,0,.08)}
 .qf textarea{min-height:84px;resize:vertical}
 .qf input:focus,.qf textarea:focus{box-shadow:0 0 0 3px rgba(244,201,168,.7)}
 .qf .hp{position:absolute;left:-9999px;width:1px;height:1px}
 .qf button{border:0;cursor:pointer;margin-top:6px;font-family:'Pre',sans-serif}
 .qf button:disabled{opacity:.6}
 .qf small{font-size:12.5px;color:#9FA9B7;line-height:1.5}
-.qdone{margin-top:22px;background:rgba(255,255,255,.08);border-radius:24px;padding:22px;font-size:16px;line-height:1.6;color:#F7F1E8}
+.qdone{margin-top:22px;background:rgba(255,255,255,.08);border-radius:24px;padding:22px;font-size:16px;line-height:1.6;color:#fff}
 .qdone b{display:block;font-size:19px;color:#F4C9A8;margin-bottom:4px}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
 .rv.on{opacity:1;transform:none}
@@ -207,7 +206,7 @@ footer{text-align:center;color:#9AA1AC;font-size:13px;padding:26px 0 46px;line-h
  .side{margin-top:0}
  .road{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:0}
  .road::before{left:6%;right:6%;top:36px;bottom:auto;width:auto;height:14px}
- .road::after{left:6%;right:6%;top:42px;bottom:auto;width:auto;height:2px;background:repeating-linear-gradient(90deg,#FFFDF9 0 8px,transparent 8px 16px)}
+ .road::after{left:6%;right:6%;top:42px;bottom:auto;width:auto;height:2px;background:repeating-linear-gradient(90deg,#fff 0 8px,transparent 8px 16px)}
  .stop{flex-direction:column;text-align:center;margin:0}
  .stop .card{width:100%}
  .ask{grid-template-columns:1fr auto;padding:44px 44px 0;align-items:end}
@@ -231,8 +230,8 @@ footer{text-align:center;color:#9AA1AC;font-size:13px;padding:26px 0 46px;line-h
   </div>
   <div class="stage">
    <img class="floor sh" src="img/stage.webp" alt="">
-   <img class="gm sh" src="img/gm_phone.webp" alt="챙겨드림 앱이 뜬 휴대폰을 든 할머니">
-   <img class="ph sh" src="img/phone_home.webp" alt="챙겨드림 첫 화면">
+   <img class="gm sh" src="img/gm_phone.webp?v=1228" alt="챙겨드림 앱이 뜬 휴대폰을 든 할머니">
+   <img class="ph sh" src="img/phone_home.webp?v=1228" alt="챙겨드림 첫 화면">
    <span class="pill o tagp">실제 앱 화면</span>
   </div>
  </header>
@@ -243,7 +242,7 @@ footer{text-align:center;color:#9AA1AC;font-size:13px;padding:26px 0 46px;line-h
   <span class="pill o">챙겨드림 CF · 1분 20초</span>
   <h2 class="ttl">챙겨드림은<br>어떤 서비스인가요?</h2>
   <div class="card vid">
-   <video src="cf.mp4" poster="img/cf_poster.jpg" controls playsinline preload="metadata"></video>
+   <video src="cf.mp4?v=1228" poster="img/cf_poster.jpg?v=1228" controls playsinline preload="metadata"></video>
    <div class="meta"><i><svg width="14" height="14" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#fff"/></svg></i><div><b>넌 챙겨드림도 모르니~?</b><span>58년생 김현순 님, 수영 첫 도전 · 소리를 켜고 보세요</span></div></div>
   </div>
  </div>
@@ -313,7 +312,7 @@ footer{text-align:center;color:#9AA1AC;font-size:13px;padding:26px 0 46px;line-h
     </ol>
    </div>
   </div>
-  <p class="src">AI 비서는 많아졌지만, 공단 강좌 신청을 끝까지 함께하는 자리는 아직 비어 있습니다. 챙겨드림이 그 자리를 맡습니다.</p>
+  <div class="card next"><b>챗봇이 알려 드린 다음을 이어 갑니다</b><p>누리집과 챗봇이 접수일과 신청하는 곳을 알려 드리면, 챙겨드림은 그다음인 가입과 신청 화면을 옆에서 돕습니다.</p></div>
  </div>
 </section>
 
@@ -326,7 +325,7 @@ footer{text-align:center;color:#9AA1AC;font-size:13px;padding:26px 0 46px;line-h
    <div class="stop"><div class="pic"><span class="no">1</span><img class="sh" src="img/s1.webp" alt=""></div><div class="card"><b>말로 물어보기</b><span>어르신은 말 한마디만</span></div></div>
    <div class="stop"><div class="pic"><span class="no">2</span><img class="sh" src="img/s2.webp" alt=""></div><div class="card"><b>폰 안 수첩에서 찾기</b><span>지금 신청 되는 반부터</span></div></div>
    <div class="stop"><div class="pic"><span class="no">3</span><img class="sh" src="img/s3.webp" alt=""></div><div class="card"><b>자리 확인 출동!</b><span>그 순간 공단 사이트에서 직접</span></div></div>
-   <div class="stop"><div class="pic"><span class="no">4</span><img class="sh" src="img/s4.webp" alt=""></div><div class="card"><b>신청서 채우기</b><span>앱이 칸을 채워 드려요</span></div></div>
+   <div class="stop"><div class="pic"><span class="no">4</span><img class="sh" src="img/s4.webp?v=1228" alt=""></div><div class="card"><b>신청서 채우기</b><span>앱이 칸을 채워 드려요</span></div></div>
    <div class="stop me"><div class="pic"><span class="no">5</span><img class="sh" src="img/s5.webp" alt=""></div><div class="card"><b>결제 단추</b><span>비밀번호·결제는 어르신이 직접</span></div></div>
   </div>
  </div>
@@ -335,11 +334,13 @@ footer{text-align:center;color:#9AA1AC;font-size:13px;padding:26px 0 46px;line-h
 <section id="video" style="padding-top:20px">
  <div class="w rv">
   <span class="pill o">실제 사이트 · 실제 화면</span>
-  <h2 class="ttl">가입부터 다른 공단까지,<br>실제로 해 봤습니다</h2>
+  <h2 class="ttl">크고 또렷한 화면,<br>말로 묻고 골라 듣기</h2>
+  <div class="new3"><figure><img src="img/phone_home.webp?v=1228" alt="챙겨드림 첫 화면"><figcaption>누르고 말하기</figcaption></figure><figure><img src="img/n2.webp" alt="찾은 강좌를 번호로 보여 주는 화면"><figcaption>번호로 고르기</figcaption></figure><figure><img src="img/n3.webp" alt="신청한 강좌 목록 화면"><figcaption>내 강좌 보기</figcaption></figure></div>
+  <h2 class="ttl" style="margin-top:56px">가입부터 다른 공단까지,<br>실제로 해 봤습니다</h2>
   <div class="steps5"><span><i>01</i>가입</span><span><i>02</i>신청</span><span><i>03</i>결제·취소</span><span><i>04</i>탈퇴</span><span><i>05</i>다른 공단</span></div>
   <div class="card vid">
    <video src="demo.mp4" poster="img/poster.jpg" controls playsinline preload="metadata"></video>
-   <div class="meta"><i><svg width="14" height="14" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#fff"/></svg></i><div><b>챙겨드림 실제 구현 시연</b><span>2분 7초 · 실제 공공 강좌 사이트 2곳 · 개인정보는 흐리게 가림</span></div></div>
+   <div class="meta"><i><svg width="14" height="14" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#fff"/></svg></i><div><b>챙겨드림 실제 구현 시연</b><span>2분 7초 · 실제 공공 강좌 사이트 2곳 · 개인정보는 흐리게 가림<br>2026년 11월과 12월 초에 찍은 화면입니다. 지금 앱은 위의 새 화면으로 바뀌었습니다.</span></div></div>
   </div>
  </div>
 </section>
@@ -354,20 +355,18 @@ footer{text-align:center;color:#9AA1AC;font-size:13px;padding:26px 0 46px;line-h
    <p class="news">기사로 보기 <a href="https://zdnet.co.kr/view/?no=20261223135016" target="_blank" rel="noopener">지디넷코리아</a><a href="https://www.newsverse.kr/news/articleView.html?idxno=12366" target="_blank" rel="noopener">뉴스버스</a><a href="https://m.news.nate.com/view/20261223n15204" target="_blank" rel="noopener">네이트 뉴스</a></p>
   </div>
   <div class="kpi">
-   <div class="card"><div class="num">8,300<u>개+</u></div><div class="lab">21곳의 공공 강좌 정보를<br>실제로 받아 봄</div></div>
-   <div class="card"><div class="num">18<u>곳</u></div><div class="lab">같은 예약 프로그램 기관<br>설정 한 줄로 강좌표 받음</div></div>
+   <div class="card"><div class="num">5,600<u>개+</u></div><div class="lab">지금 앱에서 볼 수 있는<br>공공 강좌</div></div>
+   <div class="card"><div class="num">13<u>곳</u></div><div class="lab">강좌표가 들어 있는<br>공단·공사·구청</div></div>
    <div class="card"><div class="num">3<u>건</u></div><div class="lab">특허 2건 · 상표 1건<br>출원 완료</div></div>
-   <div class="card"><div class="num">4<u>번</u></div><div class="lab">하루에 강좌표를<br>서버가 새로 받아 옴</div></div>
+   <div class="card"><div class="num">매일</div><div class="lab">강좌표를<br>새로 받아 옴</div></div>
   </div>
   <div class="card reach" style="margin-top:12px;padding:22px 22px 18px">
-   <h3 style="margin:0;font-size:19px">강좌표를 받아 본 곳</h3>
-   <p style="margin:6px 0 0;color:var(--sub);font-size:14px">서울 9 · 경기 10 · 전북 1 · 부산 1 — 공단·공사 19곳과 구청·시 직영 2곳</p>
+   <h3 style="margin:0;font-size:19px">지금 강좌를 볼 수 있는 곳</h3>
+   <p style="margin:6px 0 0;color:var(--sub);font-size:14px">서울 4 · 경기 7 · 전북 1 · 부산 1</p>
    <div class="chips">
-    <span>서울 중구</span><span>성동</span><span>은평</span><span>강북</span><span>동대문</span><span>노원</span><span>종로</span><span>구로</span><span>강남구</span>
-    <span>수원</span><span>의왕</span><span>군포</span><span>부천</span><span>과천</span><span>경기 광주</span><span>시흥</span><span>오산</span><span>평택시</span><span>용인</span><span>전주</span>
-    <span>부산시설공단</span>
+    <span>강남구</span><span>구로</span><span>동대문</span><span>종로</span><span>수원</span><span>용인</span><span>의왕</span><span>과천</span><span>부천</span><span>시흥</span><span>오산</span><span>전주</span><span>부산</span>
    </div>
-   <p class="src" style="margin-top:12px">2026.12.27 기준 · 공개된 강좌표를 한 번 받아 본 숫자 · 접수가 끝났거나 준비 중인 반 포함</p>
+   <p class="src" style="margin-top:12px">2026.12.28 기준 · 접수가 끝났거나 준비 중인 반 포함</p>
   </div>
   <div class="navy ip">
    <img class="sh" src="img/deal.webp" alt="">
@@ -389,12 +388,12 @@ footer{text-align:center;color:#9AA1AC;font-size:13px;padding:26px 0 46px;line-h
     <li><i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><b>빈자리 채우기</b><span>1분 마감 옆에 폐강 — 남은 자리에 어르신을</span></li>
     <li><i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><b>디지털포용법 대응</b><span>온라인 신청 화면에 「불러서 물어볼 보조 인력」</span></li>
     <li><i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><b>창구·전화 부담 덜기</b><span>「어떻게 신청해요?」를 앱이 먼저 안내</span></li>
-    <li><i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><b>새 시스템 없이</b><span>지금 예약 사이트 그대로 · 사용 현황은 관리자 화면으로</span></li>
+    <li><i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><b>새 시스템 없이</b><span>지금 예약 사이트 그대로 · 이용 건수는 달마다 정리해서</span></li>
    </ul></div>
    <div>
     <div class="deal">
      <div class="card"><h3><span class="pill n" style="font-size:13px;padding:6px 12px">공단</span>도입하고, 알려 주세요</h3><ul><li>공단의 이름으로 어르신께 드리는 서비스</li><li>창구·안내문으로 소개</li></ul></div>
-     <div class="card"><h3><span class="pill o" style="font-size:13px;padding:6px 12px">챙겨드림</span>만들고, 지키고, 책임집니다</h3><ul><li>그 공단 사이트에 맞춘 연결 개발</li><li>서버·AI·유지보수 · 사용 현황 정기 보고</li></ul></div>
+     <div class="card"><h3><span class="pill o" style="font-size:13px;padding:6px 12px">챙겨드림</span>만들고, 고치고, 알려 드립니다</h3><ul><li>그 공단 사이트에 맞춘 연결 개발</li><li>서버·AI·유지보수 · 이용 건수 달마다 보고</li></ul></div>
     </div>
     <div class="navy plain"><img class="sh" src="img/card.webp" alt=""><div><b>어르신 결제 돈은<br>챙겨드림을 거치지 않습니다</b><span>중개 수수료 없음 · 카드번호는 묻지도, 넣지도 않습니다</span></div></div>
    </div>
@@ -403,7 +402,7 @@ footer{text-align:center;color:#9AA1AC;font-size:13px;padding:26px 0 46px;line-h
    <span class="pill n">맞춤 설계</span>
    <h3 style="margin-top:14px">우리 공단에 맞춰,<br>요청하시는 대로 설계합니다</h3>
    <p>공단마다 사이트도, 접수 방식도, 시설 규칙도 다릅니다. 챙겨드림은 한 가지 틀을 그대로 얹지 않고, 그 공단의 방식에 맞춰 만듭니다.</p>
-   <div class="chips"><span>시설·강좌 종류</span><span>선착순·추첨·재등록</span><span>시설 예약 규칙</span><span>안내 문구·말투</span><span>공단 이름으로 제공</span><span>관리자 화면 항목</span></div>
+   <div class="chips"><span>시설·강좌 종류</span><span>선착순·추첨·재등록</span><span>시설 예약 규칙</span><span>안내 문구·말투</span><span>공단 이름으로 제공</span><span>보고서 항목</span></div>
    <div class="proof">
     <div><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>서로 다른 두 공단 사이트</b> — 수원도시공사·의왕도시공사, 각각의 화면 흐름에 맞춰 연결했습니다</span></div>
     <div><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>시설마다 다른 예약 규칙</b> — 파크골프처럼 까다로운 규칙도 그 시설 기준대로 판정합니다(특허 출원)</span></div>
@@ -415,16 +414,15 @@ footer{text-align:center;color:#9AA1AC;font-size:13px;padding:26px 0 46px;line-h
 <section id="trial" style="padding-top:20px">
  <div class="w rv">
   <span class="pill o">공단 담당자께</span>
-  <h2 class="ttl">작게 시작해서,<br>숫자로 증명합니다</h2>
-  <div class="navy zero"><div class="num">3<u style="font-size:24px">달</u></div><div><b>시설 한 곳에서 석 달 먼저</b><span>어르신과 함께 써 보고 결과를 숫자로 보고드립니다. 넓힐지는 결과를 보시고 공단이 정하시면 됩니다.</span></div></div>
+  <h2 class="ttl">공단에 맞춰 준비하고,<br>달마다 알려 드립니다</h2>
   <div class="trial">
-   <div class="card"><span class="m">첫 달</span><h3>공단에 맞춰 연결합니다</h3><p>같은 예약 프로그램을 쓰는 공단은 설정만 바꿔 강좌표를 받아 옵니다.</p></div>
-   <div class="card"><span class="m">둘째 달</span><h3>어르신 20~30분이 직접 써 봅니다</h3><p>회원가입부터 강좌 찾기, 신청 화면까지 함께 갑니다.</p></div>
-   <div class="card"><span class="m">셋째 달</span><h3>숫자로 보고드립니다</h3><p>가입 도운 어르신 수 · 신청 성공 수 · 채워진 빈자리 · 직원 도움 요청 수. 넓힐지는 결과를 보시고 공단이 정하시면 됩니다.</p></div>
+   <div class="card"><span class="m">준비</span><h3>공단에 맞춰 연결합니다</h3><p>그 공단의 강좌와 접수 방식, 시설 규칙에 맞춥니다.</p></div>
+   <div class="card"><span class="m">확인</span><h3>담당자와 함께 눌러 봅니다</h3><p>회원가입부터 강좌 찾기, 신청 화면까지 함께 확인하고 고칩니다.</p></div>
+   <div class="card"><span class="m">운영</span><h3>달마다 알려 드립니다</h3><p>동의를 받은 이용 기록으로 가입·신청 안내 건수와, 어르신이 멈추신 화면을 정리해 드립니다.</p></div>
   </div>
   <div class="trial">
-   <div class="card"><div class="q">「공단에는 뭐가 남나요?」</div><h3>경영평가에 쓸 <span class="a">실적</span>이 남습니다</h3><p>디지털 약자 지원·고객 만족 실적을 매달 숫자 보고서로 드립니다. 업무보고·경영평가 자료에 그대로 쓰실 수 있게.</p></div>
-   <div class="card"><div class="q">「회원이 정말 늘까요?」</div><h3>수강료는 <span class="a">공단으로</span> 들어옵니다</h3><p>가입을 포기하던 어르신이 회원이 되고 빈자리가 채워지면, 그 수강료는 모두 공단 수입입니다.</p></div>
+   <div class="card"><div class="q">「공단에는 뭐가 남나요?」</div><h3>경영평가에 쓸 <span class="a">실적</span>이 남습니다</h3><p>디지털 약자를 도운 기록을 달마다 정리해 드립니다. 업무보고와 경영평가 자료에 쓰실 수 있습니다.</p></div>
+   <div class="card"><div class="q">「회원이 정말 늘까요?」</div><h3>수강료는 <span class="a">공단으로</span> 들어옵니다</h3><p>가입 앞에서 멈추시던 어르신이 회원이 되시면, 수강료는 모두 공단 수입입니다.</p></div>
    <div class="card"><div class="q">「구청·시청과는요?」</div><h3>구·시 사업과 <span class="a">함께</span> 갑니다</h3><p>구청·시청의 디지털 포용·어르신 복지 사업과 이어지도록 공단과 함께 준비합니다.</p></div>
   </div>
   <div class="trial t2">
@@ -440,7 +438,7 @@ footer{text-align:center;color:#9AA1AC;font-size:13px;padding:26px 0 46px;line-h
    <div>
     <span class="pill o">함께해 주세요</span>
     <h2 style="margin-top:16px">함께할 공단·지자체를<br>찾습니다</h2>
-    <p>어르신이 우리 시설 강좌를 말 한마디로 신청하실 수 있게.<br>시설 한 곳, 석 달 시범 운영부터 작게 시작합니다.</p>
+    <p>어르신이 우리 시설 강좌를 말 한마디로 신청하실 수 있게.<br>편하신 날 찾아뵙고, 말로 신청하는 모습을 보여 드리겠습니다.</p>
     <form class="qf" id="qf" autocomplete="on">
      <label for="q-org">어느 공단·지자체이신가요?</label>
      <input id="q-org" name="organization" maxlength="40" required placeholder="예) ○○시설관리공단">
