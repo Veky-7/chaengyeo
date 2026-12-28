@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="챙겨드림">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="cbdr-version" content="20261228042510">
+<meta name="cbdr-version" content="20261228092559">
 <style>
 :root{--paper:#EDE8DD;--ink:#2A2B28;--sub:#6E675E;--mute:#9A8E80;--terra:#CF5F2A;--terra2:#A94A1D;--sheet:#F6F3EA;--line:rgba(90,70,50,.14);--green:#3F7A5C;--hl:rgba(255,196,80,.55)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1764,7 +1764,7 @@ html,body{overflow-x:clip}
     var 낱=function(y){ return String(y.과목||"").replace(/[\(\[][^\)\]]*[\)\]]/g," ").replace(/[A-Za-z]?\d*반(?=\s|$)|L\d+|\d+|초급|중급|고급|상급|기초|입문|심화/g," ").trim().split(/\s+/).filter(function(w){ return w && !/^(배우기|교실|반|클래스)$/.test(w); }); };
     var 같은종류=function(a,b){ var A=낱(a).join(" "), B=낱(b).join(" "); return A.length>=2 && A===B; };   // 번호·수준만 다른 같은 반 — 「탁구 4」=「탁구 2」 · 「타로 배우기(초급)」=「타로 초급반」 · 「수영 월회원」≠「수영 중급 L3」 · 「체형교정 요가」≠「체형교정 필라테스」
     var 아이=function(y){ return y.딱지==="어린이" || /초등|어린이|유아|아동|키즈|\(청소년\)/.test(String(y.과목||"")) || /^(초등|어린이|유아|아동|청소년)$/.test(String(y.대상||"").trim()); };   // 10/3 코덱스: 「헬스 정규 (청소년)」도 · 「청소년이상」은 어른
-    var 비슷=LESSON.filter(function(y){ return (뺄||[]).indexOf(y)<0 && (y.상태||"모집")==="모집" && (y.지역||"")===(x.지역||"") && y.예약번호 && !꽉참(y) && !자리못봄(y) && 같은종류(x,y) && 아이(x)===아이(y) && 지금상태(y)!==false && 지금상태(y)!=="이미"; });
+    var 비슷=LESSON.filter(function(y){ return (뺄||[]).indexOf(y)<0 && (y.상태||"모집")==="모집" && (y.지역||"")===(x.지역||"") && y.예약번호 && !꽉참(y) && !자리못봄(y) && 같은종류(x,y) && 아이(x)===아이(y) && 지금상태(y)!==false && 지금상태(y)!=="이미" && !공지로닫힘(y); });   // 🆕 12/28 「대신 자리 있는 반」을 누르면 또 「접수 기간이 아니에요」였다(장안 우쿨렐레) → 신청할 때와 같은 기준으로 고른다
     var 급들=["초급","중급","고급","상급","기초","입문","심화"].filter(function(w){ return 급글(x).indexOf(w)>=0; });
     if(급들.length) 비슷=비슷.filter(function(y){ return 급들.some(function(w){ return 급글(y).indexOf(w)>=0; }); });   // 10/3 코덱스: 수준은 점수가 아니라 조건 — 초급 대신 상급을 권하지 않는다
     var 점=function(y){ return (String(y.과목)===String(x.과목)?100:0) + 10*급들.filter(function(w){return 급글(y).indexOf(w)>=0;}).length + (y.시설===x.시설?1:0); };   // 똑같은 이름(다른 시간) → 같은 수준 → 같은 곳
