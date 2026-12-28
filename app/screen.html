@@ -381,7 +381,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="챙겨드림">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="cbdr-version" content="20261228192008">
+<meta name="cbdr-version" content="20261229000801">
 <style>
 :root{--paper:#EDE8DD;--ink:#2A2B28;--sub:#6E675E;--mute:#9A8E80;--terra:#CF5F2A;--terra2:#A94A1D;--sheet:#F6F3EA;--line:rgba(90,70,50,.14);--green:#3F7A5C;--hl:rgba(255,196,80,.55)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -673,9 +673,13 @@ html,body{overflow-x:clip}
 #s-start:not([hidden]){display:flex;flex-direction:column;gap:14px}#s-start #startno{background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:none}
 #s-start [hidden]{display:none}
 #joinrow span{white-space:normal}
-  #infoapply:not([hidden]),#s-confirm #yes:not([hidden]),#cbdr-pay:not([hidden]){position:sticky;bottom:94px;z-index:5;margin-bottom:12px;flex:none;box-shadow:0 0 0 8px var(--paper),0 16px 0 8px var(--paper)}
+  #infoapply:not([hidden]),#confdock,#cbdr-pay:not([hidden]){position:sticky;bottom:94px;z-index:5;margin-bottom:12px;flex:none;box-shadow:0 0 0 8px var(--paper),0 16px 0 8px var(--paper)}
   .읽기만{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   #s-info:has(#infopick[hidden]) .읽기만{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal}
+#confdock{background:var(--paper)}#confdock .micwrap{margin:0 0 12px;padding:0}#confdock #yes{width:100%;margin:0}
+#confheard{text-align:center;margin:0 0 8px}#confheard:empty{display:none}
+#mic4{width:100%;height:72px;border-radius:24px;flex-direction:row;gap:10px;background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:none}
+#mic4 svg{width:36px;height:36px;stroke:currentColor}#mic4 span{font-size:24px;margin:0;-webkit-text-stroke:0}.listening #mic4{color:#fff}
 </style></head><body>
 <div class="intro" id="intro" hidden>
   <img class="introimg" src="assets/새옷/center.webp" alt="">
@@ -762,9 +766,11 @@ html,body{overflow-x:clip}
     <div class="note" id="confnote" style="color:var(--terra);font-weight:700"></div>
     <div class="note">한 번 적어두신 것을 제가 대신 넣어요. <span class="hl">주민번호 뒷자리·계좌·비밀번호는 저장하지 않아요.</span></div>
     <!-- 🆕 10/26 대표 「맞아요 칸 하나면 돼? 말로 하는 칸 만들어서 마이크도」 → 앱이 「맞아요?」라고 말로 물으니 말로도 「네」를 받는다(단추는 그대로) -->
-    <div class="micwrap" id="micwrap4" style="margin:6px auto 2px"><button class="mic" id="mic4" type="button" aria-label="말로 대답하기"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/><path d="M8 21h8"/></svg><span id="miclabel4">「네」라고 말하기</span></button></div>
-    <div class="lead" id="confheard" style="text-align:center;min-height:1.4em"></div>
+    <div id="confdock"><!-- 12/28 단추가 마이크를 가리던 것 → 마이크·단추를 한 묶음으로 아래에 붙인다 -->
+    <div class="lead" id="confheard"></div>
+    <div class="micwrap" id="micwrap4"><button class="mic" id="mic4" type="button" aria-label="말로 대답하기"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/><path d="M8 21h8"/></svg><span id="miclabel4">「네」라고 말하기</span></button></div>
     <button class="btn" id="yes" type="button">맞아요, 신청해 주세요</button>
+    </div>
     <div class="btns"><button class="btn ghost" id="no" type="button">고칠 게 있어요</button></div>
   </section>
 
@@ -2406,14 +2412,18 @@ html,body{overflow-x:clip}
   function 공단가입안내(){ try{ if(!(공단길됨() || 앱가입됨()) || !CBDR.gongdanJoin || 금고회원()) return false;
       info("가입은 제가 옆에서 같이 해 드려요. 이미 아이디가 있으시면 이 폰에 한 번만 저장해 두시면 돼요. 아래 「가입하기 · 아이디 넣기」를 눌러 주세요. 본인 이름으로 된 휴대폰이 있어야 해요.", "", "회원가입");
       $("infoapply").textContent="가입하기 · 아이디 넣기"; $("infoapply").hidden=false; 다시할일=function(){ try{ CBDR.gongdanJoin(지금공단); }catch(e){} }; return true; }catch(e){ return false; } }
+  var 가입사이트={"수원":"https://rsv.suwonudc.co.kr/suwonudc/mainPage.do","강남":"https://life.gangnam.go.kr","과천":"https://www.gcuc.or.kr","구로":"https://www.gurosisul.or.kr/sports","동대문":"https://www.dfmc.kr:8443/course/sports","부산":"https://nrsv.spo1.or.kr","부천":"https://www.best.or.kr","시흥":"https://sportsapp.shsi.or.kr","오산":"https://www.osansports.or.kr","용인":"https://www.yonginap.co.kr","의왕":"https://reserve.uuc.or.kr","전주":"https://www.jjss.or.kr","종로":"https://www.ijongno.co.kr"};
+  function 가입갈단추(){ if(window.CBDR || !가입사이트[지금공단]) return; $("infoapply").textContent="예약 사이트 열기"; $("infoapply").hidden=false; 다시할일=function(){ var u=가입사이트[지금공단], w=null; try{ w=window.open(u,"_blank"); }catch(e){} if(!w) location.href=u; }; }
   function joinConfirm(raw){
     if(공단가입안내()) return;
     // 🔒 10/3 앱 판(window.CBDR)은 대리 가입을 하지 않는다(10/1 대표 결정 — 생년월일·통신사·인증번호를 받지 않는다)
     if(true){ var 이미=false; try{ 이미=window.CBDR ? 금고회원() : isMember(공단); }catch(e){}   // 🔒 10/19 웹 판도 대리 가입 ✗(생년월일·통신사·전화를 받지 않는다 · 10/1 법 틀)
       info(이미 ? ""+사이트이름+" 회원으로 기록돼 있어요. 하고 싶은 강좌를 말씀해 주세요."
                 : (window.CBDR ? "회원가입은 본인 확인 때문에 "+사이트이름+"에서 직접 하셔야 해요. 가입하신 뒤 아이디를 이 폰에 한 번 저장해 두시면, 그다음부터는 제가 대신 찾아가 드려요."
-                               : "회원가입은 본인 확인 때문에 "+사이트이름+"에서 직접 하셔야 해요. 이 화면은 폰에 아이디를 넣는 곳이 없어요 — 대신 신청은 아직 시범이라, 정해진 분만 챙겨드림 사무실 계정으로 해 드려요."),   // 🆕 12/25 웹 판엔 금고가 없는데 「폰 금고에 넣으라」고 했다
-           "", 이미 ? "이미<br>회원이세요" : "가입은<br>직접 하세요"); return; }
+                               : "회원가입은 본인 확인 때문에 "+사이트이름+"에서 직접 하셔야 해요. 가입과 신청은 그 사이트에서 하시면 돼요."+(가입사이트[지금공단]?" 아래 「예약 사이트 열기」를 눌러 주세요.":"")),   // 🆕 12/25 웹 판엔 금고가 없는데 「폰 금고에 넣으라」고 했다
+           "", 이미 ? "이미<br>회원이세요" : "가입은<br>직접 하세요");
+      if(!이미) 가입갈단추();   // 🆕 12/28 막다른 화면 → 갈 단추
+      return; }
     var t=(raw||"").replace(/\s+/g,"");
     var org=공단;
     cur={type:"회원가입",raw:raw||"",사람:NAME,시설:org,종목:"",반:"회원가입",시간:""};
@@ -2825,7 +2835,7 @@ html,body{overflow-x:clip}
       if(본.length){ info(본[0]+" 뽑혔는지는 센터 누리집에 로그인해서 보시면 돼요.", "", "추첨 날짜"); return true; } }
     if(/가입/.test(t회) && /어떻게|방법|어디서|가입하|가입할|가입시|가입좀|가입해|회원가입/.test(t회) && !금고회원() && !/강좌|반(?!드)|신청/.test(t회)){ if(공단가입안내()) return true; var 이=공단표[지금공단].이름;
       info(공단길됨() ? "가입은 제가 옆에서 같이 해 드려요. 들으실 반을 고르고 「공단 사이트에서 신청하기」를 누르시면 가입 화면으로 모셔 갈게요. 아이디와 비밀번호는 제가 만들어 이 기기에 잠가 둘게요. 성함과 태어난 날, 휴대폰 번호, 문자로 오는 번호만 직접 넣으시면 돼요."
-        : "회원가입은 "+이+" 예약 사이트에서 하셔야 해요. 본인 이름으로 된 휴대폰이 있어야 하고, 문자로 오는 번호를 넣으시면 돼요.", "", "회원가입"); return true; }
+        : "회원가입은 "+이+" 예약 사이트에서 하셔야 해요. 본인 이름으로 된 휴대폰이 있어야 하고, 문자로 오는 번호를 넣으시면 돼요.", "", "회원가입"); 가입갈단추(); return true; }
     }catch(e){} return false; }
   function 몸불편(){   // 🆕 12/28 「무릎이 아픈데」 — 진단하지 않는다 · 의사 확인 말 먼저 · 있는 반만 단추로
     var 있=function(re){ return LESSON.some(function(x){ return (x.상태||"모집")==="모집" && x.딱지!=="어린이" && re.test(String(x.과목||"")+String(x.종목||"")+String(x.분류||"")); }); };
