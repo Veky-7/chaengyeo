@@ -238,7 +238,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mineLink); else mineLink();
 
   // ── 🆕 12/28 이용 건수·막힌 화면(공단 월 보고) — 「네」 하신 분만. 화면 이름과 횟수만 앱(Count.java)에 넘긴다 · 말씀·강좌·이름은 넘기지 않는다
-  function 세(k) { try { CBDR.count(localStorage.getItem('cbdr_gongdan') || '수원', k); } catch (e) {} }
+  function 세(k) { try { CBDR.count(sessionStorage.getItem('cbdr_only') || localStorage.getItem('cbdr_gongdan') || '수원', k); } catch (e) {} }
   window.__cbdr세 = 세;
   var 지금칸 = '', 만진때 = Date.now(), 셌다 = false, 못들음 = 0;
   var 막힘표 = { 's-confirm': '신청확인', 's-ask': '묻는화면', 's-start': '가입', 's-list': '강좌고르기', 's-progress': '기다림' };
@@ -381,7 +381,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="챙겨드림">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="cbdr-version" content="20261229141809">
+<meta name="cbdr-version" content="20261229143646">
 <script>
 /* 12/29 대표 「공단별로 딱 하나만 · 챙겨드림 수원」 — ?g=수원 으로 들어오면 이름과 바탕화면 아이콘이 그 공단 것이 되고, 아이콘으로 다시 켜도 그 공단만 나온다(이름표 = 공단이름_만들기.py) */
 (function(){ try{ var g=new URLSearchParams(location.search).get("g"); if(g===null) g=sessionStorage.getItem("cbdr_only"); if(!g||!/^[가-힣]{2,4}$/.test(g)) return;
