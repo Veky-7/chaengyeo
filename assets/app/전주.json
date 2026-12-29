@@ -1,0 +1,33 @@
+{
+ "name": "챙겨드림 전주",
+ "short_name": "챙겨드림 전주",
+ "description": "전주시시설관리공단 강좌를 찾고 신청을 도와드려요",
+ "start_url": "../../?g=%EC%A0%84%EC%A3%BC",
+ "scope": "../../",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#EDE8DD",
+ "theme_color": "#CF5F2A",
+ "lang": "ko",
+ "icons": [
+  {
+   "src": "../../icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../../icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../../icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "/chaengyeo/?g=%EC%A0%84%EC%A3%BC"
+}

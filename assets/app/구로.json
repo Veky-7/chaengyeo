@@ -1,0 +1,33 @@
+{
+ "name": "챙겨드림 구로",
+ "short_name": "챙겨드림 구로",
+ "description": "구로구시설관리공단 강좌를 찾고 신청을 도와드려요",
+ "start_url": "../../?g=%EA%B5%AC%EB%A1%9C",
+ "scope": "../../",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#EDE8DD",
+ "theme_color": "#CF5F2A",
+ "lang": "ko",
+ "icons": [
+  {
+   "src": "../../icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../../icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../../icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "/chaengyeo/?g=%EA%B5%AC%EB%A1%9C"
+}
