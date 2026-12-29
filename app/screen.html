@@ -381,7 +381,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="챙겨드림">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="cbdr-version" content="20261229135631">
+<meta name="cbdr-version" content="20261229141809">
+<script>
+/* 12/29 대표 「공단별로 딱 하나만 · 챙겨드림 수원」 — ?g=수원 으로 들어오면 이름과 바탕화면 아이콘이 그 공단 것이 되고, 아이콘으로 다시 켜도 그 공단만 나온다(이름표 = 공단이름_만들기.py) */
+(function(){ try{ var g=new URLSearchParams(location.search).get("g"); if(g===null) g=sessionStorage.getItem("cbdr_only"); if(!g||!/^[가-힣]{2,4}$/.test(g)) return;
+  fetch("assets/app/"+encodeURIComponent(g)+".json").then(function(r){ if(!r.ok) return; document.title="챙겨드림 "+g;
+    document.querySelectorAll('meta[name="apple-mobile-web-app-title"]').forEach(function(m){ m.content="챙겨드림 "+g; });
+    document.querySelector('link[rel="manifest"]').href="assets/app/"+encodeURIComponent(g)+".json"; }).catch(function(){}); }catch(e){} })();
+</script>
 <style>
 :root{--paper:#EDE8DD;--ink:#2A2B28;--sub:#6E675E;--mute:#9A8E80;--terra:#CF5F2A;--terra2:#A94A1D;--sheet:#F6F3EA;--line:rgba(90,70,50,.14);--green:#3F7A5C;--hl:rgba(255,196,80,.55)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
