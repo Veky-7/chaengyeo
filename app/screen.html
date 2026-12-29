@@ -363,7 +363,7 @@
   }
 })();
 </script>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><script>if(location.hostname==="veky-7.github.io" && !window.CBDR && !navigator.webdriver) location.replace("https://chaenggyeodream.kr/app/"+location.search+location.hash);</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>챙겨드림</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -381,7 +381,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="챙겨드림">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="cbdr-version" content="20261229152202">
+<meta name="cbdr-version" content="20261229230633">
 <script>
 /* 12/29 대표 「공단별로 딱 하나만 · 챙겨드림 수원」 — ?g=수원 으로 들어오면 이름과 바탕화면 아이콘이 그 공단 것이 되고, 아이콘으로 다시 켜도 그 공단만 나온다(이름표 = 공단이름_만들기.py) */
 (function(){ try{ var g=new URLSearchParams(location.search).get("g"); if(g===null) g=sessionStorage.getItem("cbdr_only"); if(!g||!/^[가-힣]{2,4}$/.test(g)) return;
@@ -1370,7 +1370,7 @@ html,body{overflow-x:clip}
   function 공지끝남(x){ try{ if(지금공단!=="수원") return false; var n=Date.now()+(typeof 서버차==="number"?서버차:0); return OPEN.some(function(o){ if(o.시설!==x.시설 || !종목같나(o,x) || !/^\d{4}-\d{2}-\d{2}$/.test(o.마감||"")) return false; if(/스포츠/.test(o.출처||"") && x.쌍 && String(x.쌍[2])==="1") return false; var e=Date.parse(o.마감+"T23:59:59+09:00"); return n>e && n-e<25*86400000; }); }catch(e){ return false; } }
   function 공지기간안(x){ try{ var t=new Date(Date.now()+(typeof 서버차==="number"?서버차:0)); var 오늘=t.getFullYear()+"-"+("0"+(t.getMonth()+1)).slice(-2)+"-"+("0"+t.getDate()).slice(-2);
     return OPEN.some(function(o){ return o.시설===x.시설 && 종목같나(o,x) && /^\d{4}-\d{2}-\d{2}$/.test(o.시작||"") && /^\d{4}-\d{2}-\d{2}$/.test(o.마감||"") && o.시작<=오늘 && 오늘<=o.마감 && !(/스포츠/.test(o.출처||"") && x.쌍 && String(x.쌍[2])==="1"); }); }catch(e){ return false; } }   // 🆕 10/27: 장안 「스포츠시설」 공지(수영·스쿼시 10/27~31)가 장안 문화강좌(쌍 구분 1 · 경락 등)까지 「모름」으로 열었다 → 스포츠 공지는 문화강좌에 안 씀
-  function 지금상태(x){ if(!x || x.신청상태==null || String(x.신청상태).trim()==="" || !날짜값(x.자리확인) || 오래됨(x)) return null; if(typeof 살핌!=="undefined" && 살핌 && 살핌.못봄[x.시설] && 지난확인(x)) return null;   /* 🔴 10/31 사이트 확인 실패 = 모름 */ var v=+x.신청상태; if(v===-1 && 오늘접수날(x)) return null; if(v===2||v===3||v===4) return true; if(v===0||v===1) return "이미"; if(지난확인(x)) return null; return false; }   // 🔴 10/31: 방금(30분 안) 사이트에 물어 닫혀 있으면 공지 날짜와 상관없이 닫힘
+  function 지금상태(x){ if(!x || x.신청상태==null || String(x.신청상태).trim()==="" || !날짜값(x.자리확인) || 오래됨(x)) return null; if(typeof 살핌!=="undefined" && 살핌 && 살핌.못봄[x.시설] && 지난확인(x)) return null;   /* 🔴 10/31 사이트 확인 실패 = 모름 */ var v=+x.신청상태; if(v===-1 && 오늘접수날(x)) return null; if(v===-1 && x.시설==="장안구민회관" && 공지기간안(x)) return null; /* 🔴 12/29 장안 공개 목록은 접수 기간에도 늘 -1(10/16~12/29 59번 모두) → 아침 8시 뒤 30분 동안 열린 수영을 「접수 기간이 아니에요」라고 했다 */ if(v===2||v===3||v===4) return true; if(v===0||v===1) return "이미"; if(지난확인(x)) return null; return false; }   // 🔴 10/31: 방금(30분 안) 사이트에 물어 닫혀 있으면 공지 날짜와 상관없이 닫힘
   var 접수규칙=null;   // 🆕 12/3 대표 아이폰 「의왕 신청하기 버튼이 없는게 맞니」 — 의왕은 공개 목록이 반마다 「접수종료/접수중」을 준다
   // 🆕 12/28 전주 에코: 접수가 하루뿐인데 새벽에 읽은 「접수예정」 때문에 그날 내내 「접수 기간이 아니에요」라고 했다
   //   → 공지로 오늘이 접수 날이고(재등록·기존 회원 공지는 빼고) 사이트 글이 「접수예정」이면 닫혔다고 하지 않고, 열렸는지 공단 화면에서 같이 본다
@@ -1501,11 +1501,12 @@ html,body{overflow-x:clip}
     var 지금=new Date((지금시각()||Date.now())+9*3600000), 달=지금.getUTCMonth()+1, 날=지금.getUTCDate(), mm=+m[1];
     if(mm<1||mm>12) return false; var 차=(mm-달+12)%12;
     if(차>2) return true; if(차===0 && m[2] && +m[2]<날) return true; return false; }catch(e){ return false; } }
+  function 찜보기(){ if(지금공단==="수원") return "칠보 탁구"; return ["수영","탁구","요가","필라테스","댄스","헬스"].filter(function(n){ return (LESSON||[]).some(function(x){ return x.딱지!=="어린이" && String(x.과목||"").indexOf(n)>=0; }); })[0]||"강좌 이름"; }   // 🆕 12/29 의왕 화면에서 수원 시설 이름이 나왔다
   function 구경단추(L){ if(!(L||LESSON||[]).length) return; $("infoapply").textContent="어떤 반이 있나 구경하기"; $("infoapply").hidden=false; 다시할일=function(){ 구경자리=0; 구경(L); }; }
   function 메뉴읽기(L, 머리){
     var 남m=L.filter(function(x){ return !확실못함(x); }); if(L.length && !남m.length){ 목록끝(L, 머리||"", false, "", false); return; } L=남m;   // 🔴 12/2 대표: 갈래 개수도 넣을 수 있는 반만 센다
     메뉴=갈래나누기(L); 이어듣기=null; 지금갈래=null; 메뉴머리=머리;
-    var 말=(머리||"어르신 강좌 있어요.")+" ";
+    var 말=(머리||"어르신이 들으실 수 있는 강좌예요.")+" ";
     메뉴.forEach(function(g,i){ 말 += (i+1)+"번 "+g.짧+(i<메뉴.length-1?", ":". "); });   // 귀로는 짧게, 버튼에는 다 적는다
     말 += "몇 번 들으실래요?";
     info(말, "", "몇 번<br>들으실래요?");
@@ -1732,6 +1733,7 @@ html,body{overflow-x:clip}
     box.hidden=!L.length;
   }
   // 갈래 안에서 번호를 고르면 그 강좌 하나를 자세히
+  function 밖신청(x){ return 지금공단!=="수원" && !!(x && x.공단예약번호) && 지금상태(x)===true; }   // 🆕 12/29 에고라이트로 눌러 보다 찾음: 수원 밖 웹 판은 「지금 신청할 수 있어요」라면서 단추가 없었다
   function 강좌하나(x, 몇){
     var 글=function(v){ return String(v==null?"":v).trim(); };
     var p=[몇+"번, "+이름정리(x.과목)]; if(달말(x)) p.push(달말(x));   // 코덱스 1004 C2: 목록에서 고른 뒤에도 몇 월 반인지
@@ -1755,12 +1757,12 @@ html,body{overflow-x:clip}
     if(!접수확인가능) p.splice(1,0,"지금은 접수 기간이 아니에요"+(공단접수닫힘(x)?공단다음접수말(x):다음접수말(x)));
     else if(지금상태(x)==="이미") p.splice(1,0,"이미 신청해 두신 반이에요");
     else if(지금상태(x)===true && !꽉참(x)) p.splice(1,0,(x.이번달신청==="이미"?"이번 달 반은 이미 신청해 두셨어요. "+(달말(x)||"다음 달 반")+"은 ":"")+(x.자리모름?"지금 접수 기간이에요. "+(typeof x.자리모름==="string"?x.자리모름:"남은 자리는 공단 누리집에 로그인해야 보여요"):"지금 신청할 수 있어요"));   // 코덱스 1004 2차 ③: 12월 신청해 둔 반의 1월 접수
-    var 말=p.join(". ")+"."+다툼말(x)+(x.예약번호&&!꽉참(x)&&!자리못봄(x)&&접수확인가능&&지금상태(x)!=="이미"?" 신청하시려면 아래 「이 강좌 신청하기」를 누르시거나, 「이걸로 신청해 줘」라고 말씀해 주세요.":"")+(공단접수닫힘(x)&&!찜했나(x)?" 마음에 드시면 「찜해 줘」라고 말씀해 주세요.":"")+" 다른 번호를 말씀하셔도 돼요.";   // 🆕 12/16 구경하다 마음에 들면 찜
+    var 말=p.join(". ")+"."+다툼말(x)+(((x.예약번호&&!자리못봄(x))||밖신청(x))&&!꽉참(x)&&접수확인가능&&지금상태(x)!=="이미"?" 신청하시려면 아래 「이 강좌 신청하기」를 누르시거나, 「이걸로 신청해 줘」라고 말씀해 주세요.":"")+(공단접수닫힘(x)&&!찜했나(x)?" 마음에 드시면 「찜해 줘」라고 말씀해 주세요.":"")+" 다른 번호를 말씀하셔도 돼요.";   // 🆕 12/16 구경하다 마음에 들면 찜
     if(찜할참 && Date.now()-찜할참<5*60000 && 찜낱말맞나(x)){ 찜할참=0; 찜할낱말=""; try{ 말=(찜했나(x)?이름정리(x.과목)+"은 이미 찜해 두셨어요.":찜토글(x))+" "+말; }catch(e){} }   // 🆕 11/11 팀AI: 「탁구 찜해 줘」 뒤 5분 안에 요가를 열면 요가가 찜되던 것 → 찜해 달라던 낱말이 이 강좌 이름에 있을 때만   // 🆕 11/10 「○○ 찜해 줘」로 들어와 반을 고르면 바로 찜
     info(말, "", "이 강좌예요");
     $("infomore").hidden = !(이어듣기 && 이어듣기.다음<이어듣기.목록.length);
     $("infoapply").hidden = !(x.예약번호&&!꽉참(x)&&!자리못봄(x)&&접수확인가능&&지금상태(x)!=="이미");
-    if(공단길열림(x)) $("infoapply").hidden=false;   // 🆕 12/27 탭 실물: 수원 밖 공단은 반을 골라도 「신청하기」 단추가 없어 말로만 갈 수 있었다
+    if(공단길열림(x)||(밖신청(x)&&!꽉참(x)&&접수확인가능&&지금상태(x)!=="이미")) $("infoapply").hidden=false;   // 🆕 12/27 탭 실물: 수원 밖 공단은 반을 골라도 「신청하기」 단추가 없어 말로만 갈 수 있었다
     try{ 찜단추(x); }catch(e){}   // 🔴 9/30 밤 대표: 「신청하기 버튼이 없고 말로만」 → 큰 버튼(시안 A)
   }
   // 🔴 9/27: 「장안 수영 뭐 있어」 가 광교 수영부터 읽었다 — 강좌 찾기에 시설 좁히기가 없었다. 부르는 이름은 수첩 「시설별칭」 이 정한다
@@ -1970,7 +1972,8 @@ html,body{overflow-x:clip}
   // ── 화면
   var secs=["s-start","s-idle","s-list","s-confirm","s-progress","s-ask","s-code","s-result","s-info","s-my"];
   var crumbs={"s-start":"처음 준비","s-idle":"말하기","s-list":"찾아드림","s-confirm":"보내기 전 확인","s-progress":"대신 진행 중","s-ask":"여쭤볼게요","s-code":"본인 확인","s-result":"결과","s-info":"안내","s-my":"내 강좌"};
-  function show(id){ try{ if(id==="s-idle"||id==="s-start") 앞목록들=[];   /* 처음 화면으로 가면 지난 목록을 쌓지 않고 비운다(10/2 시험에서 잡음) */
+  function show(id){ if(id!=="s-info") try{ 살핌.대기=null; var 남은막대=$("살핌막대"); if(남은막대) 남은막대.remove(); if(살핌.늦게){ clearTimeout(살핌.늦게); 살핌.늦게=null; } }catch(e){}   /* 🆕 12/29 탭 실물: 찾는 중에 처음 화면으로 나갔는데 다른 화면에 수영 결과가 불쑥 떴다 → 떠나시면 그 물음은 접는다 */
+    try{ if(id==="s-idle"||id==="s-start") 앞목록들=[];   /* 처음 화면으로 가면 지난 목록을 쌓지 않고 비운다(10/2 시험에서 잡음) */
       else if(typeof 목록기억==="function" && 지금화면()!==id) 목록기억(); }catch(e){} secs.forEach(function(s){$(s).hidden=(s!==id)}); setTimeout(function(){ try{ 앞목록단추(); }catch(e){} },0);$("crumb").textContent=crumbs[id]||"";try{ 화면순서(id); }catch(e){} window.scrollTo(0,0)}
   // ── 목소리
   var stopBtn=$("stopsay");
@@ -2726,7 +2729,7 @@ html,body{overflow-x:clip}
   window.__cbdr찾기=function(t){ var g=강좌찾기(String(t).replace(/\s+/g,"")); return {메뉴:!!g.메뉴, 없음:g.없음||"", 말머리:g.말머리||"", 개수:(g.목록||[]).length, 앞:(g.목록||[]).slice(0,4).map(function(x){return x.시설+" "+x.과목;})}; };   // 시험용(읽기만)
   // 🆕 11/02 진행 막대 — 앱(자바)이 1초마다 「d개/n개」를 보낸다(진짜 숫자 · 지어내지 않음) · 반쯤에 한 번만 소리로
   var 진행말한=false;
-  window.__cbdr살핌진행=function(d,n){ try{ var t=$("infotext"); if(!t || $("s-info").hidden) return; var b=$("살핌막대");
+  window.__cbdr살핌진행=function(d,n){ try{ var t=$("infotext"); if(!t || 살핌.대기==null || $("s-info").hidden) return; var b=$("살핌막대");
       if(!b){ b=document.createElement("div"); b.id="살핌막대"; b.style.cssText="margin-top:16px"; b.innerHTML='<div style="height:22px;border-radius:11px;background:#eadfcd;overflow:hidden"><i style="display:block;height:100%;width:0;background:#3f7d65;border-radius:11px;transition:width .6s"></i></div><div style="font-size:22px;margin-top:8px;color:#4a4036"></div>'; t.parentNode.appendChild(b); }
       var 퍼=n?Math.round(d*100/n):0; b.querySelector("i").style.width=Math.max(4,퍼)+"%"; b.children[1].textContent=(살핌.이름||"반")+" "+n+"개 중 "+d+"개 확인했어요";
       if(!진행말한 && n>=6 && d*2>=n){ 진행말한=true; speak("반쯤 봤어요. 조금만 더 기다려 주세요."); } }catch(e){} };
@@ -2755,6 +2758,7 @@ html,body{overflow-x:clip}
   };
   // 🔴 10/31 확인 실패를 숨기지 않는다 — 먼저 알리고, 단정하지 않고(지금상태=모름), 신청 때 사이트가 다시 본다
   function 살핌다음(실패){ var t=살핌.대기; 살핌.대기=null; if(t==null) return;
+    if($("s-info").hidden || !/확인하고 있어요/.test($("infotext").textContent)) return;   // 🆕 12/29 다른 안내를 보고 계시면 끼어들지 않는다
     if(!실패){ heard(t); return; }
     info("지금 사이트 확인이 늦어지고 있어요. 오늘 새벽 기록으로 먼저 말씀드릴게요. 신청하실 땐 사이트에서 다시 확인해요.", "", "확인이<br>늦어요");
     if(살핌.늦게) clearTimeout(살핌.늦게);
@@ -2762,7 +2766,7 @@ html,body{overflow-x:clip}
   function 살피고듣기(text){   // true = 사이트에 묻는 중이라 지금은 답하지 않는다
     if(!(window.CBDR && CBDR.look)) return false;
     if(지금공단!=="수원") return false;   // 🆕 12/1 실시간 확인은 수원 로그인 길 — 다른 공단은 서버 수첩(하루 4번)으로 답한다
-    if(살핌.중){ 살핌.대기=text; return true; }
+    if(살핌.중){ 살핌.대기=text; if($("s-info").hidden || !/확인하고 있어요/.test($("infotext").textContent)){ 살핌.이름="강좌"; info("먼저 물어보신 것을 확인하고 있어요. 끝나면 바로 찾아 드릴게요. 잠깐만 기다려 주세요.", "", "확인하고<br>있어요"); } return true; }
     try{ if(!CBDR.isMember()) return false; }catch(e){ return false; }
     var 곳=null; try{ 곳=말한시설(String(text||"").replace(/\s+/g,"")); }catch(e){} if(곳 && !살핌시설[곳]) return false;   // 장안만 말하면 아직 못 묻는다(다음 차례)
     // 🔴 11/01 리허설: 좁히는 중 「3번」에 사이트 확인을 처음부터 다시 했다(시설 이름 없음 = 전부) → 대화 중 대답·번호에는 다시 묻지 않는다
@@ -3127,14 +3131,15 @@ html,body{overflow-x:clip}
           if(모름 && !(cm&&cm.쓴&&cm.쓴.length) && !/요일|오전|오후|저녁|아침|주말|평일|시반|\d시|[한두세네]시|다섯시|여섯시|일곱시|여덟시|아홉시|열시|열한시|열두시|[월화수목금토일]요/.test(t0)){ info((/[는운던]$/.test(모름)?"말씀하신 강좌는":"「"+은는(모름).replace(/(은|는)$/,"」$1"))+" 제가 못 찾았어요. 「수영」「노래」처럼 종류로 다시 말씀해 주세요.", "", "다시<br>말씀해 주세요"); return; }   // 🆕 11/7 「피리」를 모르면서 라인댄스를 권하지 않는다
           // 🆕 10/5: 설명을 못 알아들었는데 말없이 그 시간 강좌를 골라 주면 알아들은 줄 안다 — 솔직하게 먼저 말한다
           var 어반=g.말머리.indexOf("어르신")>=0 ? L.filter(function(x){ return x.딱지==="어르신맞춤"; }) : null, 어앞=!어반||어반.some(function(x){ return !확실못함(x) && !꽉참(x); }) ? "" : 어반.length ? "어르신만 듣는 반은 지금 신청할 수 있는 자리가 없어요. 대신 어른이면 누구나 듣는 반이에요. " : "어르신만 듣는 반은 따로 안 보여요. 어른이면 누구나 듣는 반이에요. ";
-          골라드림(L, g.말머리.indexOf("어르신")>=0 ? "어르신 강좌 있어요." : (지금만 ? "지금 신청할 수 있는 강좌 있어요." : "이런 강좌가 있어요."), 모름 ? "「"+은는(모름).replace(/(은|는)$/,"」$1")+" 제가 잘 못 알아들었어요. 대신 말씀하신 때에 하는 강좌를 골라 드려요. 원하시는 게 없으면 「수영」「노래」처럼 종류로 말씀해 주세요. " : 어앞); return; }   // 🔴 9/28: 넓은 물음은 3개만
+          골라드림(L, g.말머리.indexOf("어르신")>=0 ? "어르신이 들으실 수 있는 강좌예요." : (지금만 ? "지금 신청할 수 있는 강좌 있어요." : "이런 강좌가 있어요."), 모름 ? "「"+은는(모름).replace(/(은|는)$/,"」$1")+" 제가 잘 못 알아들었어요. 대신 말씀하신 때에 하는 강좌를 골라 드려요. 원하시는 게 없으면 「수영」「노래」처럼 종류로 말씀해 주세요. " : 어앞); return; }   // 🔴 9/28: 넓은 물음은 3개만
         // 9/29 「영어 초급반」「일본어 배우고 싶어 월요일」 — 종목 뒤에 붙인 초급·오전·요일·무료를 처음부터 거른다(코덱스 T-D·U-B)
         //      맞는 반이 0이면 조건을 버리고 전체를 보여주지 않는다 — 「그런 반은 없어요」
         var cg=조건거르기(L, t0.replace(/^(광교|장안|칠보|가족여성)/,""));
         var 닫g=닫힌같은(L, t0); if(닫g && cg && (!cg.목록.length || (cg.쓴.indexOf(1)>=0 && cg.정확수===0))){ 닫힌반말(닫g); return; }
         if(cg && !cg.목록.length){ 목록끝(L, g.말머리||"", false, String(g.말머리||"").replace(/(은|는)$/,"")+" 중에 "+(cg.없는말 ? "「"+cg.없는말+"」" : "말씀하신 시간·요일")+" 반은 없어요. 대신 있는 반은 "); return; }   // 🔴 10/3 「요가 오후 3시」 → 없어요로 끝났다
         if(cg && cg.쓴.indexOf(0)<0 && cg.목록.every(function(x){ return 꽉참(x) && 확실못함(x); })){ var 남은L=L.filter(function(x){ return !꽉참(x) && !확실못함(x); });   // 🆕 12/27 구로 「새벽 수영」 — 새벽 반만 찼는데 「세 곳이 다 찼어요」로 끝났다 → 다른 때 자리 있는 반을 알려 드린다
-          if(남은L.length){ 목록끝(남은L, g.말머리||"", false, "말씀하신 "+(/새벽/.test(t0)?"새벽 ":"")+"반은 자리가 다 찼어요. 대신 자리가 있는 반은 "); return; } }
+          var 때다름=/새벽|아침|오전|오후|저녁|밤|요일|주말|평일|\d시|[한두세네]시|(다섯|여섯|일곱|여덟|아홉|열)시/.test(t0);   // 🆕 12/29 부산 「수영 오후에」 → 11시 반을 권하면서 다른 시간이라는 말이 없었다
+          if(남은L.length){ 목록끝(남은L, g.말머리||"", false, "말씀하신 "+(/새벽/.test(t0)?"새벽 ":"")+"반은 자리가 다 찼어요. 대신 "+(때다름?"다른 시간이나 요일에 ":"")+"자리가 있는 반은 "); return; } }
         if(cg) L=cg.목록;
         if(처음배움말()){ var 열린첫=L.filter(function(x){ return !확실못함(x); }), 새내L=열린첫.filter(function(x){ return !진도반(x); }); if(새내L.length) L=새내L; else if(열린첫.length){ 목록끝(열린첫, g.말머리||"", false, ""); return; } }
         if(g.갈래){ 갈래읽기({이름:g.갈래, 목록:L}); return; }
@@ -3322,7 +3327,7 @@ html,body{overflow-x:clip}
     if(!지금.length) box.appendChild(카드("#c9bba6","","아직 없어요","「수영 신청해 줘」처럼 말씀하시면 찾아 드려요",function(){ show("s-idle"); }));
     지금.forEach(function(y,i){ var c=카드("#3f7d65",(y.날?"결제 완료 · 수업 전":"결제 완료 · 다니는 중")+" · "+(y.곳||""),핵이름(y.이름),(y.언제||"")+(y.돈?" · "+y.돈+"원":""),function(){ 내강좌보기(y); }); c.setAttribute("aria-label","신청한 강좌 "+지금.length+"개 중 "+(i+1)+"번째, "+핵이름(y.이름)+", "+(y.언제||"")); box.appendChild(c); });   // 11/02 벤치(PAYCO): 「결제완료(미사용)/(사용중)」·「N개 중 M번째」 화면 읽기
     box.appendChild(묶음제목("찜한 강좌 "+찜L.length+"개"));
-    if(!찜L.length) box.appendChild(카드("#c9bba6","","아직 없어요","여기를 누르고 「칠보 탁구 찜해 줘」처럼 말씀하세요. 반을 고르시면 찜해 드려요",function(){ show("s-idle"); speak("「칠보 탁구 찜해 줘」처럼 강좌 이름을 넣어 말씀하세요. 반을 고르시면 바로 찜해 드려요. 찜한 반은 접수 전날과 접수날 아침에 알려 드려요."); }));   // 🆕 11/10 대표 「버튼 눌리지도 않는데」 — 빈 칸이 단추 모양인데 누를 일이 없었다
+    if(!찜L.length) box.appendChild(카드("#c9bba6","","아직 없어요","여기를 누르고 「"+찜보기()+" 찜해 줘」처럼 말씀하세요. 반을 고르시면 찜해 드려요",function(){ show("s-idle"); speak("「"+찜보기()+" 찜해 줘」처럼 강좌 이름을 넣어 말씀하세요. 반을 고르시면 바로 찜해 드려요. 찜한 반은 접수 전날과 접수날 아침에 알려 드려요."); }));   // 🆕 11/10 대표 「버튼 눌리지도 않는데」 — 빈 칸이 단추 모양인데 누를 일이 없었다
     찜L.forEach(function(z){ var x=찜원본(z), 상=x?(지금상태(x)===true?(꽉참(x)?"자리 다 참":"지금 신청 가능"):(지금상태(x)===false?"접수 기간 아님":"확인 필요")):"지금 목록엔 없어요";
       box.appendChild(카드(x&&지금상태(x)===true&&!꽉참(x)?"#d1622b":"#b39a7c","찜 · "+(z.시설||"")+" · "+상,이름정리(z.과목),((z.요일||"")+" "+(z.시간||"")).trim()+(x?" · "+돈(x):(z.수강료&&z.수강료!=="무료"?" · 찜할 때 "+z.수강료:"")),function(){
         if(x){ 강좌하나(x, 1); } else { info(이름정리(z.과목)+"은 지금 강좌 목록에 없어요. 끝났거나 마감됐을 수 있어요. 다음 달 같은 반이 올라왔는지 찾아 드릴까요? 「다시 찾기」를 누르세요.","","찜한 강좌"); 찜화면단추(z); } })); });
