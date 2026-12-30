@@ -381,7 +381,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="챙겨드림">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="cbdr-version" content="20261230075732">
+<meta name="cbdr-version" content="20261230095840">
 <script>
 /* 12/29 대표 「공단별로 딱 하나만 · 챙겨드림 수원」 — ?g=수원 으로 들어오면 이름과 바탕화면 아이콘이 그 공단 것이 되고, 아이콘으로 다시 켜도 그 공단만 나온다(이름표 = 공단이름_만들기.py) */
 (function(){ try{ var g=new URLSearchParams(location.search).get("g"); if(g===null) g=sessionStorage.getItem("cbdr_only"); if(!g||!/^[가-힣]{2,4}$/.test(g)) return;
@@ -484,11 +484,11 @@ h1{margin:0;font-size:clamp(48px,15vw,66px);line-height:1.05;font-weight:400;col
 .call .msg{font-size:28px;line-height:1.35;font-family:'Gowun Batang',serif;font-weight:700;margin:6px 0 2px}
 .call .msg2{font-size:18px;color:var(--sub);line-height:1.5}
 /* 앞 목록 — 10/3 대표 「잘 안 보여」 → 시안 B 확정: 화면 맨 아래 꽉 찬 검은 띠(늘 같은 자리 · 엄지 닿음 · 글씨 안 가림). A·C(위에 뜸)는 「글씨 가려서 안 돼」 */
-#gback{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:0;border:0;border-radius:0;min-height:84px;padding:10px 16px calc(10px + min(env(safe-area-inset-bottom), 20px));background:var(--ink);color:#fff;font-family:'Gowun Dodum',sans-serif;font-size:28px;font-weight:700;box-shadow:0 -6px 16px rgba(0,0,0,.14);cursor:pointer}
+#gback{flex:none;display:flex;align-items:center;gap:4px;margin:0;border:0;border-radius:26px;height:50px;padding:0 18px 0 10px;background:var(--ink);color:#fff;font-size:20px;font-weight:800;letter-spacing:0;white-space:nowrap;cursor:pointer}   /* 🆕 12/30 대표 시안 D: 아래 띠가 안내 글과 단추를 가려서 맨 위 줄로. 글 맨 끝에는 큰 「처음 화면으로」(.homeend) */
 #gback[hidden]{display:none}
 #gback:active{background:#000}
 #gback svg{flex:none}
-.app{padding-bottom:calc(110px + min(env(safe-area-inset-bottom), 20px))}   /* 앱 판은 탭이 이미 아래 줄만큼 띄워 줌 → 겹 여백 막기 */
+.app{padding-bottom:calc(28px + min(env(safe-area-inset-bottom), 20px))}   /* 앱 판은 탭이 이미 아래 줄만큼 띄워 줌 → 겹 여백 막기 */
 /* 그만 읽기 — 10/3 대표 「버튼 위에 떠서 걸리적」 → 아래 가운데 → 오른쪽 위 구석(화면 버튼을 안 덮게) */
 #stopsay{position:fixed;right:12px;transform:rotate(-1deg);top:calc(10px + env(safe-area-inset-top));z-index:60;border:2px solid var(--terra);background:var(--sheet);color:var(--terra);border-radius:999px;padding:8px 18px;font-family:'Nanum Pen Script',cursive;font-size:28px;line-height:1;box-shadow:0 6px 14px rgba(0,0,0,.15);cursor:pointer}
 input.txt{width:100%;font:inherit;font-family:'Nanum Pen Script',cursive;font-size:30px;line-height:42px;padding:0;border:0;background:transparent;color:var(--ink);outline:none}
@@ -614,7 +614,14 @@ input.txt{font-weight:600;font-size:26px;line-height:1.4;background:#fff;border:
 #mic4 span{font-size:24px;line-height:1.2}
 .listening .mic{animation:새숨 1.3s ease-in-out infinite;background:var(--teal)}
 @keyframes 새숨{50%{transform:scale(1.05)}}
-#gback{background:var(--ink);font-size:25px;font-weight:800;min-height:76px;box-shadow:none}
+#gback svg{width:24px;height:24px}
+.back .top{position:sticky;top:0;z-index:54;background:var(--paper);gap:10px;margin:calc(-18px - env(safe-area-inset-top)) -20px 0;padding:calc(8px + env(safe-area-inset-top)) 20px 8px;box-shadow:0 1px 0 #dfe6ec}
+.back .top>div:last-child{display:flex;justify-content:flex-end}
+.back #who{font-size:0;justify-content:flex-end}
+.back #who:after{content:attr(data-gon) " 바꾸기";white-space:nowrap}
+.only1 .back #who{font-size:17px;text-align:right}
+.btn.homeend{background:var(--ink)!important;color:#fff!important;border:0!important;width:100%;min-height:76px;font-size:25px;font-weight:800;box-shadow:none}
+#homeend{flex:none;margin:14px 0 0}
 #stopsay{transform:none;background:var(--ink);color:#fff;border:0;font-size:21px;font-weight:800;padding:13px 20px;box-shadow:none}
 /* 처음 화면 */
 #s-idle{gap:12px;display:flex}
@@ -656,7 +663,7 @@ input.txt{font-weight:600;font-size:26px;line-height:1.4;background:#fff;border:
 /* 첫 인사 */
 #intro{background:#fff}#intro .introimg{width:min(88vw,400px);mix-blend-mode:normal;-webkit-mask-image:none;mask-image:none}
 #intro .introname{font-weight:900;font-size:48px}#intro .intropen{font-size:23px;font-weight:700;color:var(--ink);margin-top:8px}#intro small{font-size:17px}
-#s-my .btns{display:none}
+
 #gongdanpick [data-gd-back]{background:#fff;color:var(--ink);border:3px solid var(--ink)}
 .call .top>div:last-child{flex:none}
 .call .halm{width:118px;margin:-104px 0 -2px}
@@ -668,9 +675,10 @@ html,body{overflow-x:clip}
 #who{min-height:46px}
 .only1 #who:after{display:none}
 /* 🆕 12/30 대표 「그만 읽기 알약이 뒷말이랑 겹침」 — 읽는 동안엔 「바꾸기」 자리에 「그만 읽기」만 보이고(자리만큼 비워 둠), 내려서 볼 때도 머리 줄이 흰 띠로 따라와 글자를 덮지 않는다 */
-.reading #who:after,.only1.reading #who:after{display:block;content:"그만 읽기";visibility:hidden;font-size:21px;font-weight:800;padding:0 20px;white-space:nowrap}
+.reading #who:after,.only1 .reading #who:after{display:block;content:"그만 읽기";visibility:hidden;font-size:21px;font-weight:800;padding:0 20px;white-space:nowrap}
 .reading #who{word-break:break-all}
 .reading .top{position:sticky;top:var(--머리,0px);z-index:55}
+.back.reading .top{top:0}.back.reading .top:before{display:none}.only1 .back.reading #who{font-size:0}
 .reading .top:before{content:"";position:absolute;left:-30px;right:-30px;top:-300px;bottom:-12px;background:#fff;z-index:-1}
 @media(max-width:345px){#gongdanpick .sheet .pen{font-size:22px!important;overflow-wrap:anywhere;min-width:0}}
 /* 🆕 12/27 묻는 화면: 고를 단추·적는 칸이 작은 폰에서 아래 띠에 가려졌다 → 고르기는 맨 위, 말하기는 작게 */
@@ -685,7 +693,7 @@ html,body{overflow-x:clip}
 #s-start:not([hidden]){display:flex;flex-direction:column;gap:14px}#s-start #startno{background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:none}
 #s-start [hidden]{display:none}
 #joinrow span{white-space:normal}
-  #infoapply:not([hidden]),#confdock,#cbdr-pay:not([hidden]){position:sticky;bottom:94px;z-index:5;margin-bottom:12px;flex:none;box-shadow:0 0 0 8px var(--paper),0 16px 0 8px var(--paper)}
+  #infoapply:not([hidden]),#confdock,#cbdr-pay:not([hidden]){position:sticky;bottom:calc(16px + min(env(safe-area-inset-bottom), 20px));z-index:5;margin-bottom:12px;flex:none;box-shadow:0 0 0 8px var(--paper),0 16px 0 8px var(--paper)}
   .읽기만{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   #s-info:has(#infopick[hidden]) .읽기만{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal}
 #confdock{background:var(--paper)}#confdock .micwrap{margin:0 0 12px;padding:0}#confdock #yes{width:100%;margin:0}
@@ -702,9 +710,8 @@ html,body{overflow-x:clip}
 
 <div class="bg"><img src="assets/paper_bg.jpg" alt=""></div>
 <div class="app">
-  <div class="top"><div id="crumb">말하기</div><div><span class="dot" id="dot"></span><span id="who" role="button" tabindex="0" aria-label="공단 바꾸기">챙겨드림</span></div></div>
+  <div class="top"><button id="gback" type="button" hidden>처음으로</button><div id="crumb">말하기</div><div><span class="dot" id="dot"></span><span id="who" role="button" tabindex="0" aria-label="공단 바꾸기">챙겨드림</span></div></div>
   <div class="rule"></div>
-  <button id="gback" type="button" hidden>앞 목록으로 돌아가기</button>
 
   <!-- 1 말하기 -->
   <!-- 🔴 첫 관문: 앱을 처음 켜면 여기부터. 공단 회원이 아니면 신청 자체가 안 된다.
@@ -761,7 +768,7 @@ html,body{overflow-x:clip}
     <svg class="under" width="150" height="14" viewBox="0 0 150 14" fill="none"><path d="M2 9 C 30 3, 67.5 12, 105 6 S 144 9, 148 5" stroke="#CF5F2A" stroke-width="3.5" stroke-linecap="round"/></svg>
     <div class="lead" id="listlead">누르면 그걸로 신청할게요</div>
     <div class="cards" id="cards"></div>
-    <button class="link" id="listback" type="button">처음으로</button>
+    <button class="btn homeend" id="listback" type="button">처음 화면으로</button>
   </section>
 
   <!-- 2 확인 -->
@@ -839,7 +846,7 @@ html,body{overflow-x:clip}
       <div class="row"><b>알림</b><span id="res-note">결과 나오면 챙겨드림에 소식이 떠요</span></div>
     </div>
     <div class="note">사이트에 실제로 적힌 것만 알려드려요. 순번·당첨 가능성은 추측하지 않아요.</div>
-    <div class="btns"><button class="btn" id="resgo" type="button" hidden style="font-size:1.25em">수원 예약 사이트 열기</button><button class="btn" id="rescancel" type="button" hidden style="font-size:1.25em;background:#fff;color:#a23b15;border:3px solid #d1622b">취소하러 가기</button><button class="btn" id="resok" type="button">네, 알겠어요</button></div>
+    <div class="btns"><button class="btn" id="resgo" type="button" hidden style="font-size:1.25em">수원 예약 사이트 열기</button><button class="btn" id="rescancel" type="button" hidden style="font-size:1.25em;background:#fff;color:#a23b15;border:3px solid #d1622b">취소하러 가기</button><button class="btn homeend" id="resok" type="button">처음 화면으로</button></div>
   </section>
 
   <!-- 🆕 11/02 내 강좌(신청 내역 · 찜 · 지난 내역) — 대표 「쇼핑 주문내역처럼」 -->
@@ -847,7 +854,7 @@ html,body{overflow-x:clip}
     <h1 class="pen" style="text-align:center">내 강좌</h1>
     <div class="note" id="my-note" style="text-align:center;margin:-4px 0 10px">이 폰으로 신청·찜한 것이에요</div>
     <div id="my-list"></div>
-    <div class="btns"><button class="btn" id="myok" type="button">처음 화면으로</button></div>
+    <div class="btns"><button class="btn homeend" id="myok" type="button">처음 화면으로</button></div>
   </section>
   <!-- 6 안내 -->
   <section class="screen" id="s-info" hidden>
@@ -858,8 +865,9 @@ html,body{overflow-x:clip}
     <div class="picks" id="infopick" hidden></div>
     <button class="btn" id="infoapply" type="button" hidden style="font-size:1.25em">이 강좌 신청하기</button>
     <button class="btn" id="infopay" type="button" hidden style="background:#fff;color:#a23b15;border:3px solid #d1622b">결제 방법 · 할인</button>
-    <div class="btns"><button class="btn" id="infosave" type="button" hidden style="background:#fff;color:#a23b15;border:3px solid #d1622b">♡ 찜하기</button><button class="btn" id="infoback" type="button" hidden>앞 목록 다시 보기</button><button class="btn" id="infomore" type="button" hidden>더 들려주세요</button><button class="btn" id="infosay" type="button">또 말할게요</button><button class="btn ghost" id="infocall" type="button">전화 걸기</button><button class="btn ghost" id="infoagain" type="button">다시 듣기</button><button class="btn ghost" id="infook" type="button">알겠어요</button></div>
+    <div class="btns"><button class="btn" id="infosave" type="button" hidden style="background:#fff;color:#a23b15;border:3px solid #d1622b">♡ 찜하기</button><button class="btn" id="infoback" type="button" hidden>앞 목록 다시 보기</button><button class="btn" id="infomore" type="button" hidden>더 들려주세요</button><button class="btn" id="infosay" type="button">또 말할게요</button><button class="btn ghost" id="infocall" type="button">전화 걸기</button><button class="btn ghost" id="infoagain" type="button">다시 듣기</button><button class="btn homeend" id="infook" type="button">처음 화면으로</button></div>
   </section>
+  <button class="btn homeend" id="homeend" type="button" hidden>처음 화면으로</button><!-- 신청 확인·묻기·숫자 화면의 맨 끝 -->
 </div>
 
 <!-- 전화 알림 -->
@@ -965,7 +973,7 @@ html,body{overflow-x:clip}
     if(g.고른지역){ 공단고르기화면(g.처음); try{ history.pushState({cbdr공단판:1},""); }catch(x){} }
     else if(!g.처음) 판.remove();
     else { try{ history.pushState({cbdr공단판:1},""); }catch(x){} } });
-  $("who").textContent=공단표[지금공단].이름+(NAME==="어르신"?"":" · "+NAME+" 님");
+  $("who").setAttribute("data-gon",고른공단?지금공단:"공단"); $("who").textContent=공단표[지금공단].이름+(NAME==="어르신"?"":" · "+NAME+" 님");
   if(!고른공단) setTimeout(function(){ 공단고르기화면(true); }, 0);
   function 누리집안내(){   // 멈춘 공단 = 이 화면 하나. 앱에서는 이미 있는 「가입 · 아이디 넣기」 길로 누리집에 간다(앱은 바깥 주소를 막아 둔다)
     var 판=document.createElement("div"); 판.id="gdstop"; 판.setAttribute("role","dialog"); 판.setAttribute("aria-label",공단표[지금공단].이름+" 안내");
@@ -2002,7 +2010,7 @@ html,body{overflow-x:clip}
     try{ if(id==="s-idle"||id==="s-start") 앞목록들=[];   /* 처음 화면으로 가면 지난 목록을 쌓지 않고 비운다(10/2 시험에서 잡음) */
       else if(typeof 목록기억==="function" && 지금화면()!==id) 목록기억(); }catch(e){} secs.forEach(function(s){$(s).hidden=(s!==id)}); setTimeout(function(){ try{ 앞목록단추(); }catch(e){} },0);$("crumb").textContent=crumbs[id]||"";try{ 화면순서(id); }catch(e){} window.scrollTo(0,0)}
   // ── 목소리
-  var stopBtn=$("stopsay"); function 알약자리(){ try{ var 읽=!stopBtn.hidden, B=document.body, 머=$("who").closest(".top"); if(읽){ B.classList.remove("reading"); var y0=머.getBoundingClientRect().top+window.scrollY; B.classList.add("reading"); if(!머.offsetHeight){ stopBtn.style.top=stopBtn.style.right=""; return; } 머.style.setProperty("--머리",Math.max(6,y0)+"px"); var h=Math.max(0,Math.round(Math.max(6,y0)+머.offsetHeight/2-stopBtn.offsetHeight/2)); stopBtn.style.top=h+"px"; stopBtn.style.right=Math.max(8,Math.round(document.documentElement.clientWidth-머.getBoundingClientRect().right))+"px"; } else B.classList.remove("reading"); }catch(e){} }
+  var stopBtn=$("stopsay"); function 알약자리(){ try{ var 읽=!stopBtn.hidden, B=document.body, 머=$("who").closest(".top"); if(읽){ B.classList.remove("reading"); var 붙음=B.classList.contains("back"), y0=붙음?0:머.getBoundingClientRect().top+window.scrollY; B.classList.add("reading"); if(!머.offsetHeight){ stopBtn.style.top=stopBtn.style.right=""; return; } 머.style.setProperty("--머리",Math.max(6,y0)+"px"); var 줄=$("who").getBoundingClientRect(), h=Math.max(0,Math.round(붙음?줄.top+줄.height/2-stopBtn.offsetHeight/2:Math.max(6,y0)+머.offsetHeight/2-stopBtn.offsetHeight/2)); stopBtn.style.top=h+"px"; stopBtn.style.right=Math.max(8,Math.round(document.documentElement.clientWidth-줄.right))+"px"; } else B.classList.remove("reading"); }catch(e){} }
   window.addEventListener("resize",알약자리); try{ new MutationObserver(알약자리).observe(stopBtn,{attributes:true,attributeFilter:["hidden"]}); }catch(e){}   // 🆕 12/30 「그만 읽기」가 「바꾸기」와 겹치지 않게
 
   // 🔴🔴 아이디·비밀번호는 **잠가서** 보낸다 — 2026-09-25
@@ -2195,7 +2203,9 @@ html,body{overflow-x:clip}
   }
   // 🔴 10/3 대표 탭 시험: 「광교 배드민턴」을 바로 말해 강좌 하나로 들어가면 앞 목록이 없어 버튼이 숨었다(뒤로 갈 길 없음)
   //    → 처음 화면·진행 중이 아니면 버튼은 늘 보인다. 앞 목록이 없으면 「← 처음 화면으로」.
-  function 앞목록단추(){ try{ var 지금=지금화면(), g=$("gback"); g.hidden = ["s-idle","s-start","s-progress"].indexOf(지금)>=0; if(지금==="s-my") 내것에서=false; g.innerHTML = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>' + (앞목록들.length ? "앞 목록으로 돌아가기" : "처음 화면으로"); ; if(내것에서 && 지금!=="s-my"){ var sp=g.querySelector("span")||g; var t="내 강좌로 돌아가기"; if(g.querySelector("span")) g.querySelector("span").textContent=t; else g.lastChild.textContent=" "+t; } }catch(e){} }
+  function 앞목록단추(){ try{ var 지금=지금화면(), g=$("gback"), 숨=["s-idle","s-start","s-progress"].indexOf(지금)>=0; if(지금==="s-my") 내것에서=false; g.hidden=숨; $("homeend").hidden=["s-confirm","s-ask","s-code"].indexOf(지금)<0; document.body.classList.toggle("back",!숨);
+      var 말=(내것에서 && 지금!=="s-my") ? "내 강좌로" : 앞목록들.length ? "앞 목록으로" : "처음으로"; g.setAttribute("aria-label",말+" 돌아가기");
+      g.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'+말; 알약자리(); }catch(e){} }
   function 앞목록보이기(){
     if(내것에서 && 지금화면()!=="s-my"){ 내것에서=false; shutUp(); 내것보기(); return; }   // 🆕 11/02 대표 「찜 빼기 하고 앞으로 가기를 해야지 처음 화면으로가 나와버림」
     var s=앞목록들.pop(); if(!s){ shutUp(); 이어듣기=null; 메뉴=null; 지금갈래=null; resetIdle(); show("s-idle"); return; }
@@ -3317,7 +3327,7 @@ html,body{overflow-x:clip}
   }
   function stop(){ listening=false; if(마이크주인===rec) 마이크주인=null; $("micwrap").classList.remove("listening"); $("miclabel").textContent="말하기"; $("title1").innerHTML="무엇을<br><em>챙겨 드릴까요?</em>"; try{rec&&rec.stop()}catch(e){} }
   var 가입안내="";
-  function resetIdle(){ 결제강좌=null; 찜할참=0; 찜할낱말=""; 앞목록들=[]; try{ $("gback").hidden=true; }catch(e){} $("ex1").hidden=false; $("ex1").textContent="“수영 신청할 수 있는 거 있어?”"; $("ex2").hidden=false; $("typewrap").hidden=true; $("typebtns").hidden=true; $("sheet1").hidden=true; $("lead1").textContent=(가입안내 && MEMBER.indexOf(공단)<0) ? 가입안내 : "누르고 “수영 있어?” 해 보세요"; drawDday(); try{draw내강좌();}catch(e){} }
+  function resetIdle(){ 결제강좌=null; 찜할참=0; 찜할낱말=""; 앞목록들=[]; try{ $("gback").hidden=true; $("homeend").hidden=true; document.body.classList.remove("back"); }catch(e){} $("ex1").hidden=false; $("ex1").textContent="“수영 신청할 수 있는 거 있어?”"; $("ex2").hidden=false; $("typewrap").hidden=true; $("typebtns").hidden=true; $("sheet1").hidden=true; $("lead1").textContent=(가입안내 && MEMBER.indexOf(공단)<0) ? 가입안내 : "누르고 “수영 있어?” 해 보세요"; drawDday(); try{draw내강좌();}catch(e){} }
   function toType(){ $("typed").value=""; $("sheet1").hidden=false; $("ex1").hidden=true; $("ex2").hidden=true; $("typewrap").hidden=false; $("typebtns").hidden=false; $("typed").focus(); try{ $("sheet1").scrollIntoView({block:"center"}); }catch(e){} }
   /* 시설 짧은 이름 */
   function shortName(name){
@@ -3503,6 +3513,7 @@ html,body{overflow-x:clip}
   $("infomore").addEventListener("click",function(){ shutUp(); 더읽기(); });
   $("infoback").addEventListener("click",function(){ shutUp(); 앞목록보이기(); });
   $("gback").addEventListener("click",function(){ 앞목록보이기(); });
+  $("homeend").addEventListener("click",function(){ 내것에서=false; 앞목록들=[]; 앞목록보이기(); });
   $("infopay").addEventListener("click",function(){ shutUp(); if(결제강좌) 결제화면(결제강좌); });
   $("infoapply").addEventListener("click",function(){ shutUp(); if(다시할일){ var f=다시할일; 다시할일=null; f(); return; } if(들은강좌) 강좌신청확인(들은강좌, "이 강좌 신청하기(버튼)"); });
   $("myok").addEventListener("click",function(){ shutUp(); show("s-idle"); });
@@ -3772,7 +3783,7 @@ html,body{overflow-x:clip}
   }
   setTimeout(켤때, 1200);   // 수첩(목록.json)을 받은 뒤에 판단한다
 
-  try{ window.__cbdr = { heard: heard, 관문:첫관문, 준비:function(){return 준비됨}, 잠그기:잠그기, 공지:function(){return OPEN}, 강좌:function(){return LESSON}, 상세:function(x){ 강좌하나(x,1); }, 결제:결제화면, 카드앱:카드앱준비, 전화:시설전화, 결제잊기:function(){ 결제강좌=null; 들은강좌=null; }, 처음:function(){ resetIdle(); show("s-idle"); }, 갈래:갈래, 번호:번호, 파크골프말:파크골프말, 메뉴:function(){return 메뉴}, 지금갈래:function(){return 지금갈래}, 좁히기:function(){return 좁히기?{목록:좁히기.목록.map(function(x){return x.과목;})}:null}, 마이크켜기: start, 마이크끄기: stop, 마이크상태:function(){return {듣는중:listening, 주인:(마이크주인?(마이크주인.이름||"있음"):null), 글:$("miclabel").textContent}} }; }catch(e){}
+  try{ window.__cbdr = { heard: heard, 돌아가기단추:앞목록단추, 관문:첫관문, 준비:function(){return 준비됨}, 잠그기:잠그기, 공지:function(){return OPEN}, 강좌:function(){return LESSON}, 상세:function(x){ 강좌하나(x,1); }, 결제:결제화면, 카드앱:카드앱준비, 전화:시설전화, 결제잊기:function(){ 결제강좌=null; 들은강좌=null; }, 처음:function(){ resetIdle(); show("s-idle"); }, 갈래:갈래, 번호:번호, 파크골프말:파크골프말, 메뉴:function(){return 메뉴}, 지금갈래:function(){return 지금갈래}, 좁히기:function(){return 좁히기?{목록:좁히기.목록.map(function(x){return x.과목;})}:null}, 마이크켜기: start, 마이크끄기: stop, 마이크상태:function(){return {듣는중:listening, 주인:(마이크주인?(마이크주인.이름||"있음"):null), 글:$("miclabel").textContent}} }; }catch(e){}
 })();
 
 </script>
