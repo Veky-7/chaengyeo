@@ -381,7 +381,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="챙겨드림">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="cbdr-version" content="20261231145212">
+<meta name="cbdr-version" content="20261231204007">
 <script>
 /* 12/29 대표 「공단별로 딱 하나만 · 챙겨드림 수원」 — ?g=수원 으로 들어오면 이름과 바탕화면 아이콘이 그 공단 것이 되고, 아이콘으로 다시 켜도 그 공단만 나온다(이름표 = 공단이름_만들기.py) */
 (function(){ try{ var g=new URLSearchParams(location.search).get("g"); if(g===null) g=sessionStorage.getItem("cbdr_only"); if(!g||!/^[가-힣]{2,4}$/.test(g)) return;
@@ -1048,6 +1048,7 @@ html,body{overflow-x:clip}
       if(!(이름 && 때)) continue;
       if(/^\s*0[0-3]:\d\d\s*~/.test(String(x.시간||""))) x.시간="";   // 🆕 12/28 자유이용권의 「01:00~01:01」「00:00~04:00」은 자리 채우기 값 — 새벽 1시 수업으로 읽지 않는다
       if(/^\s*(미지정|미정|없음|추후.*|-+)\s*$/.test(String(x.강사||""))) x.강사="";   // 「미지정 선생님」
+      if(x.딱지==="어린이" && /^(어린이|유아|(초등|중등|고등)(학생|생)?(\d학년)?|초등[,\/]중등)이상$/.test(String(x.대상||"").replace(/\s+/g,"")) && !/어린이|유아|유치|아동|키즈|초등|초\d/.test(이름.replace(/\([^()]*이상\)/g,""))) x.딱지="누구나";   // 🔴 12/31 오산 「어린이이상」·구로 「초등학생이상」 = 어린이부터 어른까지. 어린이 전용으로 읽어 일요일 수영·낮 피아노를 어르신께 「없어요」라고 했다
       if(x.딱지!=="어린이" && !/성인|어른|일반|이상/.test(String(x.대상||"")) && /체능단|유치부|(^|\D)([3-9]|1[0-3])\s*세?\s*[~\-]\s*([4-9]|1[0-3])\s*세/.test(String(x.대상||"")+" "+String(x.과목||""))) x.딱지="어린이";   // 성동 「체능단 5~7세」 반을 어르신께 권했다
       ok.push(x);
     }
@@ -1726,13 +1727,14 @@ html,body{overflow-x:clip}
     if(!안바로 && L.length){ var 남=L.filter(function(x){ return !확실못함(x); });
       if(!남.length){ 지금갈래=null; 들은강좌=null; 이어듣기=null; var 곳=[]; L.forEach(function(x){ if(곳.indexOf(x.시설)<0) 곳.push(x.시설); });
         var 이름=곳.map(function(f){ return 짧은곳(L.filter(function(x){ return x.시설===f; })[0]); }).join(", ");
+        var 곳다른반열림=곳.length===1 && LESSON.some(function(x){ return x.시설===곳[0] && 지금상태(x)===true && !공단접수닫힘(x) && !꽉참(x); });   // 🆕 12/31 부산: 열린 반이 있는데 「부산시설공단은 지금은 접수 기간이 아니에요」라고 곳 전체가 닫힌 듯 말했다
         var 까닭=L.every(function(x){ return 묵은(x)||자리못봄(x); }) ? "지금은 남은 자리를 확인하지 못해서 제가 신청을 도와드릴 수 없어요"
                 : L.every(function(x){ return 꽉참(x); }) ? "지금 자리가 다 찼어요"
-                : L.every(function(x){ return 지금상태(x)===false || 공단접수닫힘(x) || 공지로닫힘(x); }) ? "지금은 접수 기간이 아니에요"+여러곳다음말(L, 곳)
+                : L.every(function(x){ return 지금상태(x)===false || 공단접수닫힘(x) || 공지로닫힘(x); }) ? (곳다른반열림 ? "찾으신 반은 지금 신청을 받지 않아요. 같은 곳의 다른 반은 지금 신청받고 있어요" : "지금은 접수 기간이 아니에요"+여러곳다음말(L, 곳))
                 : L.every(function(x){ return 지금상태(x)==="이미"; }) ? "이미 신청하셨어요" : "지금은 신청할 수 있는 반이 없어요";
         var 전=곳.length===1?시설전화(곳[0]):"";
         var 상자=$("infopick"); if(상자){ 상자.innerHTML=""; 상자.hidden=true; } if($("infomore")) $("infomore").hidden=true;
-        info(String(앞말).replace(/대신 (있는|자리가 있는) 반은 $/,"")+은는(이름)+" "+까닭+"."+(전?" 전화는 "+전+"이에요.":" 다른 강좌를 말씀해 주세요."), 전||"", "지금은<br>신청이 안 돼요"); if(/^지금은 접수 기간이 아니에요/.test(까닭)) 닫힌반찜(L); return; }
+        info(String(앞말).replace(/대신 (있는|자리가 있는) 반은 $/,"")+(곳다른반열림 && /^찾으신/.test(까닭) ? 이름+"에서 " : 은는(이름)+" ")+까닭+"."+(전?" 전화는 "+전+"이에요.":" 다른 강좌를 말씀해 주세요."), 전||"", "지금은<br>신청이 안 돼요"); if(/^(지금은 접수 기간이 아니에요|찾으신 반은)/.test(까닭)) 닫힌반찜(L); return; }
       L=남;
       if(처음배움말()){ var 새내기=L.filter(function(x){ return !진도반(x); }), 전초=시설전화(L[0].시설);
         if(새내기.length) L=새내기; else 앞말+="처음 배우는 반은 지금 안 보여요. 아래는 이미 배우던 분이 들어가는 반이에요."+(전초?" 처음 배우는 반이 언제 열리는지는 "+전초+"로 물어보세요.":"")+" "; } }
